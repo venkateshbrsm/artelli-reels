@@ -342,7 +342,11 @@ def main():
         return
     os.makedirs(os.path.join(ROOT, "reels"), exist_ok=True)
     name = f"reel-{idea['id']:03d}-{slug(idea['title'])}.mp4"
-    render_video(fn, dur, os.path.join(ROOT, "reels", name))
+    out_path = os.path.join(ROOT, "reels", name)
+    render_video(fn, dur, out_path)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from music import add_music
+    add_music(out_path, idea["id"])
     caption = idea["caption"].strip() + "\n\n" + " ".join(idea["tags"])
     print(json.dumps({"id": idea["id"], "file": f"reels/{name}", "caption": caption, "duration": dur}))
 
