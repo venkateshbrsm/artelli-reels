@@ -1,0 +1,121 @@
+"""Builds calendar.json (the reel idea list). Edit/extend here, then run: python3 tools/build_calendar.py"""
+import json, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = ["#digitalmarketing", "#artellidigital", "#bangalore"]
+CTA = "Want a free marketing audit for your business? Message us."
+ideas = []
+
+def add(template, title, data, caption, tags):
+    ideas.append({"id": 4 + len(ideas), "template": template, "title": title, "data": data,
+                  "caption": caption + " " + CTA, "tags": tags + BASE})
+
+def myths(title, pairs, caption, tags):
+    add("myths", title, {"title": title, "pairs": pairs}, caption, tags)
+
+def vs(title, rows, caption, tags):
+    add("vs", title, {"title": "Owner thinks", "sub": "Customer does", "rows": rows}, caption, tags)
+
+def tips(title, items, caption, tags):
+    add("tips", title[1], {"title": title, "items": items}, caption, tags)
+
+def search(query, time, caption, tags):
+    add("search", "search " + query, {"query": query, "time": time}, caption, tags)
+
+myths("Social media myths", [
+ ("Posting once a week", "is enough.", "Consistency builds", "trust and reach."),
+ ("Only young people", "use Instagram.", "Your customers", "are scrolling it too."),
+ ("Followers equal", "customers.", "Enquiries equal", "customers.")],
+ "Three social media myths, busted.", ["#socialmediamarketing", "#instagramtips"])
+myths("Website myths", [
+ ("A Facebook page", "is my website.", "You don't own that page.", "A website is yours."),
+ ("My website is live,", "so I'm done.", "Visitors need a", "clear next step."),
+ ("Websites are", "too expensive.", "A missed customer", "costs more.")],
+ "Three website myths, busted.", ["#websitedesign", "#smallbusiness"])
+myths("Ad myths", [
+ ("Ads only work", "for big budgets.", "Start small, test,", "scale what works."),
+ ("I boosted a post,", "so I ran ads.", "Boosting is not a", "full ad strategy."),
+ ("Ads give instant", "sales.", "Ads bring enquiries.", "Follow-up closes them.")],
+ "Three ad myths, busted.", ["#metaads", "#googleads"])
+myths("Google profile myths", [
+ ("My Google listing", "just works.", "It needs photos,", "reviews and updates."),
+ ("Reviews don't", "matter.", "People read reviews", "before they call."),
+ ("Being listed means", "being found.", "Complete profiles", "get noticed more.")],
+ "Three Google Business Profile myths, busted.", ["#googlebusinessprofile", "#localseo"])
+myths("Branding myths", [
+ ("A logo is", "a brand.", "A brand is how people", "remember you."),
+ ("Customers don't", "notice design.", "First impressions", "form fast."),
+ ("I'll fix my look", "later.", "Every post is your", "first impression.")],
+ "Three branding myths, busted.", ["#branding", "#smallbusinessindia"])
+myths("Video myths", [
+ ("I need fancy", "equipment.", "A phone and good", "light are enough."),
+ ("Videos must be", "long.", "Short and clear", "wins attention."),
+ ("I'm not", "camera-ready.", "People trust real", "faces and real work.")],
+ "Three video myths, busted.", ["#reels", "#videomarketing"])
+myths("Lead myths", [
+ ("More likes mean", "more leads.", "Likes are applause.", "Leads are enquiries."),
+ ("I'll reply when", "I'm free.", "Fast replies win", "the customer."),
+ ("Leads will come", "by themselves.", "A system brings", "them every week.")],
+ "Three lead generation myths, busted.", ["#leadgeneration", "#sales"])
+myths("Messaging myths", [
+ ("Email is", "dead.", "Email still reaches", "people who opted in."),
+ ("Spamming gets", "customers.", "Permission builds", "lasting customers."),
+ ("One message is", "enough.", "A polite follow-up", "often wins the sale.")],
+ "Three messaging myths, busted.", ["#whatsappbusiness", "#emailmarketing"])
+
+vs("Online search", [
+ (("We're the best", "in the area."), ("Searches Google,", "finds a rival.")),
+ (("Our work speaks", "for itself."), ("Can't see photos", "or reviews.")),
+ (("Customers will", "find us."), ("Picks the first", "name they see."))],
+ "What owners think and what customers do.", ["#localbusiness", "#customerjourney"])
+vs("Instagram", [
+ (("Posting is a", "waste of time."), ("Checks your page", "before buying.")),
+ (("Our page", "looks fine."), ("Last post was", "months ago.")),
+ (("I'll answer DMs", "tomorrow."), ("Already messaged", "your competitor."))],
+ "Your Instagram page is your shop window.", ["#instagrammarketing", "#smallbusiness"])
+vs("Phone calls", [
+ (("Missed call?", "They'll call back."), ("Called the next", "number on the list.")),
+ (("No time to", "reply today."), ("Wanted a quote", "right now.")),
+ (("Our hours are", "on the board."), ("Looked online,", "found no hours."))],
+ "Speed wins customers.", ["#customerservice", "#localbusiness"])
+vs("Website", [
+ (("Our website", "is fine."), ("Opens slowly,", "goes back.")),
+ (("Details are on", "page six."), ("Couldn't find a", "phone number.")),
+ (("We'll fix it", "next month."), ("Booked someone", "else today."))],
+ "Small website problems cost real enquiries.", ["#websitedesign", "#ux"])
+vs("Reviews", [
+ (("Reviews don't", "matter much."), ("Reads three reviews", "before calling.")),
+ (("Reply to bad", "reviews? No."), ("Notices how you", "handle problems.")),
+ (("Ask for reviews?", "Awkward."), ("Happy to leave one", "if asked."))],
+ "Reviews decide a lot of choices.", ["#onlinereviews", "#reputation"])
+vs("Price", [
+ (("Lowest price", "wins."), ("Chooses the one", "they trust.")),
+ (("Customers only", "compare price."), ("Compares reviews,", "photos, speed.")),
+ (("Discounts bring", "loyal buyers."), ("Loyalty comes from", "good service."))],
+ "Price is rarely the only reason people choose you.", ["#pricing", "#businesstips"])
+
+tips(("3 tips for", "Instagram"), [["Show real work,", "not just offers"], ["Reply to every", "comment and DM"], ["Use a clear", "call to action"]],
+ "Three simple Instagram tips for local businesses.", ["#instagramtips", "#socialmediatips"])
+tips(("Google profile", "checklist"), [["Add real photos", "of your work"], ["Fill in hours", "and services"], ["Ask happy customers", "for reviews"], ["Reply to every", "review"]],
+ "Get your Google Business Profile ready.", ["#googlebusinessprofile", "#localseo"])
+tips(("Ad budget", "basics"), [["Start small and", "test 2 or 3 ads"], ["Target your", "local area"], ["Track enquiries,", "not just likes"]],
+ "Three basics before you spend on ads.", ["#metaads", "#googleads"])
+tips(("Reel ideas", "that work"), [["Before and after", "of your work"], ["A day in your", "business"], ["Answer one", "customer question"], ["Meet the team", "behind the work"]],
+ "Four reel ideas any local business can film this week.", ["#reelsideas", "#contentcreation"])
+tips(("Website", "basics"), [["Fast loading", "on mobile"], ["A phone number", "at the top"], ["One clear", "call to action"]],
+ "Three website basics that help turn visitors into enquiries.", ["#websitedesign", "#smallbusiness"])
+tips(("WhatsApp", "Business"), [["Add a clear", "business profile"], ["Save quick replies", "for common questions"], ["Reply fast,", "even if short"]],
+ "Three WhatsApp Business habits that help close sales.", ["#whatsappbusiness", "#customerservice"])
+tips(("Get more", "reviews"), [["Ask right after", "a happy moment"], ["Share your direct", "review link"], ["Say thank you", "to every reviewer"]],
+ "Three ways to collect more Google reviews.", ["#googlereviews", "#reputation"])
+tips(("Content", "calendar"), [["Plan one week", "in advance"], ["Mix tips, work", "and offers"], ["Post at the", "same time daily"]],
+ "A simple content calendar for busy owners.", ["#contentplanning", "#socialmediatips"])
+
+search("best dentist near me", "11 PM.", "Would a new patient find your clinic?", ["#dentist", "#clinicmarketing"])
+search("wedding photographer near me", "9 PM.", "Would a couple find your studio?", ["#photographer", "#weddings"])
+search("yoga classes near me", "6 AM.", "Would a new student find your studio?", ["#yoga", "#fitnessmarketing"])
+search("home tutor near me", "8 PM.", "Would a parent find your classes?", ["#tuition", "#educationmarketing"])
+search("best salon near me", "10 PM.", "Would a new client find your salon?", ["#salon", "#beautymarketing"])
+search("ac repair near me", "2 PM.", "Would a customer find your service?", ["#homeservices", "#localbusiness"])
+
+json.dump(ideas, open(os.path.join(ROOT, "calendar.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+print(len(ideas), "ideas, ids", ideas[0]["id"], "to", ideas[-1]["id"])

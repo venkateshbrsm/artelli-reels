@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Make the next Artelli reel from calendar.json.
+
+  python3 tools/make_reel.py --next          # render the next unposted idea, print JSON
+  python3 tools/make_reel.py --id 7          # render a specific idea
+  python3 tools/make_reel.py --stills 7      # contact sheet of key frames, no video
+
+Output JSON: {"id", "file", "caption"}. Video goes to reels/. Marking an idea as posted is done
+by the caller (it appends the id to posted.json).
+"""
+import argparse, json, math, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image, ImageDraw
+from brand import (W, H, FPS, BOLD, MED, REG, NAVY1, AMBER, WHITE, SOFT, ease, reveal, put_text, pill, glow,
+                   background, text_layer, font)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INK = (14, 26, 48)
+RED = (222, 52, 52)
+HANDLE = "@artelli.digital"
+GOLD_BAND = (255, 196, 70)
+
+
+def star(d, cx, cy, r, color):
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        rr = r if i % 2 == 0 else r * 0.42
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=color)
+
+
+def closing(im, t, dark=True, y0=640, line2="Website  |  Software  |  Digital Marketing"):
+    a, w, s = (AMBER, WHITE, SOFT) if dark else (INK, INK, (60, 50, 20))
+    web_col = WHITE if not dark else w
+    p, dy = reveal(t, 0.1)
+    put_text(im, "ARTELLI", BOLD, 120, a, y0, p, dy)
+    put_text(im, "DIGITAL CONSULTANTS", MED, 50, w, y0 + 110, p, dy)
+    p, dy = reveal(t, 0.7)
+    put_text(im, line2, REG, 34, s, y0 + 205, p, dy)
+    p, dy = reveal(t, 1.2)
+    put_text(im, "Hampinagar, Bangalore", MED, 44, w, y0 + 380, p, dy)
+    p, dy = reveal(t, 1.6)
+    put_text(im, "+91 7760111184", BOLD, 88, a, y0 + 530, p, dy)
+    p, dy = reveal(t, 2.0)
+    put_text(im, "artellidigital.com", MED, 54, web_col, y0 + 680, p, dy)
+    put_text(im, HANDLE, REG, 46, s if dark else INK, y0 + 770, p, dy)
+
+
+def amber_bg():
+    im = Image.new("RGB", (W, H), AMBER)
+    ImageDraw.Draw(im).polygon([(0, 0), (W, 0), (W, 260), (0, 420)], fill=GOLD_BAND)
+    return im
+
+
+def fade_in(im, t, base=NAVY1, d=0.25):
+    if t < d:
+        return Image.blend(Image.new("RGB", (W, H), base), im, t / d)
+    return im
+
+
+def stamp(im, txt, cx, cy, size, color, angle, alpha):
+    if alpha <= 0.02:
+        return
+    lay = text_layer(txt, font(BOLD, size), color)
+    pad = 36
+    box = Image.new("RGBA", (lay.width + pad * 2, lay.height + pad * 2), (0, 0, 0, 0))
+    ImageDraw.Draw(box).rounded_rectangle([6, 6, box.width - 6, box.height - 6], radius=24, outline=color + (255,), width=12)
+    box.paste(lay, (pad, pad), lay)
+    box = box.rotate(angle, expand=True, resample=Image.BICUBIC)
+    box.putalpha(box.getchannel("A").point(lambda v: int(v * alpha)))
+    im.paste(box, (int(cx - box.width / 2), int(cy - box.height / 2)), box)
+
+
+def outro_amber(tt, l1, l2):
+    im = amber_bg()
+    p, dy = reveal(tt, 0.1)
+    put_text(im, l1, BOLD, 92, INK, 420, p, dy)
+    p, dy = reveal(tt, 0.6)
+    put_text(im, l2, BOLD, 92, WHITE, 540, p, dy)
+    p, dy = reveal(tt, 1.0)
+    put_text(im, "ARTELLI", BOLD, 110, INK, 830, p, dy)
+    put_text(im, "DIGITAL CONSULTANTS", MED, 46, INK, 930, p, dy)
+    p, dy = reveal(tt, 1.5)
+    put_text(im, "Website  |  Software  |  Digital Marketing", REG, 34, (60, 50, 20), 1015, p, dy)
+    p, dy = reveal(tt, 1.9)
+    put_text(im, "Hampinagar, Bangalore", MED, 42, INK, 1130, p, dy)
+    p, dy = reveal(tt, 2.2)
+    put_text(im, "+91 7760111184", BOLD, 90, INK, 1260, p, dy)
+    p, dy = reveal(tt, 2.6)
+    put_text(im, "artellidigital.com", MED, 54, WHITE, 1380, p, dy)
+    put_text(im, HANDLE, REG, 44, INK, 1465, p, dy)
+    return im
+
+
+# ---------------------------------------------------------------- template: myths
+def myths(d):
+    pairs = d["pairs"]
+    n = len(pairs)
+    dur = 2.2 + 4.5 * n + 5.3
+    l1, l2 = d.get("outro", ["Stop guessing.", "Start getting found."])
+
+    def f(t):
+        if t < 2.2:
+            im = amber_bg()
+            p, dy = reveal(t, 0.1)
+            put_text(im, d.get("title", "Business myths"), BOLD, 100, INK, 780, p, dy)
+            p, dy = reveal(t, 0.7)
+            put_text(im, d.get("sub", "we hear every week"), MED, 56, INK, 910, p, dy)
+            p, dy = reveal(t, 1.2)
+            put_text(im, "Let's bust them.", BOLD, 66, WHITE, 1080, p, dy)
+        elif t < 2.2 + 4.5 * n:
+            i = int((t - 2.2) // 4.5)
+            tt = (t - 2.2) - i * 4.5
+            a1, a2, b1, b2 = pairs[i]
+            im = amber_bg()
+            put_text(im, f"MYTH {i + 1}", BOLD, 62, INK, 360, ease(tt / 0.4))
+            p, dy = reveal(tt, 0.3)
+            put_text(im, f'"{a1}', BOLD, 76, INK, 700, p, dy)
+            put_text(im, f'{a2}"', BOLD, 76, INK, 800, p, dy)
+            sp = ease((tt - 1.4) / 0.25)
+            if sp > 0:
+                stamp(im, "BUSTED", W // 2, 925, int(96 * (1.5 - 0.5 * sp)), RED, 8, sp)
+            fp, fdy = reveal(tt, 2.4)
+            pill(im, (70, 1050, 1010, 1520), INK, alpha=fp, radius=48)
+            put_text(im, "THE TRUTH", BOLD, 48, AMBER, 1130, fp, fdy)
+            put_text(im, b1, MED, 58, WHITE, 1260, fp, fdy)
+            put_text(im, b2, BOLD, 58, WHITE, 1345, fp, fdy)
+        else:
+            im = outro_amber(t - (2.2 + 4.5 * n), l1, l2)
+        return fade_in(im, t, INK, 0.2)
+    return f, dur
+
+
+# ---------------------------------------------------------------- template: vs (owner thinks / reality)
+def vs(d):
+    rows = d["rows"]  # [thought, reality]
+    n = len(rows)
+    dur = 2.2 + 4.2 * n + 5.3
+    l1, l2 = d.get("outro", ["Be the one", "they find."])
+
+    def f(t):
+        if t < 2.2:
+            im = amber_bg()
+            p, dy = reveal(t, 0.1)
+            put_text(im, d.get("title", "What owners think"), BOLD, 96, INK, 740, p, dy)
+            p, dy = reveal(t, 0.6)
+            put_text(im, "vs", BOLD, 80, WHITE, 880, p, dy)
+            p, dy = reveal(t, 1.0)
+            put_text(im, d.get("sub", "what customers do"), BOLD, 96, INK, 1020, p, dy)
+        elif t < 2.2 + 4.2 * n:
+            i = int((t - 2.2) // 4.2)
+            tt = (t - 2.2) - i * 4.2
+            a, b = rows[i]
+            im = amber_bg()
+            put_text(im, f"{i + 1} of {n}", BOLD, 50, INK, 360, ease(tt / 0.4))
+            p, dy = reveal(tt, 0.2)
+            pill(im, (70, 480, 1010, 900), (255, 244, 215), alpha=p, radius=48, outline=INK)
+            put_text(im, "THE OWNER THINKS", BOLD, 40, (120, 90, 20), 560, p, dy)
+            put_text(im, a[0], BOLD, 60, INK, 690, p, dy)
+            put_text(im, a[1], BOLD, 60, INK, 775, p, dy)
+            p, dy = reveal(tt, 1.8)
+            pill(im, (70, 980, 1010, 1440), INK, alpha=p, radius=48)
+            put_text(im, "THE CUSTOMER DOES", BOLD, 40, AMBER, 1065, p, dy)
+            put_text(im, b[0], MED, 58, WHITE, 1200, p, dy)
+            put_text(im, b[1], BOLD, 58, WHITE, 1285, p, dy)
+        else:
+            im = outro_amber(t - (2.2 + 4.2 * n), l1, l2)
+        return fade_in(im, t, INK, 0.2)
+    return f, dur
+
+
+# ---------------------------------------------------------------- template: tips (navy cards)
+def tips(d):
+    items = d["items"]
+    n = len(items)
+    intro, listd = 2.6, 1.0 + 1.5 * n + 2.2
+    dur = intro + listd + 5.3
+
+    def f(t):
+        if t < intro:
+            im = background()
+            glow(im, W // 2, 900, 460, AMBER, 0.3)
+            p, dy = reveal(t, 0.2)
+            put_text(im, d["title"][0], MED, 70, WHITE, 800, p, dy)
+            p, dy = reveal(t, 0.8)
+            put_text(im, d["title"][1], BOLD, 130, AMBER, 960, p, dy)
+            p, dy = reveal(t, 1.4)
+            put_text(im, d.get("sub", "Quick and practical."), REG, 46, SOFT, 1110, p, dy)
+        elif t < intro + listd:
+            tt = t - intro
+            im = background()
+            put_text(im, d["title"][1], BOLD, 62, AMBER, 300, ease(tt / 0.5))
+            for i, txt in enumerate(items):
+                p = ease((tt - 0.6 - i * 1.5) / 0.5)
+                if p <= 0:
+                    continue
+                y = 460 + i * 250
+                pill(im, (70 + int((1 - p) * 700), y, 1010 + int((1 - p) * 700), y + 200), (24, 52, 94), alpha=p, radius=36)
+                dd = ImageDraw.Draw(im)
+                x0 = int((1 - p) * 700)
+                dd.ellipse([110 + x0, y + 50, 210 + x0, y + 150], fill=AMBER)
+                put_text(im, str(i + 1), BOLD, 56, INK, y + 100, p, 0, cx=160 + x0)
+                lines = txt if isinstance(txt, list) else [txt]
+                for k, ln in enumerate(lines):
+                    put_text(im, ln, MED if len(lines) > 1 else MED, 40, WHITE, y + 100 + (k - (len(lines) - 1) / 2) * 56, p, 0, cx=640 + x0)
+        else:
+            im = background()
+            glow(im, W // 2, 420, 380, AMBER, 0.3)
+            closing(im, t - intro - listd)
+            p, dy = reveal(t - intro - listd, 2.6)
+            put_text(im, "Follow for a new tip every day", BOLD, 44, AMBER, 1580, p, dy)
+        return fade_in(im, t)
+    return f, dur
+
+
+# ---------------------------------------------------------------- template: search (11 PM concept)
+def search(d):
+    q = d["query"]
+    comps = d.get("competitors", [["Competitor A", "4.8", "230 reviews"], ["Competitor B", "4.7", "180 reviews"], ["Competitor C", "4.6", "95 reviews"]])
+    dur = 19.7
+
+    def f(t):
+        if t < 2.4:
+            im = background()
+            glow(im, W // 2, 900, 460, (90, 120, 255), 0.35)
+            p, dy = reveal(t, 0.2)
+            put_text(im, d.get("time", "11 PM."), BOLD, 200, AMBER, 820, p, dy)
+            p, dy = reveal(t, 0.9)
+            put_text(im, "A customer is searching.", MED, 58, WHITE, 1010, p, dy)
+        elif t < 14.2:
+            im = background()
+            tt = t - 2.4
+            nn = int(max(0, min(len(q), (tt - 0.3) * 14)))
+            pill(im, (60, 330, 1020, 480), (245, 247, 252), radius=75)
+            dd = ImageDraw.Draw(im)
+            dd.ellipse([110, 378, 158, 426], outline=(120, 130, 150), width=7)
+            dd.line([(152, 422), (176, 446)], fill=(120, 130, 150), width=7)
+            lay = text_layer(q[:nn] + ("|" if int(tt * 2) % 2 == 0 and nn < len(q) else ""), font(MED, 40), (30, 40, 65))
+            im.paste(lay, (210, 405), lay)
+            for i, (nm, rt, rv) in enumerate(comps):
+                pr = ease((tt - 2.6 - i * 0.7) / 0.5)
+                if pr <= 0:
+                    continue
+                y = 580 + i * 220 + int((1 - pr) * 60)
+                pill(im, (60, y, 1020, y + 190), (240, 244, 250), alpha=pr, radius=30)
+                dd = ImageDraw.Draw(im)
+                put_text(im, nm, BOLD, 44, (20, 30, 55), y + 62, pr, 0, cx=330)
+                for s in range(5):
+                    star(dd, 135 + s * 48, y + 130, 19, (255, 176, 32))
+                put_text(im, f"{rt}  ({rv})", REG, 34, (80, 90, 115), y + 130, pr, 0, cx=640)
+            hp = ease((tt - 5.0) / 0.5)
+            fp = ease((tt - 9.2) / 0.6)
+            y = 580 + 3 * 220
+            if hp > 0 and fp < 1:
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                dd = ImageDraw.Draw(lay)
+                x0, y0, x1, y1 = 60, y, 1020, y + 190
+                col = (255, 255, 255, int(160 * hp))
+                for xx in range(x0, x1, 40):
+                    dd.line([(xx, y0), (min(xx + 20, x1), y0)], fill=col, width=4)
+                    dd.line([(xx, y1), (min(xx + 20, x1), y1)], fill=col, width=4)
+                for yy in range(y0, y1, 40):
+                    dd.line([(x0, yy), (x0, min(yy + 20, y1))], fill=col, width=4)
+                    dd.line([(x1, yy), (x1, min(yy + 20, y1))], fill=col, width=4)
+                im.paste(lay, (0, 0), lay)
+                put_text(im, "Your business?", MED, 48, WHITE, y + 95, hp * (1 - fp))
+            if fp > 0:
+                pill(im, (60, y, 1020, y + 190), AMBER, alpha=fp, radius=30)
+                dd = ImageDraw.Draw(im)
+                put_text(im, "Your business", BOLD, 44, INK, y + 62, fp, 0, cx=330)
+                for s in range(5):
+                    star(dd, 135 + s * 48, y + 130, 19, INK)
+                put_text(im, "4.9  (found first)", REG, 34, INK, y + 130, fp, 0, cx=700)
+            p, dy = reveal(tt, 6.0)
+            put_text(im, "Customers pick whoever they find.", MED, 44, SOFT, 1560, p * (1 - ease((tt - 9.2) / 0.4)), dy)
+            p, dy = reveal(tt, 9.8)
+            put_text(im, "Be the one they find.", BOLD, 66, AMBER, 1620, p, dy)
+            p, dy = reveal(tt, 10.2, 0.4)
+            put_text(im, "Illustration only", REG, 28, (120, 140, 170), 1840, p)
+        else:
+            im = background()
+            glow(im, W // 2, 420, 380, AMBER, 0.3)
+            closing(im, t - 14.2, line2="Local search  |  Ads  |  Social media  |  Websites")
+        return fade_in(im, t)
+    return f, dur
+
+
+TEMPLATES = {"myths": myths, "vs": vs, "tips": tips, "search": search}
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
+
+
+def load():
+    cal = json.load(open(os.path.join(ROOT, "calendar.json"), encoding="utf-8"))
+    posted_p = os.path.join(ROOT, "posted.json")
+    posted = json.load(open(posted_p)) if os.path.exists(posted_p) else []
+    return cal, posted
+
+
+def render_video(fn, dur, out):
+    tmp = out[:-4] + ".part.mp4"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+           "-i", "-", "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i in range(int(dur * FPS)):
+        pr.stdin.write(fn(i / FPS).tobytes())
+    pr.stdin.close()
+    if pr.wait() != 0:
+        sys.exit("ffmpeg failed")
+    os.rename(tmp, out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--next", action="store_true")
+    ap.add_argument("--id", type=int)
+    ap.add_argument("--stills", type=int)
+    a = ap.parse_args()
+    cal, posted = load()
+    idea = None
+    if a.id or a.stills:
+        want = a.id or a.stills
+        idea = next(x for x in cal if x["id"] == want)
+    else:
+        idea = next((x for x in cal if x["id"] not in posted), None)
+        if not idea:
+            sys.exit("NO_IDEAS_LEFT: add more ideas to calendar.json")
+    fn, dur = TEMPLATES[idea["template"]](idea["data"])
+    if a.stills:
+        pts = [1.0, dur * 0.3, dur * 0.55, dur - 2.5]
+        ims = [fn(t).resize((360, 640)) for t in pts]
+        sheet = Image.new("RGB", (360 * len(ims), 640))
+        for i, im in enumerate(ims):
+            sheet.paste(im, (360 * i, 0))
+        os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+        p = os.path.join(ROOT, "out", f"stills_{idea['id']}.png")
+        sheet.save(p)
+        print(p)
+        return
+    os.makedirs(os.path.join(ROOT, "reels"), exist_ok=True)
+    name = f"reel-{idea['id']:03d}-{slug(idea['title'])}.mp4"
+    render_video(fn, dur, os.path.join(ROOT, "reels", name))
+    caption = idea["caption"].strip() + "\n\n" + " ".join(idea["tags"])
+    print(json.dumps({"id": idea["id"], "file": f"reels/{name}", "caption": caption, "duration": dur}))
+
+
+if __name__ == "__main__":
+    main()

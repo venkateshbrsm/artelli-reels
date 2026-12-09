@@ -1,0 +1,958 @@
+[
+ {
+  "id": 4,
+  "template": "myths",
+  "title": "Social media myths",
+  "data": {
+   "title": "Social media myths",
+   "pairs": [
+    [
+     "Posting once a week",
+     "is enough.",
+     "Consistency builds",
+     "trust and reach."
+    ],
+    [
+     "Only young people",
+     "use Instagram.",
+     "Your customers",
+     "are scrolling it too."
+    ],
+    [
+     "Followers equal",
+     "customers.",
+     "Enquiries equal",
+     "customers."
+    ]
+   ]
+  },
+  "caption": "Three social media myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#socialmediamarketing",
+   "#instagramtips",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 5,
+  "template": "myths",
+  "title": "Website myths",
+  "data": {
+   "title": "Website myths",
+   "pairs": [
+    [
+     "A Facebook page",
+     "is my website.",
+     "You don't own that page.",
+     "A website is yours."
+    ],
+    [
+     "My website is live,",
+     "so I'm done.",
+     "Visitors need a",
+     "clear next step."
+    ],
+    [
+     "Websites are",
+     "too expensive.",
+     "A missed customer",
+     "costs more."
+    ]
+   ]
+  },
+  "caption": "Three website myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#websitedesign",
+   "#smallbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 6,
+  "template": "myths",
+  "title": "Ad myths",
+  "data": {
+   "title": "Ad myths",
+   "pairs": [
+    [
+     "Ads only work",
+     "for big budgets.",
+     "Start small, test,",
+     "scale what works."
+    ],
+    [
+     "I boosted a post,",
+     "so I ran ads.",
+     "Boosting is not a",
+     "full ad strategy."
+    ],
+    [
+     "Ads give instant",
+     "sales.",
+     "Ads bring enquiries.",
+     "Follow-up closes them."
+    ]
+   ]
+  },
+  "caption": "Three ad myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#metaads",
+   "#googleads",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 7,
+  "template": "myths",
+  "title": "Google profile myths",
+  "data": {
+   "title": "Google profile myths",
+   "pairs": [
+    [
+     "My Google listing",
+     "just works.",
+     "It needs photos,",
+     "reviews and updates."
+    ],
+    [
+     "Reviews don't",
+     "matter.",
+     "People read reviews",
+     "before they call."
+    ],
+    [
+     "Being listed means",
+     "being found.",
+     "Complete profiles",
+     "get noticed more."
+    ]
+   ]
+  },
+  "caption": "Three Google Business Profile myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#googlebusinessprofile",
+   "#localseo",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 8,
+  "template": "myths",
+  "title": "Branding myths",
+  "data": {
+   "title": "Branding myths",
+   "pairs": [
+    [
+     "A logo is",
+     "a brand.",
+     "A brand is how people",
+     "remember you."
+    ],
+    [
+     "Customers don't",
+     "notice design.",
+     "First impressions",
+     "form fast."
+    ],
+    [
+     "I'll fix my look",
+     "later.",
+     "Every post is your",
+     "first impression."
+    ]
+   ]
+  },
+  "caption": "Three branding myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#branding",
+   "#smallbusinessindia",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 9,
+  "template": "myths",
+  "title": "Video myths",
+  "data": {
+   "title": "Video myths",
+   "pairs": [
+    [
+     "I need fancy",
+     "equipment.",
+     "A phone and good",
+     "light are enough."
+    ],
+    [
+     "Videos must be",
+     "long.",
+     "Short and clear",
+     "wins attention."
+    ],
+    [
+     "I'm not",
+     "camera-ready.",
+     "People trust real",
+     "faces and real work."
+    ]
+   ]
+  },
+  "caption": "Three video myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#reels",
+   "#videomarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 10,
+  "template": "myths",
+  "title": "Lead myths",
+  "data": {
+   "title": "Lead myths",
+   "pairs": [
+    [
+     "More likes mean",
+     "more leads.",
+     "Likes are applause.",
+     "Leads are enquiries."
+    ],
+    [
+     "I'll reply when",
+     "I'm free.",
+     "Fast replies win",
+     "the customer."
+    ],
+    [
+     "Leads will come",
+     "by themselves.",
+     "A system brings",
+     "them every week."
+    ]
+   ]
+  },
+  "caption": "Three lead generation myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#leadgeneration",
+   "#sales",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 11,
+  "template": "myths",
+  "title": "Messaging myths",
+  "data": {
+   "title": "Messaging myths",
+   "pairs": [
+    [
+     "Email is",
+     "dead.",
+     "Email still reaches",
+     "people who opted in."
+    ],
+    [
+     "Spamming gets",
+     "customers.",
+     "Permission builds",
+     "lasting customers."
+    ],
+    [
+     "One message is",
+     "enough.",
+     "A polite follow-up",
+     "often wins the sale."
+    ]
+   ]
+  },
+  "caption": "Three messaging myths, busted. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#whatsappbusiness",
+   "#emailmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 12,
+  "template": "vs",
+  "title": "Online search",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "We're the best",
+      "in the area."
+     ],
+     [
+      "Searches Google,",
+      "finds a rival."
+     ]
+    ],
+    [
+     [
+      "Our work speaks",
+      "for itself."
+     ],
+     [
+      "Can't see photos",
+      "or reviews."
+     ]
+    ],
+    [
+     [
+      "Customers will",
+      "find us."
+     ],
+     [
+      "Picks the first",
+      "name they see."
+     ]
+    ]
+   ]
+  },
+  "caption": "What owners think and what customers do. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#localbusiness",
+   "#customerjourney",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 13,
+  "template": "vs",
+  "title": "Instagram",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Posting is a",
+      "waste of time."
+     ],
+     [
+      "Checks your page",
+      "before buying."
+     ]
+    ],
+    [
+     [
+      "Our page",
+      "looks fine."
+     ],
+     [
+      "Last post was",
+      "months ago."
+     ]
+    ],
+    [
+     [
+      "I'll answer DMs",
+      "tomorrow."
+     ],
+     [
+      "Already messaged",
+      "your competitor."
+     ]
+    ]
+   ]
+  },
+  "caption": "Your Instagram page is your shop window. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#instagrammarketing",
+   "#smallbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 14,
+  "template": "vs",
+  "title": "Phone calls",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Missed call?",
+      "They'll call back."
+     ],
+     [
+      "Called the next",
+      "number on the list."
+     ]
+    ],
+    [
+     [
+      "No time to",
+      "reply today."
+     ],
+     [
+      "Wanted a quote",
+      "right now."
+     ]
+    ],
+    [
+     [
+      "Our hours are",
+      "on the board."
+     ],
+     [
+      "Looked online,",
+      "found no hours."
+     ]
+    ]
+   ]
+  },
+  "caption": "Speed wins customers. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#customerservice",
+   "#localbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 15,
+  "template": "vs",
+  "title": "Website",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Our website",
+      "is fine."
+     ],
+     [
+      "Opens slowly,",
+      "goes back."
+     ]
+    ],
+    [
+     [
+      "Details are on",
+      "page six."
+     ],
+     [
+      "Couldn't find a",
+      "phone number."
+     ]
+    ],
+    [
+     [
+      "We'll fix it",
+      "next month."
+     ],
+     [
+      "Booked someone",
+      "else today."
+     ]
+    ]
+   ]
+  },
+  "caption": "Small website problems cost real enquiries. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#websitedesign",
+   "#ux",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 16,
+  "template": "vs",
+  "title": "Reviews",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Reviews don't",
+      "matter much."
+     ],
+     [
+      "Reads three reviews",
+      "before calling."
+     ]
+    ],
+    [
+     [
+      "Reply to bad",
+      "reviews? No."
+     ],
+     [
+      "Notices how you",
+      "handle problems."
+     ]
+    ],
+    [
+     [
+      "Ask for reviews?",
+      "Awkward."
+     ],
+     [
+      "Happy to leave one",
+      "if asked."
+     ]
+    ]
+   ]
+  },
+  "caption": "Reviews decide a lot of choices. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#onlinereviews",
+   "#reputation",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 17,
+  "template": "vs",
+  "title": "Price",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Lowest price",
+      "wins."
+     ],
+     [
+      "Chooses the one",
+      "they trust."
+     ]
+    ],
+    [
+     [
+      "Customers only",
+      "compare price."
+     ],
+     [
+      "Compares reviews,",
+      "photos, speed."
+     ]
+    ],
+    [
+     [
+      "Discounts bring",
+      "loyal buyers."
+     ],
+     [
+      "Loyalty comes from",
+      "good service."
+     ]
+    ]
+   ]
+  },
+  "caption": "Price is rarely the only reason people choose you. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#pricing",
+   "#businesstips",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 18,
+  "template": "tips",
+  "title": "Instagram",
+  "data": {
+   "title": [
+    "3 tips for",
+    "Instagram"
+   ],
+   "items": [
+    [
+     "Show real work,",
+     "not just offers"
+    ],
+    [
+     "Reply to every",
+     "comment and DM"
+    ],
+    [
+     "Use a clear",
+     "call to action"
+    ]
+   ]
+  },
+  "caption": "Three simple Instagram tips for local businesses. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#instagramtips",
+   "#socialmediatips",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 19,
+  "template": "tips",
+  "title": "checklist",
+  "data": {
+   "title": [
+    "Google profile",
+    "checklist"
+   ],
+   "items": [
+    [
+     "Add real photos",
+     "of your work"
+    ],
+    [
+     "Fill in hours",
+     "and services"
+    ],
+    [
+     "Ask happy customers",
+     "for reviews"
+    ],
+    [
+     "Reply to every",
+     "review"
+    ]
+   ]
+  },
+  "caption": "Get your Google Business Profile ready. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#googlebusinessprofile",
+   "#localseo",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 20,
+  "template": "tips",
+  "title": "basics",
+  "data": {
+   "title": [
+    "Ad budget",
+    "basics"
+   ],
+   "items": [
+    [
+     "Start small and",
+     "test 2 or 3 ads"
+    ],
+    [
+     "Target your",
+     "local area"
+    ],
+    [
+     "Track enquiries,",
+     "not just likes"
+    ]
+   ]
+  },
+  "caption": "Three basics before you spend on ads. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#metaads",
+   "#googleads",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 21,
+  "template": "tips",
+  "title": "that work",
+  "data": {
+   "title": [
+    "Reel ideas",
+    "that work"
+   ],
+   "items": [
+    [
+     "Before and after",
+     "of your work"
+    ],
+    [
+     "A day in your",
+     "business"
+    ],
+    [
+     "Answer one",
+     "customer question"
+    ],
+    [
+     "Meet the team",
+     "behind the work"
+    ]
+   ]
+  },
+  "caption": "Four reel ideas any local business can film this week. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#reelsideas",
+   "#contentcreation",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 22,
+  "template": "tips",
+  "title": "basics",
+  "data": {
+   "title": [
+    "Website",
+    "basics"
+   ],
+   "items": [
+    [
+     "Fast loading",
+     "on mobile"
+    ],
+    [
+     "A phone number",
+     "at the top"
+    ],
+    [
+     "One clear",
+     "call to action"
+    ]
+   ]
+  },
+  "caption": "Three website basics that help turn visitors into enquiries. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#websitedesign",
+   "#smallbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 23,
+  "template": "tips",
+  "title": "Business",
+  "data": {
+   "title": [
+    "WhatsApp",
+    "Business"
+   ],
+   "items": [
+    [
+     "Add a clear",
+     "business profile"
+    ],
+    [
+     "Save quick replies",
+     "for common questions"
+    ],
+    [
+     "Reply fast,",
+     "even if short"
+    ]
+   ]
+  },
+  "caption": "Three WhatsApp Business habits that help close sales. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#whatsappbusiness",
+   "#customerservice",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 24,
+  "template": "tips",
+  "title": "reviews",
+  "data": {
+   "title": [
+    "Get more",
+    "reviews"
+   ],
+   "items": [
+    [
+     "Ask right after",
+     "a happy moment"
+    ],
+    [
+     "Share your direct",
+     "review link"
+    ],
+    [
+     "Say thank you",
+     "to every reviewer"
+    ]
+   ]
+  },
+  "caption": "Three ways to collect more Google reviews. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#googlereviews",
+   "#reputation",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 25,
+  "template": "tips",
+  "title": "calendar",
+  "data": {
+   "title": [
+    "Content",
+    "calendar"
+   ],
+   "items": [
+    [
+     "Plan one week",
+     "in advance"
+    ],
+    [
+     "Mix tips, work",
+     "and offers"
+    ],
+    [
+     "Post at the",
+     "same time daily"
+    ]
+   ]
+  },
+  "caption": "A simple content calendar for busy owners. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#contentplanning",
+   "#socialmediatips",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 26,
+  "template": "search",
+  "title": "search best dentist near me",
+  "data": {
+   "query": "best dentist near me",
+   "time": "11 PM."
+  },
+  "caption": "Would a new patient find your clinic? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#dentist",
+   "#clinicmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 27,
+  "template": "search",
+  "title": "search wedding photographer near me",
+  "data": {
+   "query": "wedding photographer near me",
+   "time": "9 PM."
+  },
+  "caption": "Would a couple find your studio? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#photographer",
+   "#weddings",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 28,
+  "template": "search",
+  "title": "search yoga classes near me",
+  "data": {
+   "query": "yoga classes near me",
+   "time": "6 AM."
+  },
+  "caption": "Would a new student find your studio? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#yoga",
+   "#fitnessmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 29,
+  "template": "search",
+  "title": "search home tutor near me",
+  "data": {
+   "query": "home tutor near me",
+   "time": "8 PM."
+  },
+  "caption": "Would a parent find your classes? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#tuition",
+   "#educationmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 30,
+  "template": "search",
+  "title": "search best salon near me",
+  "data": {
+   "query": "best salon near me",
+   "time": "10 PM."
+  },
+  "caption": "Would a new client find your salon? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#salon",
+   "#beautymarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ },
+ {
+  "id": 31,
+  "template": "search",
+  "title": "search ac repair near me",
+  "data": {
+   "query": "ac repair near me",
+   "time": "2 PM."
+  },
+  "caption": "Would a customer find your service? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#homeservices",
+   "#localbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#bangalore"
+  ]
+ }
+]
