@@ -286,6 +286,81 @@ def search(d):
     return f, dur
 
 
+
+# ---------------------------------------------------------------- cover frame (shown first, used as Reel cover)
+COVER_D = 0.5  # seconds the cover is held at the start of the video
+# Instagram grid crops to the centre 3:4 (y 240..1680), so keep everything in that band.
+
+
+def _chip(im, txt, cy, fill, color, size=44):
+    lay = text_layer(txt, font(BOLD, size), color)
+    w, h = lay.width + 90, lay.height + 30
+    pill(im, (W // 2 - w // 2, cy - h // 2, W // 2 + w // 2, cy + h // 2), fill, radius=h // 2)
+    put_text(im, txt, BOLD, size, color, cy)
+
+
+def _handle(im, dark):
+    put_text(im, HANDLE, MED, 44, SOFT if dark else INK, 1590)
+
+
+def cover_image(idea):
+    d, tpl = idea["data"], idea["template"]
+    if tpl == "myths":
+        topic = re.sub(r"\s*myths?$", "", d.get("title", idea["title"]), flags=re.I).strip()
+        im = amber_bg()
+        _chip(im, "BELIEVE THESE?", 330, INK, AMBER, 46)
+        put_text(im, str(len(d["pairs"])), BOLD, 520, INK, 700)
+        put_text(im, "MYTHS", BOLD, 210, INK, 1000)
+        put_text(im, "about " + topic.lower(), BOLD, 70, WHITE, 1160)
+        stamp(im, "BUSTED", 660, 1360, 100, RED, 8, 1.0)
+        put_text(im, "that cost you customers", MED, 46, INK, 1530)
+        _handle(im, False)
+    elif tpl == "vs":
+        im = amber_bg()
+        _chip(im, d.get("topic", idea["title"]).upper(), 330, INK, AMBER, 44)
+        pill(im, (70, 430, 1010, 800), (255, 244, 215), radius=48, outline=INK)
+        put_text(im, "THE OWNER", MED, 48, (120, 90, 20), 520)
+        put_text(im, "THINKS", BOLD, 140, INK, 660)
+        ImageDraw.Draw(im).ellipse([440, 810, 640, 1010], fill=WHITE, outline=INK, width=8)
+        put_text(im, "VS", BOLD, 90, INK, 910)
+        pill(im, (70, 1020, 1010, 1390), INK, radius=48)
+        put_text(im, "THE CUSTOMER", MED, 48, AMBER, 1110)
+        put_text(im, "DOES", BOLD, 140, WHITE, 1250)
+        put_text(im, "Spot the gap", BOLD, 50, INK, 1500)
+        _handle(im, False)
+    elif tpl == "tips":
+        a, b = d["title"]
+        im = background()
+        glow(im, W // 2, 880, 520, AMBER, 0.35)
+        _chip(im, "SAVE THIS", 330, AMBER, INK, 46)
+        put_text(im, a, MED, 84, WHITE, 640)
+        put_text(im, b.upper(), BOLD, 150 if len(b) < 11 else 120, AMBER, 820)
+        dd = ImageDraw.Draw(im)
+        for i, it in enumerate(d["items"][:4]):
+            y = 1050 + i * 120
+            dd.ellipse([180, y - 36, 252, y + 36], fill=AMBER)
+            put_text(im, str(i + 1), BOLD, 40, INK, y, cx=216)
+            lay = text_layer(" ".join(it) if isinstance(it, list) else it, font(MED, 40), WHITE)
+            im.paste(lay, (310, int(y - lay.height / 2)), lay)
+        _handle(im, True)
+    else:  # search
+        im = background()
+        glow(im, W // 2, 760, 520, (90, 120, 255), 0.4)
+        put_text(im, d.get("time", "11 PM."), BOLD, 330, AMBER, 560)
+        put_text(im, "A customer is searching", MED, 58, WHITE, 800)
+        pill(im, (80, 920, 1000, 1070), (245, 247, 252), radius=75)
+        dd = ImageDraw.Draw(im)
+        dd.ellipse([125, 967, 173, 1015], outline=(120, 130, 150), width=7)
+        dd.line([(167, 1011), (191, 1035)], fill=(120, 130, 150), width=7)
+        q = d["query"]
+        put_text(im, q, MED, 40 if len(q) < 24 else 34, (30, 40, 65), 995, cx=600)
+        put_text(im, "Will they find YOU?", BOLD, 84, AMBER, 1260)
+        for s_ in range(5):
+            star(dd, 330 + s_ * 105, 1420, 36, AMBER)
+        _handle(im, True)
+    return im
+
+
 TEMPLATES = {"myths": myths, "vs": vs, "tips": tips, "search": search}
 
 
@@ -300,11 +375,14 @@ def load():
     return cal, posted
 
 
-def render_video(fn, dur, out):
+def render_video(fn, dur, out, cover=None):
     tmp = out[:-4] + ".part.mp4"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    cb = cover.tobytes() if cover is not None else None
+    for _ in range(int(COVER_D * FPS) if cb else 0):
+        pr.stdin.write(cb)
     for i in range(int(dur * FPS)):
         pr.stdin.write(fn(i / FPS).tobytes())
     pr.stdin.close()
@@ -318,6 +396,7 @@ def main():
     ap.add_argument("--next", action="store_true")
     ap.add_argument("--id", type=int)
     ap.add_argument("--stills", type=int)
+    ap.add_argument("--cover", action="store_true", help="with --id: write cover PNG only")
     a = ap.parse_args()
     cal, posted = load()
     idea = None
@@ -329,6 +408,12 @@ def main():
         if not idea:
             sys.exit("NO_IDEAS_LEFT: add more ideas to calendar.json")
     fn, dur = TEMPLATES[idea["template"]](idea["data"])
+    if a.cover:
+        os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
+        p = os.path.join(ROOT, "out", f"cover_{idea['id']}.png")
+        cover_image(idea).save(p)
+        print(p)
+        return
     if a.stills:
         pts = [1.0, dur * 0.3, dur * 0.55, dur - 2.5]
         ims = [fn(t).resize((360, 640)) for t in pts]
@@ -343,7 +428,11 @@ def main():
     os.makedirs(os.path.join(ROOT, "reels"), exist_ok=True)
     name = f"reel-{idea['id']:03d}-{slug(idea['title'])}.mp4"
     out_path = os.path.join(ROOT, "reels", name)
-    render_video(fn, dur, out_path)
+    cov = cover_image(idea)
+    os.makedirs(os.path.join(ROOT, "covers"), exist_ok=True)
+    cov.save(os.path.join(ROOT, "covers", name[:-4] + ".png"))
+    render_video(fn, dur, out_path, cov)
+    dur += COVER_D
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from music import add_music
     add_music(out_path, idea["id"])
