@@ -117,5 +117,16 @@ search("home tutor near me", "8 PM.", "Would a parent find your classes?", ["#tu
 search("best salon near me", "10 PM.", "Would a new client find your salon?", ["#salon", "#beautymarketing"])
 search("ac repair near me", "2 PM.", "Would a customer find your service?", ["#homeservices", "#localbusiness"])
 
+# Rotate formats so two days in a row never look alike: vs, tips, search, myths.
+# Ids stay the same; only the order that make_reel.py --next follows changes.
+ROTATION = ["vs", "tips", "search", "myths"]
+queues = {t: [x for x in ideas if x["template"] == t and x["id"] >= 6] for t in ROTATION}
+ordered = [x for x in ideas if x["id"] < 6]
+while any(queues.values()):
+    for t in ROTATION:
+        if queues[t]:
+            ordered.append(queues[t].pop(0))
+ideas = ordered
+
 json.dump(ideas, open(os.path.join(ROOT, "calendar.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-print(len(ideas), "ideas, ids", ideas[0]["id"], "to", ideas[-1]["id"])
+print(len(ideas), "ideas, ids", min(x["id"] for x in ideas), "to", max(x["id"] for x in ideas))

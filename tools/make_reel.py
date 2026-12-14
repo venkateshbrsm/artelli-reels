@@ -11,6 +11,7 @@ by the caller (it appends the id to posted.json).
 import argparse, json, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
+import brand
 from brand import (W, H, FPS, BOLD, MED, REG, NAVY1, AMBER, WHITE, SOFT, ease, reveal, put_text, pill, glow,
                    background, text_layer, font)
 
@@ -19,6 +20,27 @@ INK = (14, 26, 48)
 RED = (222, 52, 52)
 HANDLE = "@artelli.digital"
 GOLD_BAND = (255, 196, 70)
+CARD = (24, 52, 94)
+HALO = (90, 120, 255)
+
+# One colour scheme per format. myths keeps the original amber and navy.
+THEMES = {
+    "vs": {"AMBER": (46, 190, 175), "GOLD_BAND": (92, 209, 196), "INK": (6, 44, 48), "WHITE": (255, 246, 224)},
+    "tips": {"NAVY1": (28, 9, 54), "NAVY2": (68, 30, 116), "AMBER": (190, 242, 70), "SOFT": (216, 200, 242),
+             "INK": (30, 12, 56), "CARD": (86, 46, 140)},
+    "search": {"NAVY1": (214, 72, 66), "NAVY2": (160, 40, 62), "AMBER": (255, 232, 166), "SOFT": (255, 224, 218),
+               "INK": (60, 16, 26), "HALO": (255, 190, 160)},
+}
+
+
+def set_theme(template):
+    t = THEMES.get(template, {})
+    g = globals()
+    g.update(t)
+    for k in ("NAVY1", "NAVY2"):
+        if k in t:
+            setattr(brand, k, t[k])
+    brand._bg = None
 
 
 def star(d, cx, cy, r, color):
@@ -53,7 +75,8 @@ def amber_bg():
     return im
 
 
-def fade_in(im, t, base=NAVY1, d=0.25):
+def fade_in(im, t, base=None, d=0.25):
+    base = base or NAVY1
     if t < d:
         return Image.blend(Image.new("RGB", (W, H), base), im, t / d)
     return im
@@ -196,7 +219,7 @@ def tips(d):
                 if p <= 0:
                     continue
                 y = 460 + i * 250
-                pill(im, (70 + int((1 - p) * 700), y, 1010 + int((1 - p) * 700), y + 200), (24, 52, 94), alpha=p, radius=36)
+                pill(im, (70 + int((1 - p) * 700), y, 1010 + int((1 - p) * 700), y + 200), CARD, alpha=p, radius=36)
                 dd = ImageDraw.Draw(im)
                 x0 = int((1 - p) * 700)
                 dd.ellipse([110 + x0, y + 50, 210 + x0, y + 150], fill=AMBER)
@@ -223,7 +246,7 @@ def search(d):
     def f(t):
         if t < 2.4:
             im = background()
-            glow(im, W // 2, 900, 460, (90, 120, 255), 0.35)
+            glow(im, W // 2, 900, 460, HALO, 0.35)
             p, dy = reveal(t, 0.2)
             put_text(im, d.get("time", "11 PM."), BOLD, 200, AMBER, 820, p, dy)
             p, dy = reveal(t, 0.9)
@@ -277,7 +300,7 @@ def search(d):
             p, dy = reveal(tt, 9.8)
             put_text(im, "Be the one they find.", BOLD, 66, AMBER, 1620, p, dy)
             p, dy = reveal(tt, 10.2, 0.4)
-            put_text(im, "Illustration only", REG, 28, (120, 140, 170), 1840, p)
+            put_text(im, "Illustration only", REG, 28, SOFT, 1840, p)
         else:
             im = background()
             glow(im, W // 2, 420, 380, AMBER, 0.3)
@@ -305,6 +328,7 @@ def _handle(im, dark):
 
 def cover_image(idea):
     d, tpl = idea["data"], idea["template"]
+    set_theme(tpl)
     if tpl == "myths":
         topic = re.sub(r"\s*myths?$", "", d.get("title", idea["title"]), flags=re.I).strip()
         im = amber_bg()
@@ -345,7 +369,7 @@ def cover_image(idea):
         _handle(im, True)
     else:  # search
         im = background()
-        glow(im, W // 2, 760, 520, (90, 120, 255), 0.4)
+        glow(im, W // 2, 760, 520, HALO, 0.4)
         put_text(im, d.get("time", "11 PM."), BOLD, 330, AMBER, 560)
         put_text(im, "A customer is searching", MED, 58, WHITE, 800)
         pill(im, (80, 920, 1000, 1070), (245, 247, 252), radius=75)
@@ -407,6 +431,7 @@ def main():
         idea = next((x for x in cal if x["id"] not in posted), None)
         if not idea:
             sys.exit("NO_IDEAS_LEFT: add more ideas to calendar.json")
+    set_theme(idea["template"])
     fn, dur = TEMPLATES[idea["template"]](idea["data"])
     if a.cover:
         os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
