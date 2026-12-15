@@ -505,6 +505,7 @@ def chat(d):
                 pill(im, (70, 1400, 1010, 1660), (0, 0, 0), alpha=0.35 * ep, radius=48)
                 put_text(im, end[0], BOLD, 72, AMBER, 1485, ep, (1 - ep) * 30)
                 put_text(im, end[1], BOLD, 72, WHITE, 1580, ep, (1 - ep) * 30)
+                put_text(im, "Illustration only", REG, 28, SOFT, 1700, ep)
         else:
             im = _dark_outro(t - intro - chat_d - end_d)
         return fade_in(im, t)
@@ -586,6 +587,7 @@ def quiz(d):
                 _tick(dd, gx1 - 50, gy0 + 20, WHITE, 10)
                 put_text(im, d["answer"][0], BOLD, 56, INK, 1530, pa, (1 - pa) * 30)
                 put_text(im, d["answer"][1], BOLD, 56, WHITE, 1610, pa, (1 - pa) * 30)
+                put_text(im, "Illustration only", REG, 28, SOFT if False else INK, 1690, pa)
         else:
             im = outro_amber(t - intro - body, l1, l2)
         return fade_in(im, t, INK, 0.2)
@@ -640,6 +642,7 @@ def makeover(d):
             if ep > 0:
                 put_text(im, end[0], BOLD, 62, AMBER, 1510, ep, (1 - ep) * 30)
                 put_text(im, end[1], BOLD, 62, WHITE, 1595, ep, (1 - ep) * 30)
+                put_text(im, "Illustration only", REG, 28, SOFT, 1700, ep)
         else:
             im = _dark_outro(t - intro - mk)
         return fade_in(im, t)

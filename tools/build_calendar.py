@@ -7,7 +7,8 @@ ideas = []
 
 def add(template, title, data, caption, tags):
     ideas.append({"id": 4 + len(ideas), "template": template, "title": title, "data": data,
-                  "caption": caption + " " + CTA, "tags": tags + BASE})
+                  "caption": caption if any(k in caption for k in ("Save ", "Share ", "Which", "Comment ")) else caption + " " + CTA,
+                  "tags": list(dict.fromkeys(tags + BASE))[:8]})
 
 def myths(title, pairs, caption, tags):
     add("myths", title, {"title": title, "pairs": pairs}, caption, tags)
@@ -132,22 +133,22 @@ chat(("Salon owners:", "Late enquiry"), "New customer", [
  ("them", "Any haircut slot tomorrow?", "11:42 PM"), ("them", "Hello? Are you open?", "11:58 PM"),
  ("note", "No reply for 9 hours", ""), ("me", "Sorry, just saw this!", "8:50 AM"),
  ("them", "Booked elsewhere. Thanks.", "8:52 AM")],
- ("Slow replies", "lose bookings."), "A late reply can cost a booking.", ["#salonowner", "#whatsappbusiness"])
+ ("Fix: turn on a", "WhatsApp auto-reply."), "A 9-hour silence lost this booking. Tip: in WhatsApp Business, switch on the away message so every late enquiry gets an instant reply. Save this for later.", ["#salonowner", "#whatsappbusiness", "#smallbusinessindia", "#digitalmarketingindia"])
 quiz(("Clinic owners:", "Who gets the call?"),
  {"name": "Clinic A", "pts": [("Real photos of the clinic", True), ("Every review answered", True), ("Timings clearly listed", True)]},
  {"name": "Clinic B", "pts": [("No photos at all", False), ("No reviews yet", False), ("Timings missing", False)]},
- "a", ("Patients call the clinic", "they can trust."), "Two clinics, one patient. Who gets the call?", ["#clinicmarketing", "#googlebusinessprofile"])
+ "a", ("Add photos, list timings,", "reply to reviews."), "Two clinics, one patient. Which one would you call? Three free fixes on your Google profile make the difference. Share this with a clinic owner.", ["#clinicmarketing", "#googlebusinessprofile", "#smallbusinessindia", "#digitalmarketingindia"])
 makeover(("Dental clinics:", "Google profile"), "Your Dental Clinic", [
  ("Photos", "12 real photos"), ("Timings", "9 AM to 8 PM"), ("Phone", "One tap to call"), ("Reviews", "Every review answered")],
- ("A full profile", "gets the call."), "Four small fixes that help patients choose you.", ["#dentist", "#googlebusinessprofile"])
+ ("Fill all 4 fields", "on Google today."), "Is your Google profile complete? Photos, timings, phone and reviews are free to fix today. Save this checklist.", ["#dentist", "#googlebusinessprofile", "#smallbusinessindia", "#digitalmarketingindia"])
 chat(("Restaurant owners:", "Party orders"), "New customer", [
  ("them", "Do you take party orders?", "4:10 PM"), ("them", "Need 40 plates Saturday.", "4:11 PM"),
  ("me", "Yes! Menu sent just now.", "4:13 PM"), ("them", "Great, booking with you.", "4:20 PM")],
- ("A quick reply", "wins the order."), "A quick reply can win a big order.", ["#restaurantowner", "#whatsappbusiness"])
+ ("Save your menu as a", "WhatsApp quick reply."), "A 40-plate order was won in minutes. Tip: save your menu and prices as a quick reply in WhatsApp Business. Comment if party orders reach you on WhatsApp.", ["#restaurantowner", "#whatsappbusiness", "#smallbusinessindia", "#digitalmarketingindia"])
 quiz(("Boutique owners:", "Who gets the click?"),
  {"name": "Boutique A", "pts": [("Old, dark photos", False), ("Last post: 3 months ago", False), ("No prices shown", False)]},
  {"name": "Boutique B", "pts": [("Fresh, bright photos", True), ("A new post every week", True), ("Prices on the page", True)]},
- "b", ("Shoppers follow the page", "that looks alive."), "Two boutiques, one shopper. Who wins the click?", ["#boutique", "#instagrammarketing"])
+ "b", ("Post weekly, show prices,", "use bright photos."), "Two boutiques, one shopper. Which one would you follow? Save these three Instagram habits.", ["#boutique", "#instagrammarketing", "#smallbusinessindia", "#digitalmarketingindia"])
 makeover(("Restaurant owners:", "Instagram page"), "Your Restaurant", [
  ("Bio", "Cuisine and city"), ("Link", "One tap to order"), ("Highlights", "Best dishes saved"), ("Pinned post", "Today's special")],
  ("A clear page", "gets more orders."), "Four small fixes for a restaurant Instagram page.", ["#restaurantmarketing", "#instagramtips"])
