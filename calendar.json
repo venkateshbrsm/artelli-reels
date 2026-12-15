@@ -79,14 +79,14 @@
   "title": "Late enquiry",
   "data": {
    "title": [
-    "Salon owners:",
+    "Business owners:",
     "Late enquiry"
    ],
    "contact": "New customer",
    "msgs": [
     [
      "them",
-     "Any haircut slot tomorrow?",
+     "Any slot free tomorrow?",
      "11:42 PM"
     ],
     [
@@ -117,7 +117,7 @@
   },
   "caption": "A 9-hour silence lost this booking. Tip: in WhatsApp Business, switch on the away message so every late enquiry gets an instant reply. Save this for later.",
   "tags": [
-   "#salonowner",
+   "#smallbusiness",
    "#whatsappbusiness",
    "#smallbusinessindia",
    "#digitalmarketingindia",
@@ -187,13 +187,13 @@
  {
   "id": 34,
   "template": "makeover",
-  "title": "Dental clinics:",
+  "title": "Business owners:",
   "data": {
    "title": [
-    "Dental clinics:",
+    "Business owners:",
     "Google profile"
    ],
-   "biz": "Your Dental Clinic",
+   "biz": "Your Business",
    "fields": [
     [
      "Photos",
@@ -219,7 +219,7 @@
   },
   "caption": "Is your Google profile complete? Photos, timings, phone and reviews are free to fix today. Save this checklist.",
   "tags": [
-   "#dentist",
+   "#localbusiness",
    "#googlebusinessprofile",
    "#smallbusinessindia",
    "#digitalmarketingindia",
@@ -416,14 +416,14 @@
  {
   "id": 36,
   "template": "quiz",
-  "title": "Boutique owners:",
+  "title": "Business owners:",
   "data": {
    "q": [
-    "Boutique owners:",
+    "Business owners:",
     "Who gets the click?"
    ],
    "a": {
-    "name": "Boutique A",
+    "name": "Business A",
     "pts": [
      [
       "Old, dark photos",
@@ -440,7 +440,7 @@
     ]
    },
    "b": {
-    "name": "Boutique B",
+    "name": "Business B",
     "pts": [
      [
       "Fresh, bright photos",
@@ -462,9 +462,9 @@
     "use bright photos."
    ]
   },
-  "caption": "Two boutiques, one shopper. Which one would you follow? Save these three Instagram habits.",
+  "caption": "Two businesses, one shopper. Which one would you follow? Save these three Instagram habits.",
   "tags": [
-   "#boutique",
+   "#smallbusiness",
    "#instagrammarketing",
    "#smallbusinessindia",
    "#digitalmarketingindia",
