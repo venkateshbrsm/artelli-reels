@@ -45,3 +45,8 @@ actual frames.
 - Compare at similar ages (24 hours and 72 hours). Change one big thing at a time. Do not repeat formats that did
   badly without a real change. Targets 100, 500, 1,000 views are experiments, not promises.
 - Keep a short results log in docs/RESULTS.md (reel id, topic, layout, hook, views at 24h and 72h, notes).
+
+## Universal vs trade-specific test (15 Dec 2026, Venkatesh)
+- The pain points are the same for every business, so a reel can be universal ("Business owners:") with a trade used only as the example inside the story.
+- For two weeks, alternate: universal titles and trade titles (about half each). Log which kind each reel is in docs/RESULTS.md (column "audience: universal or trade").
+- After two weeks compare views, saves and shares at 24 h and 72 h, then keep the better one as the default.
