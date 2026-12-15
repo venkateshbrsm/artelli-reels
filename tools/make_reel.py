@@ -716,7 +716,8 @@ def cover_image(idea):
         put_text(im, d["msgs"][0][1], MED, 40, INK, 930, cx=410)
         pill(im, (300, 1060, 1020, 1200), AMBER, radius=44)
         put_text(im, "...", BOLD, 70, INK, 1130, cx=660)
-        put_text(im, d["end"][0] + " " + d["end"][1], BOLD, 54, WHITE, 1420)
+        put_text(im, d["end"][0], BOLD, fit(d["end"][0], 58, 900), AMBER, 1400)
+        put_text(im, d["end"][1], BOLD, fit(d["end"][1], 58, 900), WHITE, 1475)
         _handle(im, True)
     elif tpl == "quiz":
         im = amber_bg()
