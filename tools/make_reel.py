@@ -85,8 +85,47 @@ def simple_check(idea):
     return not bad
 
 
+# ---- colour schemes (Venkatesh, 15 Dec 2026: a different colour for every reel, and no more myths)
+def _lighter(c, k=0.35):
+    return tuple(int(v + (255 - v) * k) for v in c)
+
+
+# light family (myths-style and vs): background colour, text ink, accent text
+LIGHT = [
+    {"AMBER": (46, 190, 175), "INK": (6, 44, 48), "WHITE": (255, 246, 224)},     # teal
+    {"AMBER": (244, 112, 92), "INK": (58, 16, 14), "WHITE": (255, 248, 236)},    # coral
+    {"AMBER": (86, 156, 240), "INK": (10, 28, 66), "WHITE": (255, 252, 240)},    # sky blue
+    {"AMBER": (156, 118, 236), "INK": (34, 14, 70), "WHITE": (255, 250, 238)},   # violet
+    {"AMBER": (54, 182, 112), "INK": (6, 44, 26), "WHITE": (255, 250, 232)},     # green
+    {"AMBER": (255, 156, 56), "INK": (62, 28, 4), "WHITE": (255, 250, 236)},     # orange
+    {"AMBER": (236, 96, 152), "INK": (66, 10, 38), "WHITE": (255, 248, 240)},    # pink
+]
+# dark family (tips and search): gradient pair, bright accent, soft text, card and glow colours
+DARK = [
+    {"NAVY1": (28, 9, 54), "NAVY2": (68, 30, 116), "AMBER": (190, 242, 70), "SOFT": (216, 200, 242),
+     "INK": (30, 12, 56), "CARD": (86, 46, 140), "HALO": (160, 120, 255)},       # purple and lime
+    {"NAVY1": (7, 20, 40), "NAVY2": (16, 42, 78), "AMBER": (255, 176, 32), "SOFT": (190, 205, 225),
+     "INK": (14, 26, 48), "CARD": (24, 52, 94), "HALO": (90, 120, 255)},         # navy and amber
+    {"NAVY1": (8, 38, 32), "NAVY2": (18, 86, 70), "AMBER": (255, 200, 150), "SOFT": (200, 235, 220),
+     "INK": (8, 40, 34), "CARD": (30, 100, 82), "HALO": (90, 220, 170)},         # forest and peach
+    {"NAVY1": (60, 10, 40), "NAVY2": (130, 24, 84), "AMBER": (255, 176, 204), "SOFT": (255, 218, 232),
+     "INK": (60, 10, 40), "CARD": (150, 40, 100), "HALO": (255, 120, 170)},      # wine and pink
+    {"NAVY1": (6, 30, 66), "NAVY2": (14, 90, 150), "AMBER": (255, 226, 90), "SOFT": (200, 228, 250),
+     "INK": (6, 30, 66), "CARD": (24, 100, 160), "HALO": (90, 190, 255)},        # ocean and yellow
+    {"NAVY1": (20, 24, 30), "NAVY2": (44, 52, 66), "AMBER": (90, 230, 230), "SOFT": (200, 215, 225),
+     "INK": (14, 20, 26), "CARD": (52, 64, 82), "HALO": (90, 200, 220)},         # charcoal and cyan
+    {"NAVY1": (214, 72, 66), "NAVY2": (160, 40, 62), "AMBER": (255, 232, 166), "SOFT": (255, 224, 218),
+     "INK": (60, 16, 26), "CARD": (130, 30, 52), "HALO": (255, 190, 160)},       # red and cream
+]
+PALETTE_INDEX = 0   # set per reel in main(); counts reels already posted so each reel differs from the last
+
+
 def set_theme(template):
-    t = THEMES.get(template, {})
+    if template in ("myths", "vs"):
+        t = dict(LIGHT[PALETTE_INDEX % len(LIGHT)])
+        t["GOLD_BAND"] = _lighter(t["AMBER"])
+    else:
+        t = dict(DARK[PALETTE_INDEX % len(DARK)])
     g = globals()
     g.update(t)
     for k in ("NAVY1", "NAVY2"):
@@ -491,10 +530,15 @@ def main():
         want = a.id or a.stills
         idea = next(x for x in cal if x["id"] == want)
     else:
-        idea = next((x for x in cal if x["id"] not in posted), None)
+        # no more myths; never the same format twice in a row
+        last_tpl = next((x["template"] for x in cal if posted and x["id"] == posted[-1]), None)
+        pool = [x for x in cal if x["id"] not in posted and x["template"] != "myths"]
+        idea = next((x for x in pool if x["template"] != last_tpl), None) or next(iter(pool), None)
         if not idea:
             sys.exit("NO_IDEAS_LEFT: add more ideas to calendar.json")
     simple_check(idea)
+    global PALETTE_INDEX
+    PALETTE_INDEX = posted.index(idea["id"]) if idea["id"] in posted else len(posted)
     set_theme(idea["template"])
     fn, dur = TEMPLATES[idea["template"]](idea["data"])
     if a.cover:
