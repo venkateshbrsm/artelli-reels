@@ -35,7 +35,7 @@ THEMES = {
 
 # ---- reading time (Venkatesh, 15 Dec 2026: every scene must give viewers time to read, and stay simple)
 WPS = 2.5        # words per second a viewer can comfortably read on a phone
-OUTRO_D = 6.8    # contact scene length; the phone number stays on screen for about 4 seconds
+OUTRO_D = 5.2    # contact scene length (short closing); the phone number stays on screen for about 4 seconds
 JARGON = {"roi", "kpi", "ctr", "cpc", "cpm", "funnel", "conversion", "conversions", "retargeting", "algorithm",
           "analytics", "omnichannel", "synergy", "optimisation", "optimization", "leverage"}
 
@@ -157,11 +157,11 @@ def closing(im, t, dark=True, y0=640, line2="Website  |  Software  |  Digital Ma
     put_text(im, "DIGITAL CONSULTANTS", MED, 50, w, y0 + 110, p, dy)
     p, dy = reveal(t, 0.7)
     put_text(im, line2, REG, 34, s, y0 + 205, p, dy)
-    p, dy = reveal(t, 1.2)
+    p, dy = reveal(t, 0.9)
     put_text(im, "Serving businesses across India", MED, 44, w, y0 + 380, p, dy)
-    p, dy = reveal(t, 1.6)
+    p, dy = reveal(t, 1.1)
     put_text(im, "+91 7760111184", BOLD, 88, a, y0 + 530, p, dy)
-    p, dy = reveal(t, 2.0)
+    p, dy = reveal(t, 1.4)
     put_text(im, "artellidigital.com", MED, 54, web_col, y0 + 680, p, dy)
     put_text(im, HANDLE, REG, 46, s if dark else INK, y0 + 770, p, dy)
 
@@ -203,11 +203,11 @@ def outro_amber(tt, l1, l2):
     put_text(im, "DIGITAL CONSULTANTS", MED, 46, INK, 930, p, dy)
     p, dy = reveal(tt, 1.5)
     put_text(im, "Website  |  Software  |  Digital Marketing", REG, 34, (60, 50, 20), 1015, p, dy)
-    p, dy = reveal(tt, 1.9)
+    p, dy = reveal(tt, 1.3)
     put_text(im, "Serving businesses across India", MED, 42, INK, 1130, p, dy)
-    p, dy = reveal(tt, 2.2)
+    p, dy = reveal(tt, 1.5)
     put_text(im, "+91 7760111184", BOLD, 90, INK, 1260, p, dy)
-    p, dy = reveal(tt, 2.6)
+    p, dy = reveal(tt, 1.8)
     put_text(im, "artellidigital.com", MED, 54, WHITE, 1380, p, dy)
     put_text(im, HANDLE, REG, 44, INK, 1465, p, dy)
     return im
@@ -447,8 +447,8 @@ def chat(d):
     msgs = d["msgs"]                       # [who, text, time]; who: them / me / note
     title = d["title"]
     end = d["end"]
-    intro = max(2.6, hold(title, d.get("sub", "A chat you may know.")))
-    appear = [0.6]
+    intro = 0.0   # no title card: the chat is on screen from the first frame
+    appear = [0.3]
     for m in msgs[:-1]:
         appear.append(appear[-1] + hold(m[1], base=0.7, floor=1.6))
     chat_d = appear[-1] + hold(msgs[-1][1], base=0.7, floor=1.6) + 0.4
@@ -468,14 +468,20 @@ def chat(d):
         elif t < intro + chat_d + end_d:
             tt = t - intro
             im = background()
+            glow(im, W // 2 + int(120 * math.sin(tt * 0.9)), 1000, 520, HALO, 0.25)
             pill(im, (0, 250, W, 400), CARD, radius=0)
             dd = ImageDraw.Draw(im)
             dd.ellipse([70, 285, 150, 365], fill=AMBER)
-            put_text(im, d.get("contact", "New customer"), BOLD, 46, WHITE, 310, 1.0, 0, cx=470)
-            put_text(im, "typing on WhatsApp", REG, 30, SOFT, 360, 1.0, 0, cx=470)
+            hook = title[0] + " " + title[1]
+            put_text(im, hook, BOLD, fit(hook, 46, 800), WHITE, 310, 1.0, 0, cx=590)
+            put_text(im, "WhatsApp enquiry  |  " + d.get("contact", "New customer"), REG, 30, SOFT, 360, 1.0, 0, cx=590)
             y = 470
             for i, (who, txt, tm) in enumerate(msgs):
                 p = ease((tt - appear[i]) / 0.4)
+                if who == "them" and p <= 0 and tt > appear[i] - 0.9:
+                    for k_ in range(3):
+                        r_ = 9 + 4 * math.sin(tt * 9 + k_ * 1.2)
+                        ImageDraw.Draw(im).ellipse([100 + k_ * 36 - r_, y + 60 - r_, 100 + k_ * 36 + r_, y + 60 + r_], fill=(240, 244, 250))
                 if who == "note":
                     if p > 0:
                         lay = text_layer(txt, font(MED, 36), SOFT)
@@ -511,10 +517,10 @@ def quiz(d):
     cards = [d["a"], d["b"]]
     win = 0 if d.get("win", "a") == "a" else 1
     l1, l2 = d.get("outro", ["Be the one", "they choose."])
-    intro = max(2.6, hold(q))
+    intro = 0.0   # no title card: the question and first card are on screen straight away
     ra = 0.5 + hold([p[0] for p in cards[0]["pts"]], base=0.8)
     rb = hold([p[0] for p in cards[1]["pts"]], base=0.8)
-    think = 2.4
+    think = 1.8
     reveal_d = hold(d["answer"]) + 1.0
     body = ra + rb + think + reveal_d
     dur = intro + body + OUTRO_D
@@ -554,8 +560,9 @@ def quiz(d):
         elif t < intro + body:
             tt = t - intro
             im = amber_bg()
-            put_text(im, q[1], BOLD, 58, INK, 310, ease(tt / 0.4))
-            card(im, 0, tt, 0.2)
+            put_text(im, q[0], BOLD, 46, INK, 275, 1.0)
+            put_text(im, q[1], BOLD, fit(q[1], 70, 880), WHITE, 345, 1.0)
+            card(im, 0, tt, 0.1)
             card(im, 1, tt, ra)
             tq = ra + rb
             if tt > tq:
@@ -589,8 +596,8 @@ def makeover(d):
     """A business profile card that fills in field by field, each one ticked."""
     fields = d["fields"]               # [label, value]
     title, end = d["title"], d["end"]
-    intro = max(2.6, hold(title, d.get("sub", "Fix it in one afternoon.")))
-    ap = [1.2]
+    intro = 0.0   # no title card: the profile card is on screen from the first frame
+    ap = [1.4]
     for lab, val in fields[:-1]:
         ap.append(ap[-1] + hold(lab, val, base=0.9))
     mk = ap[-1] + hold(fields[-1][0], fields[-1][1], base=0.9) + hold(end) + 0.8
@@ -609,27 +616,30 @@ def makeover(d):
         elif t < intro + mk:
             tt = t - intro
             im = background()
-            pill(im, (60, 300, 1020, 1480), CARD, radius=56)
+            glow(im, W // 2 + int(120 * math.sin(tt * 0.9)), 900, 500, AMBER, 0.18)
+            put_text(im, title[0], MED, 48, WHITE, 275, 1.0)
+            put_text(im, title[1], BOLD, fit(title[1], 76, 880), AMBER, 350, 1.0)
+            pill(im, (60, 430, 1020, 1430), CARD, radius=56)
             dd = ImageDraw.Draw(im)
-            put_text(im, d["biz"], BOLD, 54, WHITE, 390, ease(tt / 0.5))
+            put_text(im, d["biz"], BOLD, 50, WHITE, 505, 1.0)
             for s in range(5):
-                star(dd, 380 + s * 78, 465, 28, AMBER)
+                star(dd, 380 + s * 78, 570, 26, AMBER)
             for i, (lab, val) in enumerate(fields):
-                y = 560 + i * 215
+                y = 640 + i * 190
                 done = ease((tt - ap[i]) / 0.5)
-                pill(im, (100, y, 980, y + 175), NAVY1, radius=36, outline=SOFT if done < 0.5 else None)
-                put_text(im, lab, MED, 34, SOFT, y + 52, 1.0, 0, cx=330)
+                pill(im, (100, y, 980, y + 165), NAVY1, radius=36, outline=SOFT if done < 0.5 else None)
+                put_text(im, lab, MED, 34, SOFT, y + 48, 1.0, 0, cx=330)
                 if done < 0.5:
-                    put_text(im, "Missing", MED, 44, (230, 110, 110), y + 114, 1.0 - done * 2, 0, cx=330)
-                    dd.ellipse([860, y + 62, 930, y + 132], outline=(230, 110, 110), width=6)
+                    put_text(im, "Missing", MED, 44, (230, 110, 110), y + 108, 1.0 - done * 2, 0, cx=330)
+                    dd.ellipse([860, y + 48, 930, y + 118], outline=(230, 110, 110), width=6)
                 if done > 0:
-                    put_text(im, val, BOLD, 44, WHITE, y + 114, done, (1 - done) * 20, cx=480)
-                    dd.ellipse([860, y + 62, 930, y + 132], fill=(46, 170, 96))
-                    _tick(dd, 895, y + 98, WHITE, 8)
+                    put_text(im, val, BOLD, 44, WHITE, y + 108, done, (1 - done) * 20, cx=480)
+                    dd.ellipse([860, y + 48, 930, y + 118], fill=(46, 170, 96))
+                    _tick(dd, 895, y + 84, WHITE, 8)
             ep = ease((tt - ap[-1] - hold(fields[-1][0], fields[-1][1], base=0.9)) / 0.6)
             if ep > 0:
-                put_text(im, end[0], BOLD, 62, AMBER, 1560, ep, (1 - ep) * 30)
-                put_text(im, end[1], BOLD, 62, WHITE, 1650, ep, (1 - ep) * 30)
+                put_text(im, end[0], BOLD, 62, AMBER, 1510, ep, (1 - ep) * 30)
+                put_text(im, end[1], BOLD, 62, WHITE, 1595, ep, (1 - ep) * 30)
         else:
             im = _dark_outro(t - intro - mk)
         return fade_in(im, t)
