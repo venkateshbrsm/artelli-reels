@@ -21,6 +21,16 @@ def tips(title, items, caption, tags):
 def search(query, time, caption, tags):
     add("search", "search " + query, {"query": query, "time": time}, caption, tags)
 
+def chat(title, contact, msgs, end, caption, tags):
+    add("chat", title[1], {"title": title, "contact": contact, "msgs": msgs, "end": end}, caption, tags)
+
+def quiz(q, a, b, win, answer, caption, tags):
+    add("quiz", q[0], {"q": q, "a": a, "b": b, "win": win, "answer": answer}, caption, tags)
+
+def makeover(title, biz, fields, end, caption, tags):
+    add("makeover", title[0], {"title": title, "biz": biz, "fields": fields, "end": end}, caption, tags)
+
+
 myths("Social media myths", [
  ("Posting once a week", "is enough.", "Consistency builds", "trust and reach."),
  ("Only young people", "use Instagram.", "Your customers", "are scrolling it too."),
@@ -117,9 +127,45 @@ search("home tutor near me", "8 PM.", "Would a parent find your classes?", ["#tu
 search("best salon near me", "10 PM.", "Would a new client find your salon?", ["#salon", "#beautymarketing"])
 search("ac repair near me", "2 PM.", "Would a customer find your service?", ["#homeservices", "#localbusiness"])
 
+# ---- 15 Dec 2026: fresh formats (chat, quiz, makeover); one business type per reel, all-India
+chat(("Salon owners:", "Late enquiry"), "New customer", [
+ ("them", "Any haircut slot tomorrow?", "11:42 PM"), ("them", "Hello? Are you open?", "11:58 PM"),
+ ("note", "No reply for 9 hours", ""), ("me", "Sorry, just saw this!", "8:50 AM"),
+ ("them", "Booked elsewhere. Thanks.", "8:52 AM")],
+ ("Slow replies", "lose bookings."), "A late reply can cost a booking.", ["#salonowner", "#whatsappbusiness"])
+quiz(("Clinic owners:", "Who gets the call?"),
+ {"name": "Clinic A", "pts": [("Real photos of the clinic", True), ("Every review answered", True), ("Timings clearly listed", True)]},
+ {"name": "Clinic B", "pts": [("No photos at all", False), ("No reviews yet", False), ("Timings missing", False)]},
+ "a", ("Patients call the clinic", "they can trust."), "Two clinics, one patient. Who gets the call?", ["#clinicmarketing", "#googlebusinessprofile"])
+makeover(("Dental clinics:", "Google profile"), "Your Dental Clinic", [
+ ("Photos", "12 real photos"), ("Timings", "9 AM to 8 PM"), ("Phone", "One tap to call"), ("Reviews", "Every review answered")],
+ ("A full profile", "gets the call."), "Four small fixes that help patients choose you.", ["#dentist", "#googlebusinessprofile"])
+chat(("Restaurant owners:", "Party orders"), "New customer", [
+ ("them", "Do you take party orders?", "4:10 PM"), ("them", "Need 40 plates Saturday.", "4:11 PM"),
+ ("me", "Yes! Menu sent just now.", "4:13 PM"), ("them", "Great, booking with you.", "4:20 PM")],
+ ("A quick reply", "wins the order."), "A quick reply can win a big order.", ["#restaurantowner", "#whatsappbusiness"])
+quiz(("Boutique owners:", "Who gets the click?"),
+ {"name": "Boutique A", "pts": [("Old, dark photos", False), ("Last post: 3 months ago", False), ("No prices shown", False)]},
+ {"name": "Boutique B", "pts": [("Fresh, bright photos", True), ("A new post every week", True), ("Prices on the page", True)]},
+ "b", ("Shoppers follow the page", "that looks alive."), "Two boutiques, one shopper. Who wins the click?", ["#boutique", "#instagrammarketing"])
+makeover(("Restaurant owners:", "Instagram page"), "Your Restaurant", [
+ ("Bio", "Cuisine and city"), ("Link", "One tap to order"), ("Highlights", "Best dishes saved"), ("Pinned post", "Today's special")],
+ ("A clear page", "gets more orders."), "Four small fixes for a restaurant Instagram page.", ["#restaurantmarketing", "#instagramtips"])
+chat(("Coaching centres:", "Parent enquiry"), "Parent", [
+ ("them", "What are your batch timings?", "6:05 PM"), ("note", "Reply came after 2 days", ""),
+ ("me", "Timings are 5 to 8 PM.", "Two days later"), ("them", "We joined another class.", "6:30 PM")],
+ ("Put timings where", "parents can see."), "Parents decide fast. Make answers easy to find.", ["#coachingcentre", "#educationmarketing"])
+quiz(("Tuition teachers:", "Who gets the call?"),
+ {"name": "Teacher A", "pts": [("Phone number hidden", False), ("No results shown", False), ("No parent reviews", False)]},
+ {"name": "Teacher B", "pts": [("Number at the top", True), ("Student results shown", True), ("Parent reviews", True)]},
+ "b", ("Parents call the teacher", "they can check."), "Two teachers, one parent. Who gets the call?", ["#tuition", "#educationmarketing"])
+makeover(("AC repair services:", "Get found"), "Your AC Repair", [
+ ("Phone", "Call button on top"), ("Areas", "Cities you serve"), ("Photos", "Real jobs done"), ("Reviews", "Recent and answered")],
+ ("A clear profile", "gets more jobs."), "Four small fixes that bring in repair jobs.", ["#homeservices", "#localseo"])
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
-ROTATION = ["vs", "tips", "search", "myths"]
+ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths"]
 queues = {t: [x for x in ideas if x["template"] == t and x["id"] >= 6] for t in ROTATION}
 ordered = [x for x in ideas if x["id"] < 6]
 while any(queues.values()):

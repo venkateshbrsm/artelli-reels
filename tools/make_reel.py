@@ -74,6 +74,12 @@ def simple_check(idea):
         lines = [x for pr in d["rows"] for grp in pr for x in grp]
     elif tpl == "tips":
         lines = [x for it in d["items"] for x in (it if isinstance(it, list) else [it])]
+    elif tpl == "chat":
+        lines = [m[1] for m in d["msgs"]] + list(d["end"])
+    elif tpl == "quiz":
+        lines = [p[0] for k in ("a", "b") for p in d[k]["pts"]] + list(d["answer"])
+    elif tpl == "makeover":
+        lines = [x for fl in d["fields"] for x in fl] + list(d["end"])
     for ln in lines:
         if words(ln) > 6:
             bad.append(f"line over 6 words: {ln!r}")
@@ -121,7 +127,7 @@ PALETTE_INDEX = 0   # set per reel in main(); counts reels already posted so eac
 
 
 def set_theme(template):
-    if template in ("myths", "vs"):
+    if template in ("myths", "vs", "quiz"):
         t = dict(LIGHT[PALETTE_INDEX % len(LIGHT)])
         t["GOLD_BAND"] = _lighter(t["AMBER"])
     else:
@@ -412,6 +418,224 @@ def search(d):
 
 
 
+# ---------------------------------------------------------------- new layouts (15 Dec 2026): chat, quiz, makeover
+def fit(txt, base, maxw=900):
+    """Largest font size (up to base) that keeps the line within maxw pixels (Poppins bold is about 0.62 em a letter)."""
+    return min(base, int(maxw / (0.62 * max(1, len(txt)))))
+
+
+def _tick(dd, cx, cy, col, w=9):
+    dd.line([(cx - 20, cy), (cx - 6, cy + 15), (cx + 22, cy - 16)], fill=col, width=w, joint="curve")
+
+
+def _cross(dd, cx, cy, col, w=9):
+    dd.line([(cx - 16, cy - 16), (cx + 16, cy + 16)], fill=col, width=w)
+    dd.line([(cx + 16, cy - 16), (cx - 16, cy + 16)], fill=col, width=w)
+
+
+def _dark_outro(tt, extra="Follow for a new tip every day"):
+    im = background()
+    glow(im, W // 2, 420, 380, AMBER, 0.3)
+    closing(im, tt)
+    p, dy = reveal(tt, 2.6)
+    put_text(im, extra, BOLD, 44, AMBER, 1580, p, dy)
+    return im
+
+
+def chat(d):
+    """A customer chat: messages arrive, the owner's slow (or fast) reply decides the sale."""
+    msgs = d["msgs"]                       # [who, text, time]; who: them / me / note
+    title = d["title"]
+    end = d["end"]
+    intro = max(2.6, hold(title, d.get("sub", "A chat you may know.")))
+    appear = [0.6]
+    for m in msgs[:-1]:
+        appear.append(appear[-1] + hold(m[1], base=0.7, floor=1.6))
+    chat_d = appear[-1] + hold(msgs[-1][1], base=0.7, floor=1.6) + 0.4
+    end_d = hold(end) + 1.2
+    dur = intro + chat_d + end_d + OUTRO_D
+
+    def f(t):
+        if t < intro:
+            im = background()
+            glow(im, W // 2, 900, 460, HALO, 0.35)
+            p, dy = reveal(t, 0.2)
+            put_text(im, title[0], MED, 70, WHITE, 800, p, dy)
+            p, dy = reveal(t, 0.8)
+            put_text(im, title[1], BOLD, fit(title[1], 118), AMBER, 960, p, dy)
+            p, dy = reveal(t, 1.4)
+            put_text(im, d.get("sub", "A chat you may know."), REG, 46, SOFT, 1110, p, dy)
+        elif t < intro + chat_d + end_d:
+            tt = t - intro
+            im = background()
+            pill(im, (0, 250, W, 400), CARD, radius=0)
+            dd = ImageDraw.Draw(im)
+            dd.ellipse([70, 285, 150, 365], fill=AMBER)
+            put_text(im, d.get("contact", "New customer"), BOLD, 46, WHITE, 310, 1.0, 0, cx=470)
+            put_text(im, "typing on WhatsApp", REG, 30, SOFT, 360, 1.0, 0, cx=470)
+            y = 470
+            for i, (who, txt, tm) in enumerate(msgs):
+                p = ease((tt - appear[i]) / 0.4)
+                if who == "note":
+                    if p > 0:
+                        lay = text_layer(txt, font(MED, 36), SOFT)
+                        pill(im, (W // 2 - lay.width // 2 - 40, y, W // 2 + lay.width // 2 + 40, y + 84), CARD, alpha=p, radius=42)
+                        put_text(im, txt, MED, 36, SOFT, y + 42, p)
+                    y += 115
+                    continue
+                lay = text_layer(txt, font(MED, 44), INK)
+                bw = lay.width + 90
+                mine = who == "me"
+                x1 = W - 60 if mine else 60 + bw
+                x0 = x1 - bw
+                if p > 0:
+                    off = int((1 - p) * 60) * (1 if mine else -1)
+                    pill(im, (x0 + off, y, x1 + off, y + 120), AMBER if mine else (240, 244, 250), alpha=p, radius=44)
+                    put_text(im, txt, MED, 44, INK, y + 60, p, 0, cx=(x0 + x1) // 2 + off)
+                    put_text(im, tm, REG, 28, SOFT, y + 146, p, 0, cx=(x1 - 60 if mine else x0 + 60) + off)
+                y += 190
+            ep = ease((tt - chat_d) / 0.6)
+            if ep > 0:
+                pill(im, (70, 1400, 1010, 1660), (0, 0, 0), alpha=0.35 * ep, radius=48)
+                put_text(im, end[0], BOLD, 72, AMBER, 1485, ep, (1 - ep) * 30)
+                put_text(im, end[1], BOLD, 72, WHITE, 1580, ep, (1 - ep) * 30)
+        else:
+            im = _dark_outro(t - intro - chat_d - end_d)
+        return fade_in(im, t)
+    return f, dur
+
+
+def quiz(d):
+    """Two businesses side by side; viewers guess who gets the call, then the answer appears."""
+    q = d["q"]
+    cards = [d["a"], d["b"]]
+    win = 0 if d.get("win", "a") == "a" else 1
+    l1, l2 = d.get("outro", ["Be the one", "they choose."])
+    intro = max(2.6, hold(q))
+    ra = 0.5 + hold([p[0] for p in cards[0]["pts"]], base=0.8)
+    rb = hold([p[0] for p in cards[1]["pts"]], base=0.8)
+    think = 2.4
+    reveal_d = hold(d["answer"]) + 1.0
+    body = ra + rb + think + reveal_d
+    dur = intro + body + OUTRO_D
+    ys = [420, 960]
+
+    def card(im, k, tt, start, dim=0.0):
+        c = cards[k]
+        p, dy = reveal(tt, start)
+        if p <= 0:
+            return
+        y0 = ys[k]
+        fill = (255, 244, 215) if k == 0 else INK
+        txt = INK if k == 0 else WHITE
+        pill(im, (70, y0, 1010, y0 + 470), fill, alpha=p, radius=48, outline=INK)
+        put_text(im, c["name"], BOLD, 54, txt if k else INK, y0 + 70, p, dy)
+        dd = ImageDraw.Draw(im)
+        for i, (line, ok) in enumerate(c["pts"]):
+            pp = ease((tt - start - 0.5 - i * 0.55) / 0.4)
+            if pp <= 0:
+                continue
+            yy = y0 + 180 + i * 100
+            col = (46, 170, 96) if ok else (222, 60, 60)
+            (_tick if ok else _cross)(dd, 140, yy, col)
+            put_text(im, line, MED, 42, txt, yy, pp, 0, cx=540 + 90 - 90)
+        if dim > 0:
+            ov = Image.new("RGB", (W, 470), (0, 0, 0))
+            reg = im.crop((70, y0, 1010, y0 + 470))
+            im.paste(Image.blend(reg, ov.crop((0, 0, 940, 470)), dim), (70, y0))
+
+    def f(t):
+        if t < intro:
+            im = amber_bg()
+            p, dy = reveal(t, 0.1)
+            put_text(im, q[0], BOLD, 70, INK, 740, p, dy)
+            p, dy = reveal(t, 0.7)
+            put_text(im, q[1], BOLD, fit(q[1], 108), WHITE, 900, p, dy)
+        elif t < intro + body:
+            tt = t - intro
+            im = amber_bg()
+            put_text(im, q[1], BOLD, 58, INK, 310, ease(tt / 0.4))
+            card(im, 0, tt, 0.2)
+            card(im, 1, tt, ra)
+            tq = ra + rb
+            if tt > tq:
+                pq = ease((tt - tq) / 0.4)
+                if tt < tq + think:
+                    secs = int(tq + think - tt) + 1
+                    put_text(im, "Who gets the call?", BOLD, 60, INK, 1540, pq)
+                    put_text(im, str(min(3, secs)), BOLD, 90, WHITE, 1640, pq)
+            if tt > tq + think:
+                ta = tt - tq - think
+                pa = ease(ta / 0.5)
+                loser = 1 - win
+                reg = im.crop((70, ys[loser], 1010, ys[loser] + 470))
+                im.paste(Image.blend(reg, Image.new("RGB", reg.size, (0, 0, 0)), 0.45 * pa), (70, ys[loser]))
+                cx = 540
+                dd = ImageDraw.Draw(im)
+                gx0, gy0, gx1, gy1 = 70, ys[win], 1010, ys[win] + 470
+                for k_ in range(int(14 * pa)):
+                    dd.rounded_rectangle([gx0 - k_, gy0 - k_, gx1 + k_, gy1 + k_], radius=48, outline=(46, 170, 96), width=2)
+                dd.ellipse([gx1 - 110, gy0 - 40, gx1 + 10, gy0 + 80], fill=(46, 170, 96), outline=WHITE, width=6)
+                _tick(dd, gx1 - 50, gy0 + 20, WHITE, 10)
+                put_text(im, d["answer"][0], BOLD, 56, INK, 1530, pa, (1 - pa) * 30)
+                put_text(im, d["answer"][1], BOLD, 56, WHITE, 1610, pa, (1 - pa) * 30)
+        else:
+            im = outro_amber(t - intro - body, l1, l2)
+        return fade_in(im, t, INK, 0.2)
+    return f, dur
+
+
+def makeover(d):
+    """A business profile card that fills in field by field, each one ticked."""
+    fields = d["fields"]               # [label, value]
+    title, end = d["title"], d["end"]
+    intro = max(2.6, hold(title, d.get("sub", "Fix it in one afternoon.")))
+    ap = [1.2]
+    for lab, val in fields[:-1]:
+        ap.append(ap[-1] + hold(lab, val, base=0.9))
+    mk = ap[-1] + hold(fields[-1][0], fields[-1][1], base=0.9) + hold(end) + 0.8
+    dur = intro + mk + OUTRO_D
+
+    def f(t):
+        if t < intro:
+            im = background()
+            glow(im, W // 2, 900, 460, AMBER, 0.3)
+            p, dy = reveal(t, 0.2)
+            put_text(im, title[0], MED, 70, WHITE, 800, p, dy)
+            p, dy = reveal(t, 0.8)
+            put_text(im, title[1], BOLD, fit(title[1], 118), AMBER, 960, p, dy)
+            p, dy = reveal(t, 1.4)
+            put_text(im, d.get("sub", "Fix it in one afternoon."), REG, 46, SOFT, 1110, p, dy)
+        elif t < intro + mk:
+            tt = t - intro
+            im = background()
+            pill(im, (60, 300, 1020, 1480), CARD, radius=56)
+            dd = ImageDraw.Draw(im)
+            put_text(im, d["biz"], BOLD, 54, WHITE, 390, ease(tt / 0.5))
+            for s in range(5):
+                star(dd, 380 + s * 78, 465, 28, AMBER)
+            for i, (lab, val) in enumerate(fields):
+                y = 560 + i * 215
+                done = ease((tt - ap[i]) / 0.5)
+                pill(im, (100, y, 980, y + 175), NAVY1, radius=36, outline=SOFT if done < 0.5 else None)
+                put_text(im, lab, MED, 34, SOFT, y + 52, 1.0, 0, cx=330)
+                if done < 0.5:
+                    put_text(im, "Missing", MED, 44, (230, 110, 110), y + 114, 1.0 - done * 2, 0, cx=330)
+                    dd.ellipse([860, y + 62, 930, y + 132], outline=(230, 110, 110), width=6)
+                if done > 0:
+                    put_text(im, val, BOLD, 44, WHITE, y + 114, done, (1 - done) * 20, cx=480)
+                    dd.ellipse([860, y + 62, 930, y + 132], fill=(46, 170, 96))
+                    _tick(dd, 895, y + 98, WHITE, 8)
+            ep = ease((tt - ap[-1] - hold(fields[-1][0], fields[-1][1], base=0.9)) / 0.6)
+            if ep > 0:
+                put_text(im, end[0], BOLD, 62, AMBER, 1560, ep, (1 - ep) * 30)
+                put_text(im, end[1], BOLD, 62, WHITE, 1650, ep, (1 - ep) * 30)
+        else:
+            im = _dark_outro(t - intro - mk)
+        return fade_in(im, t)
+    return f, dur
+
+
 # ---------------------------------------------------------------- cover frame (shown first, used as Reel cover)
 COVER_D = 0.5  # seconds the cover is held at the start of the video
 # Instagram grid crops to the centre 3:4 (y 240..1680), so keep everything in that band.
@@ -469,6 +693,45 @@ def cover_image(idea):
             lay = text_layer(" ".join(it) if isinstance(it, list) else it, font(MED, 40), WHITE)
             im.paste(lay, (310, int(y - lay.height / 2)), lay)
         _handle(im, True)
+    elif tpl == "chat":
+        im = background()
+        glow(im, W // 2, 880, 520, HALO, 0.35)
+        _chip(im, d.get("topic", "REPLY FAST").upper(), 330, AMBER, INK, 46)
+        put_text(im, d["title"][0], MED, 70, WHITE, 560)
+        put_text(im, d["title"][1], BOLD, fit(d["title"][1], 110), AMBER, 700)
+        pill(im, (60, 860, 760, 1000), (240, 244, 250), radius=44)
+        put_text(im, d["msgs"][0][1], MED, 40, INK, 930, cx=410)
+        pill(im, (300, 1060, 1020, 1200), AMBER, radius=44)
+        put_text(im, "...", BOLD, 70, INK, 1130, cx=660)
+        put_text(im, d["end"][0] + " " + d["end"][1], BOLD, 54, WHITE, 1420)
+        _handle(im, True)
+    elif tpl == "quiz":
+        im = amber_bg()
+        _chip(im, "QUICK QUIZ", 330, INK, AMBER, 46)
+        put_text(im, d["q"][0], BOLD, 70, INK, 560)
+        put_text(im, d["q"][1], BOLD, fit(d["q"][1], 100), WHITE, 700)
+        pill(im, (70, 850, 520, 1330), (255, 244, 215), radius=48, outline=INK)
+        put_text(im, d["a"]["name"], BOLD, 50, INK, 960, cx=295)
+        put_text(im, "A", BOLD, 200, INK, 1170, cx=295)
+        pill(im, (560, 850, 1010, 1330), INK, radius=48)
+        put_text(im, d["b"]["name"], BOLD, 50, WHITE, 960, cx=785)
+        put_text(im, "B", BOLD, 200, AMBER, 1170, cx=785)
+        put_text(im, "Guess before the end", BOLD, 50, INK, 1500)
+        _handle(im, False)
+    elif tpl == "makeover":
+        im = background()
+        glow(im, W // 2, 880, 520, AMBER, 0.35)
+        _chip(im, "FIX THIS TODAY", 330, AMBER, INK, 46)
+        put_text(im, d["title"][0], MED, 70, WHITE, 560)
+        put_text(im, d["title"][1], BOLD, fit(d["title"][1], 100), AMBER, 700)
+        dd = ImageDraw.Draw(im)
+        for i, (lab, val) in enumerate(d["fields"][:4]):
+            y = 900 + i * 150
+            pill(im, (120, y, 960, y + 120), CARD, radius=36)
+            put_text(im, lab, MED, 40, WHITE, y + 60, cx=380)
+            dd.ellipse([820, y + 25, 890, y + 95], fill=(46, 170, 96))
+            _tick(dd, 855, y + 60, WHITE, 8)
+        _handle(im, True)
     else:  # search
         im = background()
         glow(im, W // 2, 760, 520, HALO, 0.4)
@@ -487,7 +750,7 @@ def cover_image(idea):
     return im
 
 
-TEMPLATES = {"myths": myths, "vs": vs, "tips": tips, "search": search}
+TEMPLATES = {"myths": myths, "vs": vs, "tips": tips, "search": search, "chat": chat, "quiz": quiz, "makeover": makeover}
 
 
 def slug(s):

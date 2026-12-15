@@ -74,6 +74,160 @@
   ]
  },
  {
+  "id": 32,
+  "template": "chat",
+  "title": "Late enquiry",
+  "data": {
+   "title": [
+    "Salon owners:",
+    "Late enquiry"
+   ],
+   "contact": "New customer",
+   "msgs": [
+    [
+     "them",
+     "Any haircut slot tomorrow?",
+     "11:42 PM"
+    ],
+    [
+     "them",
+     "Hello? Are you open?",
+     "11:58 PM"
+    ],
+    [
+     "note",
+     "No reply for 9 hours",
+     ""
+    ],
+    [
+     "me",
+     "Sorry, just saw this!",
+     "8:50 AM"
+    ],
+    [
+     "them",
+     "Booked elsewhere. Thanks.",
+     "8:52 AM"
+    ]
+   ],
+   "end": [
+    "Slow replies",
+    "lose bookings."
+   ]
+  },
+  "caption": "A late reply can cost a booking. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#salonowner",
+   "#whatsappbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 33,
+  "template": "quiz",
+  "title": "Clinic owners:",
+  "data": {
+   "q": [
+    "Clinic owners:",
+    "Who gets the call?"
+   ],
+   "a": {
+    "name": "Clinic A",
+    "pts": [
+     [
+      "Real photos of the clinic",
+      true
+     ],
+     [
+      "Every review answered",
+      true
+     ],
+     [
+      "Timings clearly listed",
+      true
+     ]
+    ]
+   },
+   "b": {
+    "name": "Clinic B",
+    "pts": [
+     [
+      "No photos at all",
+      false
+     ],
+     [
+      "No reviews yet",
+      false
+     ],
+     [
+      "Timings missing",
+      false
+     ]
+    ]
+   },
+   "win": "a",
+   "answer": [
+    "Patients call the clinic",
+    "they can trust."
+   ]
+  },
+  "caption": "Two clinics, one patient. Who gets the call? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#clinicmarketing",
+   "#googlebusinessprofile",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 34,
+  "template": "makeover",
+  "title": "Dental clinics:",
+  "data": {
+   "title": [
+    "Dental clinics:",
+    "Google profile"
+   ],
+   "biz": "Your Dental Clinic",
+   "fields": [
+    [
+     "Photos",
+     "12 real photos"
+    ],
+    [
+     "Timings",
+     "9 AM to 8 PM"
+    ],
+    [
+     "Phone",
+     "One tap to call"
+    ],
+    [
+     "Reviews",
+     "Every review answered"
+    ]
+   ],
+   "end": [
+    "A full profile",
+    "gets the call."
+   ]
+  },
+  "caption": "Four small fixes that help patients choose you. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#dentist",
+   "#googlebusinessprofile",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
   "id": 12,
   "template": "vs",
   "title": "Online search",
@@ -206,6 +360,155 @@
   "tags": [
    "#metaads",
    "#googleads",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 35,
+  "template": "chat",
+  "title": "Party orders",
+  "data": {
+   "title": [
+    "Restaurant owners:",
+    "Party orders"
+   ],
+   "contact": "New customer",
+   "msgs": [
+    [
+     "them",
+     "Do you take party orders?",
+     "4:10 PM"
+    ],
+    [
+     "them",
+     "Need 40 plates Saturday.",
+     "4:11 PM"
+    ],
+    [
+     "me",
+     "Yes! Menu sent just now.",
+     "4:13 PM"
+    ],
+    [
+     "them",
+     "Great, booking with you.",
+     "4:20 PM"
+    ]
+   ],
+   "end": [
+    "A quick reply",
+    "wins the order."
+   ]
+  },
+  "caption": "A quick reply can win a big order. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#restaurantowner",
+   "#whatsappbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 36,
+  "template": "quiz",
+  "title": "Boutique owners:",
+  "data": {
+   "q": [
+    "Boutique owners:",
+    "Who gets the click?"
+   ],
+   "a": {
+    "name": "Boutique A",
+    "pts": [
+     [
+      "Old, dark photos",
+      false
+     ],
+     [
+      "Last post: 3 months ago",
+      false
+     ],
+     [
+      "No prices shown",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Boutique B",
+    "pts": [
+     [
+      "Fresh, bright photos",
+      true
+     ],
+     [
+      "A new post every week",
+      true
+     ],
+     [
+      "Prices on the page",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "Shoppers follow the page",
+    "that looks alive."
+   ]
+  },
+  "caption": "Two boutiques, one shopper. Who wins the click? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#boutique",
+   "#instagrammarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 37,
+  "template": "makeover",
+  "title": "Restaurant owners:",
+  "data": {
+   "title": [
+    "Restaurant owners:",
+    "Instagram page"
+   ],
+   "biz": "Your Restaurant",
+   "fields": [
+    [
+     "Bio",
+     "Cuisine and city"
+    ],
+    [
+     "Link",
+     "One tap to order"
+    ],
+    [
+     "Highlights",
+     "Best dishes saved"
+    ],
+    [
+     "Pinned post",
+     "Today's special"
+    ]
+   ],
+   "end": [
+    "A clear page",
+    "gets more orders."
+   ]
+  },
+  "caption": "Four small fixes for a restaurant Instagram page. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#restaurantmarketing",
+   "#instagramtips",
    "#digitalmarketing",
    "#artellidigital",
    "#smallbusinessindia",
@@ -348,6 +651,155 @@
   "caption": "Three Google Business Profile myths, busted. Want a free marketing audit for your business? Message us.",
   "tags": [
    "#googlebusinessprofile",
+   "#localseo",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 38,
+  "template": "chat",
+  "title": "Parent enquiry",
+  "data": {
+   "title": [
+    "Coaching centres:",
+    "Parent enquiry"
+   ],
+   "contact": "Parent",
+   "msgs": [
+    [
+     "them",
+     "What are your batch timings?",
+     "6:05 PM"
+    ],
+    [
+     "note",
+     "Reply came after 2 days",
+     ""
+    ],
+    [
+     "me",
+     "Timings are 5 to 8 PM.",
+     "Two days later"
+    ],
+    [
+     "them",
+     "We joined another class.",
+     "6:30 PM"
+    ]
+   ],
+   "end": [
+    "Put timings where",
+    "parents can see."
+   ]
+  },
+  "caption": "Parents decide fast. Make answers easy to find. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#coachingcentre",
+   "#educationmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 39,
+  "template": "quiz",
+  "title": "Tuition teachers:",
+  "data": {
+   "q": [
+    "Tuition teachers:",
+    "Who gets the call?"
+   ],
+   "a": {
+    "name": "Teacher A",
+    "pts": [
+     [
+      "Phone number hidden",
+      false
+     ],
+     [
+      "No results shown",
+      false
+     ],
+     [
+      "No parent reviews",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Teacher B",
+    "pts": [
+     [
+      "Number at the top",
+      true
+     ],
+     [
+      "Student results shown",
+      true
+     ],
+     [
+      "Parent reviews",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "Parents call the teacher",
+    "they can check."
+   ]
+  },
+  "caption": "Two teachers, one parent. Who gets the call? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#tuition",
+   "#educationmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 40,
+  "template": "makeover",
+  "title": "AC repair services:",
+  "data": {
+   "title": [
+    "AC repair services:",
+    "Get found"
+   ],
+   "biz": "Your AC Repair",
+   "fields": [
+    [
+     "Phone",
+     "Call button on top"
+    ],
+    [
+     "Areas",
+     "Cities you serve"
+    ],
+    [
+     "Photos",
+     "Real jobs done"
+    ],
+    [
+     "Reviews",
+     "Recent and answered"
+    ]
+   ],
+   "end": [
+    "A clear profile",
+    "gets more jobs."
+   ]
+  },
+  "caption": "Four small fixes that bring in repair jobs. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#homeservices",
    "#localseo",
    "#digitalmarketing",
    "#artellidigital",

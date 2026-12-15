@@ -18,3 +18,6 @@ Needs Python 3, Pillow, ffmpeg, and the Poppins font.
 ## Colours and formats (rule from Venkatesh, 15 Dec 2026)
 - Every reel uses a different colour scheme (palette picked by how many reels are already posted).
 - No more myths reels. `--next` skips myths and avoids repeating the last format.
+
+## Fresh formats (rule from Venkatesh, 15 Dec 2026)
+Every reel must feel new, not the same layout with new words. Layouts: chat (WhatsApp enquiry), quiz (two businesses, guess who gets the call), makeover (profile fills in, tick by tick), plus vs, tips, search. Each idea names one business type and is written fresh. New layouts live in tools/make_reel.py; ideas in tools/build_calendar.py.
