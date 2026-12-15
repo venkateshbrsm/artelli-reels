@@ -33,6 +33,58 @@ THEMES = {
 }
 
 
+# ---- reading time (Venkatesh, 15 Dec 2026: every scene must give viewers time to read, and stay simple)
+WPS = 2.5        # words per second a viewer can comfortably read on a phone
+OUTRO_D = 6.8    # contact scene length; the phone number stays on screen for about 4 seconds
+JARGON = {"roi", "kpi", "ctr", "cpc", "cpm", "funnel", "conversion", "conversions", "retargeting", "algorithm",
+          "analytics", "omnichannel", "synergy", "optimisation", "optimization", "leverage"}
+
+
+def words(*items):
+    n = 0
+    for it in items:
+        if isinstance(it, (list, tuple)):
+            n += words(*it)
+        elif it:
+            n += len(str(it).split())
+    return n
+
+
+def hold(*items, base=0.8, floor=1.8):
+    """Seconds a block of text needs: a short settle time plus words at WPS."""
+    return max(floor, base + words(*items) / WPS)
+
+
+def seg(t, durs):
+    acc = 0.0
+    for i, dd in enumerate(durs):
+        if t < acc + dd:
+            return i, t - acc
+        acc += dd
+    return len(durs), t - acc
+
+
+def simple_check(idea):
+    """Warn (stderr) when on-screen text is long or jargon-heavy. Fix the idea wording, do not ship it as is."""
+    d, tpl, bad = idea["data"], idea["template"], []
+    lines = []
+    if tpl == "myths":
+        lines = [x for pr in d["pairs"] for x in pr]
+    elif tpl == "vs":
+        lines = [x for pr in d["rows"] for grp in pr for x in grp]
+    elif tpl == "tips":
+        lines = [x for it in d["items"] for x in (it if isinstance(it, list) else [it])]
+    for ln in lines:
+        if words(ln) > 6:
+            bad.append(f"line over 6 words: {ln!r}")
+        for w in re.findall(r"[a-z]+", ln.lower()):
+            if w in JARGON:
+                bad.append(f"jargon word {w!r} in {ln!r}")
+    for b in bad:
+        print("SIMPLE_CHECK:", b, file=sys.stderr)
+    return not bad
+
+
 def set_theme(template):
     t = THEMES.get(template, {})
     g = globals()
@@ -120,37 +172,41 @@ def outro_amber(tt, l1, l2):
 def myths(d):
     pairs = d["pairs"]
     n = len(pairs)
-    dur = 2.2 + 4.5 * n + 5.3
     l1, l2 = d.get("outro", ["Stop guessing.", "Start getting found."])
+    title, sub = d.get("title", "Business myths"), d.get("sub", "we hear every week")
+    intro = max(2.6, hold(title, sub, "Let's bust them."))
+    stamps = [0.3 + hold(a1, a2) for a1, a2, b1, b2 in pairs]          # myth read, then BUSTED
+    truths = [st + 1.0 for st in stamps]                                  # then the truth card
+    durs = [tr + hold(p[2], p[3]) + 0.2 for tr, p in zip(truths, pairs)]  # truth read time
+    dur = intro + sum(durs) + OUTRO_D
 
     def f(t):
-        if t < 2.2:
+        if t < intro:
             im = amber_bg()
             p, dy = reveal(t, 0.1)
-            put_text(im, d.get("title", "Business myths"), BOLD, 100, INK, 780, p, dy)
+            put_text(im, title, BOLD, 100, INK, 780, p, dy)
             p, dy = reveal(t, 0.7)
-            put_text(im, d.get("sub", "we hear every week"), MED, 56, INK, 910, p, dy)
+            put_text(im, sub, MED, 56, INK, 910, p, dy)
             p, dy = reveal(t, 1.2)
             put_text(im, "Let's bust them.", BOLD, 66, WHITE, 1080, p, dy)
-        elif t < 2.2 + 4.5 * n:
-            i = int((t - 2.2) // 4.5)
-            tt = (t - 2.2) - i * 4.5
+        elif t < intro + sum(durs):
+            i, tt = seg(t - intro, durs)
             a1, a2, b1, b2 = pairs[i]
             im = amber_bg()
             put_text(im, f"MYTH {i + 1}", BOLD, 62, INK, 360, ease(tt / 0.4))
             p, dy = reveal(tt, 0.3)
             put_text(im, f'"{a1}', BOLD, 76, INK, 700, p, dy)
             put_text(im, f'{a2}"', BOLD, 76, INK, 800, p, dy)
-            sp = ease((tt - 1.4) / 0.25)
+            sp = ease((tt - stamps[i]) / 0.25)
             if sp > 0:
                 stamp(im, "BUSTED", W // 2, 925, int(96 * (1.5 - 0.5 * sp)), RED, 8, sp)
-            fp, fdy = reveal(tt, 2.4)
+            fp, fdy = reveal(tt, truths[i])
             pill(im, (70, 1050, 1010, 1520), INK, alpha=fp, radius=48)
             put_text(im, "THE TRUTH", BOLD, 48, AMBER, 1130, fp, fdy)
             put_text(im, b1, MED, 58, WHITE, 1260, fp, fdy)
             put_text(im, b2, BOLD, 58, WHITE, 1345, fp, fdy)
         else:
-            im = outro_amber(t - (2.2 + 4.5 * n), l1, l2)
+            im = outro_amber(t - intro - sum(durs), l1, l2)
         return fade_in(im, t, INK, 0.2)
     return f, dur
 
@@ -159,21 +215,24 @@ def myths(d):
 def vs(d):
     rows = d["rows"]  # [thought, reality]
     n = len(rows)
-    dur = 2.2 + 4.2 * n + 5.3
     l1, l2 = d.get("outro", ["Be the one", "they find."])
+    title, sub = d.get("title", "What owners think"), d.get("sub", "what customers do")
+    intro = max(2.6, hold(title, "vs", sub))
+    reals = [0.2 + hold(a) for a, b in rows]                 # owner card read, then the customer card
+    durs = [r + hold(b) + 0.3 for r, (a, b) in zip(reals, rows)]
+    dur = intro + sum(durs) + OUTRO_D
 
     def f(t):
-        if t < 2.2:
+        if t < intro:
             im = amber_bg()
             p, dy = reveal(t, 0.1)
-            put_text(im, d.get("title", "What owners think"), BOLD, 96, INK, 740, p, dy)
+            put_text(im, title, BOLD, 96, INK, 740, p, dy)
             p, dy = reveal(t, 0.6)
             put_text(im, "vs", BOLD, 80, WHITE, 880, p, dy)
             p, dy = reveal(t, 1.0)
-            put_text(im, d.get("sub", "what customers do"), BOLD, 96, INK, 1020, p, dy)
-        elif t < 2.2 + 4.2 * n:
-            i = int((t - 2.2) // 4.2)
-            tt = (t - 2.2) - i * 4.2
+            put_text(im, sub, BOLD, 96, INK, 1020, p, dy)
+        elif t < intro + sum(durs):
+            i, tt = seg(t - intro, durs)
             a, b = rows[i]
             im = amber_bg()
             put_text(im, f"{i + 1} of {n}", BOLD, 50, INK, 360, ease(tt / 0.4))
@@ -182,13 +241,13 @@ def vs(d):
             put_text(im, "THE OWNER THINKS", BOLD, 40, (120, 90, 20), 560, p, dy)
             put_text(im, a[0], BOLD, 60, INK, 690, p, dy)
             put_text(im, a[1], BOLD, 60, INK, 775, p, dy)
-            p, dy = reveal(tt, 1.8)
+            p, dy = reveal(tt, reals[i])
             pill(im, (70, 980, 1010, 1440), INK, alpha=p, radius=48)
             put_text(im, "THE CUSTOMER DOES", BOLD, 40, AMBER, 1065, p, dy)
             put_text(im, b[0], MED, 58, WHITE, 1200, p, dy)
             put_text(im, b[1], BOLD, 58, WHITE, 1285, p, dy)
         else:
-            im = outro_amber(t - (2.2 + 4.2 * n), l1, l2)
+            im = outro_amber(t - intro - sum(durs), l1, l2)
         return fade_in(im, t, INK, 0.2)
     return f, dur
 
@@ -197,8 +256,12 @@ def vs(d):
 def tips(d):
     items = d["items"]
     n = len(items)
-    intro, listd = 2.6, 1.0 + 1.5 * n + 2.2
-    dur = intro + listd + 5.3
+    intro = max(2.6, hold(d["title"], d.get("sub", "Quick and practical.")))
+    appear = [0.6]                       # each tip appears after the previous one has had its read time
+    for it in items[:-1]:
+        appear.append(appear[-1] + hold(it))
+    listd = appear[-1] + hold(items[-1]) + 1.5   # last tip gets its read time, then the whole list lingers
+    dur = intro + listd + OUTRO_D
 
     def f(t):
         if t < intro:
@@ -215,7 +278,7 @@ def tips(d):
             im = background()
             put_text(im, d["title"][1], BOLD, 62, AMBER, 300, ease(tt / 0.5))
             for i, txt in enumerate(items):
-                p = ease((tt - 0.6 - i * 1.5) / 0.5)
+                p = ease((tt - appear[i]) / 0.5)
                 if p <= 0:
                     continue
                 y = 460 + i * 250
@@ -241,7 +304,7 @@ def tips(d):
 def search(d):
     q = d["query"]
     comps = d.get("competitors", [["Competitor A", "4.8", "230 reviews"], ["Competitor B", "4.7", "180 reviews"], ["Competitor C", "4.6", "95 reviews"]])
-    dur = 19.7
+    dur = 14.2 + OUTRO_D
 
     def f(t):
         if t < 2.4:
@@ -431,6 +494,7 @@ def main():
         idea = next((x for x in cal if x["id"] not in posted), None)
         if not idea:
             sys.exit("NO_IDEAS_LEFT: add more ideas to calendar.json")
+    simple_check(idea)
     set_theme(idea["template"])
     fn, dur = TEMPLATES[idea["template"]](idea["data"])
     if a.cover:
@@ -440,7 +504,7 @@ def main():
         print(p)
         return
     if a.stills:
-        pts = [1.0, dur * 0.3, dur * 0.55, dur - 2.5]
+        pts = [1.0, dur * 0.3, dur * 0.55, dur - 3.0]
         ims = [fn(t).resize((360, 640)) for t in pts]
         sheet = Image.new("RGB", (360 * len(ims), 640))
         for i, im in enumerate(ims):
