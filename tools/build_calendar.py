@@ -1,7 +1,7 @@
 """Builds calendar.json (the reel idea list). Edit/extend here, then run: python3 tools/build_calendar.py"""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = ["#digitalmarketing", "#artellidigital", "#bangalore"]
+BASE = ["#digitalmarketing", "#artellidigital", "#smallbusinessindia", "#digitalmarketingindia"]
 CTA = "Want a free marketing audit for your business? Message us."
 ideas = []
 
@@ -93,21 +93,21 @@ vs("Price", [
  (("Discounts bring", "loyal buyers."), ("Loyalty comes from", "good service."))],
  "Price is rarely the only reason people choose you.", ["#pricing", "#businesstips"])
 
-tips(("3 tips for", "Instagram"), [["Show real work,", "not just offers"], ["Reply to every", "comment and DM"], ["Use a clear", "call to action"]],
- "Three simple Instagram tips for local businesses.", ["#instagramtips", "#socialmediatips"])
-tips(("Google profile", "checklist"), [["Add real photos", "of your work"], ["Fill in hours", "and services"], ["Ask happy customers", "for reviews"], ["Reply to every", "review"]],
+tips(("Shop owners:", "Instagram tips"), [["Show real work,", "not just offers"], ["Reply to every", "comment and DM"], ["Use a clear", "call to action"]],
+ "Three simple Instagram tips for shop owners across India.", ["#instagramtips", "#socialmediatips"])
+tips(("Clinic owners:", "Google tips"), [["Add real photos", "of your work"], ["Fill in hours", "and services"], ["Ask happy customers", "for reviews"], ["Reply to every", "review"]],
  "Get your Google Business Profile ready.", ["#googlebusinessprofile", "#localseo"])
-tips(("Ad budget", "basics"), [["Start small and", "test 2 or 3 ads"], ["Target your", "local area"], ["Track enquiries,", "not just likes"]],
+tips(("Gym owners:", "ad basics"), [["Start small and", "test 2 or 3 ads"], ["Target your", "local area"], ["Track enquiries,", "not just likes"]],
  "Three basics before you spend on ads.", ["#metaads", "#googleads"])
-tips(("Reel ideas", "that work"), [["Before and after", "of your work"], ["A day in your", "business"], ["Answer one", "customer question"], ["Meet the team", "behind the work"]],
- "Four reel ideas any local business can film this week.", ["#reelsideas", "#contentcreation"])
-tips(("Website", "basics"), [["Fast loading", "on mobile"], ["A phone number", "at the top"], ["One clear", "call to action"]],
+tips(("Salon owners:", "4 reel ideas"), [["Before and after", "of your work"], ["A day in your", "business"], ["Answer one", "customer question"], ["Meet the team", "behind the work"]],
+ "Four reel ideas any small business in India can film this week.", ["#reelsideas", "#contentcreation"])
+tips(("Coaching centres:", "website basics"), [["Fast loading", "on mobile"], ["A phone number", "at the top"], ["One clear", "call to action"]],
  "Three website basics that help turn visitors into enquiries.", ["#websitedesign", "#smallbusiness"])
-tips(("WhatsApp", "Business"), [["Add a clear", "business profile"], ["Save quick replies", "for common questions"], ["Reply fast,", "even if short"]],
+tips(("Boutique owners:", "WhatsApp tips"), [["Add a clear", "business profile"], ["Save quick replies", "for common questions"], ["Reply fast,", "even if short"]],
  "Three WhatsApp Business habits that help close sales.", ["#whatsappbusiness", "#customerservice"])
-tips(("Get more", "reviews"), [["Ask right after", "a happy moment"], ["Share your direct", "review link"], ["Say thank you", "to every reviewer"]],
+tips(("Restaurant owners:", "get reviews"), [["Ask right after", "a happy moment"], ["Share your direct", "review link"], ["Say thank you", "to every reviewer"]],
  "Three ways to collect more Google reviews.", ["#googlereviews", "#reputation"])
-tips(("Content", "calendar"), [["Plan one week", "in advance"], ["Mix tips, work", "and offers"], ["Post at the", "same time daily"]],
+tips(("Busy owners:", "content plan"), [["Plan one week", "in advance"], ["Mix tips, work", "and offers"], ["Post at the", "same time daily"]],
  "A simple content calendar for busy owners.", ["#contentplanning", "#socialmediatips"])
 
 search("best dentist near me", "11 PM.", "Would a new patient find your clinic?", ["#dentist", "#clinicmarketing"])
