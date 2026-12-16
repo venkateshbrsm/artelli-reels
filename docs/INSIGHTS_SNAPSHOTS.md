@@ -40,3 +40,15 @@ Reading (small numbers, treat as directional only)
 - Like rate shown as "Lower" than typical; save, share, repost, comment rates "Typical" (all 0).
 - Audience demographics are not available until 100 accounts interact in the period.
 Reading: one view is not a sample. What it does show is the pattern the playbook already names: people leave in the first 2 seconds, and nobody has been reaching the closing screen. The "Illustrative walkthrough" cake-offer/free-delivery frame is mostly empty colour blocks with small text; the first frame should show something moving and a plain-language reason to stay.
+
+## 16 Dec 2026, pulled by Claude from Buffer (list_posts with includeMetrics; metrics last refreshed 15 Dec 16:04 UTC)
+Buffer gives per-post views, reach, likes, comments, saves, shares, average watch time. It does NOT give skip rate, profile visits, bio taps or follower changes (Instagram app only). Account-wide aggregates fail on the free plan beyond 31 days of history, and reels posted in the last day show no metrics yet.
+| Post (posted) | Length | Views | Reach | Likes | Avg watch | Note |
+|---|---|---|---|---|---|---|
+| Three website myths (14 Dec, pipeline) | 21.5 s | 17 | 14 | 1 | 3.0 s | most views, shortest watch |
+| DM WEBSITE, test your site in seconds (14 Dec, posted on Instagram directly) | n/a | 9 | 5 | 1 | 8.1 s | |
+| DM AUTOMATE, enquiries slipping (14 Dec, direct) | n/a | 6 | 2 | 0 | 11.2 s | longest watch |
+| Get. Set. Online (14 Dec, pipeline) | 27.5 s | 4 | 3 | 0 | 9.7 s | |
+| What owners think vs what customers do (15 Dec, pipeline) | 20.6 s | 4 | 3 | 1 | 8.7 s | |
+| DM LEADS, more leads not more business (15 Dec, direct) | n/a | 2 | 2 | 0 | 6.2 s | |
+Reading: all tiny samples. Saves and shares are 0 everywhere. The myths reel got the most views but people left after about 3 s, while the story-style reels held people 8 to 11 s, which fits the playbook's "open on something moving, not a title". Re-pull at 24 h and 72 h before drawing conclusions.
