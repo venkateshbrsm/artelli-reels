@@ -5,6 +5,3 @@ Ideas: append an object to `say/calendar.json` by hand (id, title, template, cap
 Layouts to use: chat, quiz, makeover, tips. Argument shapes are the same as in the Artelli calendar.json. vs and search carry business wording; do not use them.
 Optional data keys: chat `contact` (header subtitle), quiz `ask` and `outro`.
 `say/config.json` holds the Instagram handle shown on covers and the closing screen.
-
-## HOLD (16 Dec 2026)
-Venkatesh asked for reels 1 to 6 to be posted immediately, all together, as soon as SAY's Instagram is connected (the chat session will do it). While ids 1 to 6 are not all in `say/posted.json`, the daily task must schedule nothing: stop and report "waiting for the launch batch". Remove this section after they are posted.

@@ -2,3 +2,9 @@
 
 | id | date | topic | layout | hook | views 24h | views 72h | notes |
 |---|---|---|---|---|---|---|---|
+| 1 | 16 Dec | tell me about yourself | quiz | | | | launch batch, posted together |
+| 2 | 16 Dec | asking for leave | chat | | | | launch batch, posted together |
+| 3 | 16 Dec | fresher resume | makeover | | | | launch batch, posted together |
+| 4 | 16 Dec | group discussion | tips | | | | launch batch, posted together |
+| 5 | 16 Dec | handling criticism | quiz | | | | launch batch, posted together |
+| 6 | 16 Dec | internship follow up | chat | | | | launch batch, posted together |
