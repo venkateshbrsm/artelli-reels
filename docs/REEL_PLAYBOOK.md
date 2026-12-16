@@ -50,3 +50,17 @@ actual frames.
 - The pain points are the same for every business, so a reel can be universal ("Business owners:") with a trade used only as the example inside the story.
 - For two weeks, alternate: universal titles and trade titles (about half each). Log which kind each reel is in docs/RESULTS.md (column "audience: universal or trade").
 - After two weeks compare views, saves and shares at 24 h and 72 h, then keep the better one as the default.
+
+## Hook and follow line (16 Dec 2026, approved by Venkatesh)
+Go by the reel's scheduled date, not the day it is made.
+
+Until 29 Dec 2026: no change, so the universal vs trade test stays clean.
+
+From reels scheduled for 30 Dec 2026:
+- First line names the problem as the owner feels it, not a label. Yes: "Customer refusing to pay the bill?" No: "No bill fights".
+- Second line says what the viewer gets by watching: "Send these 3 WhatsApps first".
+- A first-time viewer must know within the first few seconds what the reel is about, why it matters to them, and what they get if they keep watching.
+- The opening still needs movement and the business type or "Business owners". The reading-time and line-length rules still apply; shorten the wording if it does not fit.
+
+Later, as a separate test (do not start until Venkatesh says so or the hook test has been compared):
+- A reason to follow at the end, e.g. "Follow for one free way to get more customers, every day." Kept separate so we know which change made the difference.
