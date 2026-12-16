@@ -1,0 +1,34 @@
+# Instagram Insights snapshots (from Venkatesh's screenshots)
+
+Kept separate from docs/RESULTS.md (per-reel log) so parallel runs do not collide. Add a new dated section each time screenshots arrive.
+
+## 16 Dec 2026, 07:20 IST, Professional dashboard, last 30 days (15 Nov to 14 Dec)
+Account level
+- Views 307 (+100% vs previous 30 days, which was about zero), viewers 99, follower views 162 (about 53%), so about 145 views came from non-followers.
+- Followers 48 (+9.1%, about 4 new in 30 days). Net followers not shown. Audience demographics unlock at 100 followers.
+- Views by type: Reels 260, Stories 30, Posts 17, Live 0.
+- Interactions: Reels 9, Stories 5, Posts 0. Likes only; no comments, reposts or shares visible.
+- Profile activity: profile visits 14, bio link taps 1, business address taps 0.
+- Daily views chart: near zero until about 3 Dec, one spike of about 140 views in a single day (early Dec), then about 10 to 35 a day.
+
+Per reel (Content tab, "Latest", all posted 5 to 9 hours before the screenshot, so too young to judge)
+| Reel (cover text) | Views | Likes |
+|---|---|---|
+| Want to see what ads your competitors run? | 1 | 0 |
+| Running ads for your Bengaluru bakery? | 2 | 1 |
+| Late enquiry (9-hour silence lost a booking) | 1 | 0 |
+| Rs. 200 a day on Meta Ads? | 6 | 1 |
+| Missed enquiries? (WhatsApp instant reply) | 4 | 0 |
+| AC repair services: Get found (four small fixes) | 2 | 0 |
+| Would you buy from this website? | 2 | 1 |
+| 9 PM. Will they find YOU? (studio search) | 7 | 1 |
+| 3 Myths about Google Business Profile | 4 | 0 |
+| Is your business easy to find online? | 1 | 0 |
+
+Reading (small numbers, treat as directional only)
+- Reels carry about 85% of views, so reels are the right channel; posts and stories barely matter yet.
+- Views are still roughly 1 to 7 per reel at 5 to 9 hours; compare again at 24 h and 72 h before drawing format conclusions.
+- Highest so far: "9 PM. Will they find YOU?" (7) and "Rs. 200 a day on Meta Ads?" (6): both open on a concrete, specific moment or number. Lowest (1): competitor-ads and "easy to find online" titles, which read as generic or technical.
+- Conversion is the weakest link: 14 profile visits, 1 bio link tap, 0 address taps. Check that the bio says who it is for and gives one clear action (message us on WhatsApp / audit).
+- Only about 4 new followers in 30 days; half of views are from existing followers, so reach beyond the current circle is still small.
+- Next screenshots to send: per-reel insights (skip rate, average watch time, saves, shares) for the best and worst two reels, and this dashboard again in 2 weeks.
