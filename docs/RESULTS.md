@@ -58,3 +58,8 @@ Other posts on the channel (not from this calendar; included in the baseline):
 2. From 30 Dec (reels 41 to 52): test one thing, a **cold open on the pain**. Chat reels open on the lost-customer message
    ("Never mind. Found someone.") and then rewind; quiz and makeover titles are a question about the loss.
    Compare views and average watch time at 72h against the 21 to 29 Dec reels.
+
+### Instagram Insights cross-check
+From [INSIGHTS_SNAPSHOTS.md](INSIGHTS_SNAPSHOTS.md) (screenshots, 15 Nov to 14 Dec): 307 views, 99 viewers, 48 followers (about 4 new),
+Reels 260 of the views, 14 profile visits, 1 bio link tap. Agrees with Buffer on scale. The profile-to-message step is the weakest
+measured link, so the bio fix in STRATEGY.md ("Message AUDIT") is worth doing before judging CTAs.
