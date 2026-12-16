@@ -1,4 +1,309 @@
 [
- {"id":1,"title":"interview intro","template":"quiz","caption":"Same marks, same college. Only one answer is remembered.\nTry this tonight: say one thing you have done, then what you learnt from it.\nSave this for your next interview.","tags":["#placements","#interviewtips","#collegestudents","#employability","#sayskillup"],
-  "data":{"q":["\"Tell me about yourself.\"","Who answers better?"],"a":{"name":"Riya","pts":[["I am hardworking",false],["I am a team player",false],["I learn fast",false]]},"b":{"name":"Arjun","pts":[["I ran our fest stall",true],["Six of us, one week",true],["I learnt to plan",true]]},"win":"b","ask":"Who gets the job?","answer":["Show what you did.","Not what you are."]}}
+ {
+  "id": 1,
+  "title": "interview intro",
+  "template": "quiz",
+  "caption": "Same marks, same college. Only one answer is remembered.\nTry this tonight: say one thing you have done, then what you learnt from it.\nSave this for your next interview.",
+  "tags": [
+   "#placements",
+   "#interviewtips",
+   "#collegestudents",
+   "#employability",
+   "#sayskillup"
+  ],
+  "data": {
+   "q": [
+    "\"Tell me about yourself.\"",
+    "Who answers better?"
+   ],
+   "a": {
+    "name": "Riya",
+    "pts": [
+     [
+      "I am hardworking",
+      false
+     ],
+     [
+      "I am a team player",
+      false
+     ],
+     [
+      "I learn fast",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Arjun",
+    "pts": [
+     [
+      "I ran our fest stall",
+      true
+     ],
+     [
+      "Six of us, one week",
+      true
+     ],
+     [
+      "I learnt to plan",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "ask": "Who gets the job?",
+   "answer": [
+    "Show what you did.",
+    "Not what you are."
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "title": "email to manager",
+  "template": "chat",
+  "caption": "Need leave at work? How you ask matters.\nSay the dates, the reason in one line, and who will cover your work.\nSend this to a friend starting their first job.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#firstjob",
+   "#workplaceskills"
+  ],
+  "data": {
+   "topic": "FIRST JOB",
+   "contact": "First week at work",
+   "title": [
+    "Asking for leave?",
+    "Say this."
+   ],
+   "msgs": [
+    [
+     "me",
+     "sir not coming tmrw",
+     "9:02"
+    ],
+    [
+     "them",
+     "What about your work?",
+     "9:40"
+    ],
+    [
+     "me",
+     "Sir, may I take Friday off?",
+     "Try again"
+    ],
+    [
+     "me",
+     "Ravi will cover my work.",
+     "Try again"
+    ],
+    [
+     "them",
+     "Approved. Thank you.",
+     "9:44"
+    ]
+   ],
+   "end": [
+    "Date. Reason.",
+    "Who covers."
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "title": "resume makeover",
+  "template": "makeover",
+  "caption": "Your resume says what you are. Recruiters want to know what you did.\nChange one line tonight: action, task, outcome.\nSave this before placement season.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#placements",
+   "#resumetips"
+  ],
+  "data": {
+   "nostars": true,
+   "title": [
+    "Fresher resume?",
+    "Fix 4 lines."
+   ],
+   "biz": "Before and after",
+   "fields": [
+    [
+     "Not: Hardworking",
+     "Led a team of 5"
+    ],
+    [
+     "Not: Good speaker",
+     "Hosted college fest"
+    ],
+    [
+     "Not: Tech savvy",
+     "Built our club site"
+    ],
+    [
+     "Not: Quick learner",
+     "Learnt Excel in June"
+    ]
+   ],
+   "end": [
+    "Show proof.",
+    "Not adjectives."
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "title": "group discussion",
+  "template": "tips",
+  "caption": "You don't have to speak first to do well in a group discussion.\nTry these four moves in your next one.\nSave this and practise with friends.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#groupdiscussion",
+   "#placements"
+  ],
+  "data": {
+   "title": [
+    "Quiet in a",
+    "GD?"
+   ],
+   "sub": "Try these four moves.",
+   "items": [
+    [
+     "Write three points",
+     "before you speak"
+    ],
+    [
+     "Build on",
+     "someone's point"
+    ],
+    [
+     "Invite a",
+     "quiet person in"
+    ],
+    [
+     "Sum up",
+     "at the end"
+    ]
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "title": "handling criticism",
+  "template": "quiz",
+  "caption": "Your manager says your report has mistakes. What you say next is noticed.\nThank them, fix it, give a time.\nComment A or B before you see the answer.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#emotionalintelligence",
+   "#workplaceskills"
+  ],
+  "data": {
+   "q": [
+    "\"This report has mistakes.\"",
+    "Who handles it?"
+   ],
+   "a": {
+    "name": "Neha",
+    "pts": [
+     [
+      "But nobody told me",
+      false
+     ],
+     [
+      "It was the data",
+      false
+     ],
+     [
+      "I tried my best",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Kabir",
+    "pts": [
+     [
+      "Thanks for checking",
+      true
+     ],
+     [
+      "I will fix it",
+      true
+     ],
+     [
+      "You'll have it by 4",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "ask": "Who gets trusted?",
+   "answer": [
+    "Own it.",
+    "Then give a time."
+   ],
+   "outro": [
+    "Stay calm.",
+    "Grow faster."
+   ]
+  }
+ },
+ {
+  "id": 6,
+  "title": "internship follow up",
+  "template": "chat",
+  "caption": "Applied for an internship and heard nothing? One polite message can help.\nName the role, add one thing you did, ask a simple question.\nSave this for your next application.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#internships",
+   "#careertips"
+  ],
+  "data": {
+   "topic": "INTERNSHIPS",
+   "contact": "Message to HR",
+   "title": [
+    "No reply?",
+    "Send this."
+   ],
+   "msgs": [
+    [
+     "me",
+     "any update??",
+     "Mon"
+    ],
+    [
+     "note",
+     "No reply for 6 days",
+     ""
+    ],
+    [
+     "me",
+     "I applied for marketing.",
+     "Try again"
+    ],
+    [
+     "me",
+     "Here is my college project.",
+     "Try again"
+    ],
+    [
+     "them",
+     "Can you talk on Friday?",
+     "11:15"
+    ]
+   ],
+   "end": [
+    "Be polite.",
+    "Be specific."
+   ]
+  }
+ }
 ]

@@ -612,7 +612,7 @@ def makeover(d):
             pill(im, (60, 430, 1020, 1430), CARD, radius=56)
             dd = ImageDraw.Draw(im)
             put_text(im, d["biz"], BOLD, 50, WHITE, 505, 1.0)
-            for s in range(5):
+            for s in range(0 if d.get("nostars") else 5):
                 star(dd, 380 + s * 78, 570, 26, AMBER)
             for i, (lab, val) in enumerate(fields):
                 y = 640 + i * 190
@@ -803,7 +803,7 @@ def main():
             sys.exit("NO_IDEAS_LEFT: add more ideas to calendar.json")
     simple_check(idea)
     global PALETTE_INDEX
-    PALETTE_INDEX = posted.index(idea["id"]) if idea["id"] in posted else len(posted)
+    PALETTE_INDEX = idea["id"] - 1
     set_theme(idea["template"])
     fn, dur = TEMPLATES[idea["template"]](idea["data"])
     if a.cover:
