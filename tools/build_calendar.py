@@ -211,6 +211,9 @@ makeover(("Local services:", "Losing enquiries?"), "10-minute check", [
  ("Search", "Do you show up?"), ("Call", "Does it connect?"), ("Reply", "How fast is it?"), ("Reviews", "How old is the last?")],
  ("Message us AUDIT", "for a free check."), "Try these four checks on your own business tonight. If you want us to run them for you, message the word AUDIT. It's free.", ["#homeservices", "#bangalorebusiness"])
 
+tips(("Garage owners:", "No bill fights"), [["Send a photo", "of the fault"], ["Get a yes", "on the price"], ["Message when", "the car is ready"]],
+ "Most bill arguments start before the bill. Before you open up a car, WhatsApp the owner a photo of the fault and the price, and wait for a yes. Save this for your next job card.", ["#cargarage", "#autorepair"])
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
 ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths"]

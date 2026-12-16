@@ -26,6 +26,8 @@ Pipeline reels (posted by us through Buffer):
 Scheduled at 07:00 IST: 033 clinic quiz (17 Dec, trade), 034 Google profile makeover (18 Dec, universal),
 035 party orders chat (19 Dec, trade), 036 shopper quiz (20 Dec, universal).
 
+Added 16 Dec: 053 garage owners, no bill fights (scheduled 21 Dec 07:00 IST; layout tips; audience trade; hook "Garage owners: No bill fights"; 21.4 s; views at 24h / 72h: not yet).
+
 Other posts on the channel (not from this calendar; included in the baseline):
 
 | posted | first line / type | views | reach | avg watch s |

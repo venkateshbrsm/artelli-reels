@@ -2029,5 +2029,39 @@
    "#smallbusinessindia",
    "#digitalmarketingindia"
   ]
+ },
+ {
+  "id": 53,
+  "template": "tips",
+  "title": "No bill fights",
+  "data": {
+   "title": [
+    "Garage owners:",
+    "No bill fights"
+   ],
+   "items": [
+    [
+     "Send a photo",
+     "of the fault"
+    ],
+    [
+     "Get a yes",
+     "on the price"
+    ],
+    [
+     "Message when",
+     "the car is ready"
+    ]
+   ]
+  },
+  "caption": "Most bill arguments start before the bill. Before you open up a car, WhatsApp the owner a photo of the fault and the price, and wait for a yes. Save this for your next job card.",
+  "tags": [
+   "#cargarage",
+   "#autorepair",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
  }
 ]
