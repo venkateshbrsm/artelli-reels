@@ -74,6 +74,1039 @@
   ]
  },
  {
+  "id": 13,
+  "template": "vs",
+  "title": "Instagram",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Posting is a",
+      "waste of time."
+     ],
+     [
+      "Checks your page",
+      "before buying."
+     ]
+    ],
+    [
+     [
+      "Our page",
+      "looks fine."
+     ],
+     [
+      "Last post was",
+      "months ago."
+     ]
+    ],
+    [
+     [
+      "I'll answer DMs",
+      "tomorrow."
+     ],
+     [
+      "Already messaged",
+      "your competitor."
+     ]
+    ]
+   ]
+  },
+  "caption": "Your Instagram page is your shop window. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#instagrammarketing",
+   "#smallbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 37,
+  "template": "makeover",
+  "title": "Restaurant owners:",
+  "data": {
+   "title": [
+    "Restaurant owners:",
+    "Instagram page"
+   ],
+   "biz": "Your Restaurant",
+   "fields": [
+    [
+     "Bio",
+     "Cuisine and city"
+    ],
+    [
+     "Link",
+     "One tap to order"
+    ],
+    [
+     "Highlights",
+     "Best dishes saved"
+    ],
+    [
+     "Pinned post",
+     "Today's special"
+    ]
+   ],
+   "end": [
+    "A clear page",
+    "gets more orders."
+   ]
+  },
+  "caption": "Four small fixes for a restaurant Instagram page. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#restaurantmarketing",
+   "#instagramtips",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 14,
+  "template": "vs",
+  "title": "Phone calls",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Missed call?",
+      "They'll call back."
+     ],
+     [
+      "Called the next",
+      "number on the list."
+     ]
+    ],
+    [
+     [
+      "No time to",
+      "reply today."
+     ],
+     [
+      "Wanted a quote",
+      "right now."
+     ]
+    ],
+    [
+     [
+      "Our hours are",
+      "on the board."
+     ],
+     [
+      "Looked online,",
+      "found no hours."
+     ]
+    ]
+   ]
+  },
+  "caption": "Speed wins customers. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#customerservice",
+   "#localbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 19,
+  "template": "tips",
+  "title": "Google tips",
+  "data": {
+   "title": [
+    "Clinic owners:",
+    "Google tips"
+   ],
+   "items": [
+    [
+     "Add real photos",
+     "of your work"
+    ],
+    [
+     "Fill in hours",
+     "and services"
+    ],
+    [
+     "Ask happy customers",
+     "for reviews"
+    ],
+    [
+     "Reply to every",
+     "review"
+    ]
+   ]
+  },
+  "caption": "Get your Google Business Profile ready. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#googlebusinessprofile",
+   "#localseo",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 15,
+  "template": "vs",
+  "title": "Website",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Our website",
+      "is fine."
+     ],
+     [
+      "Opens slowly,",
+      "goes back."
+     ]
+    ],
+    [
+     [
+      "Details are on",
+      "page six."
+     ],
+     [
+      "Couldn't find a",
+      "phone number."
+     ]
+    ],
+    [
+     [
+      "We'll fix it",
+      "next month."
+     ],
+     [
+      "Booked someone",
+      "else today."
+     ]
+    ]
+   ]
+  },
+  "caption": "Small website problems cost real enquiries. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#websitedesign",
+   "#ux",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 38,
+  "template": "chat",
+  "title": "Parent enquiry",
+  "data": {
+   "title": [
+    "Coaching centres:",
+    "Parent enquiry"
+   ],
+   "contact": "Parent",
+   "msgs": [
+    [
+     "them",
+     "What are your batch timings?",
+     "6:05 PM"
+    ],
+    [
+     "note",
+     "Reply came after 2 days",
+     ""
+    ],
+    [
+     "me",
+     "Timings are 5 to 8 PM.",
+     "Two days later"
+    ],
+    [
+     "them",
+     "We joined another class.",
+     "6:30 PM"
+    ]
+   ],
+   "end": [
+    "Put timings where",
+    "parents can see."
+   ]
+  },
+  "caption": "Parents decide fast. Make answers easy to find. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#coachingcentre",
+   "#educationmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 16,
+  "template": "vs",
+  "title": "Reviews",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Reviews don't",
+      "matter much."
+     ],
+     [
+      "Reads three reviews",
+      "before calling."
+     ]
+    ],
+    [
+     [
+      "Reply to bad",
+      "reviews? No."
+     ],
+     [
+      "Notices how you",
+      "handle problems."
+     ]
+    ],
+    [
+     [
+      "Ask for reviews?",
+      "Awkward."
+     ],
+     [
+      "Happy to leave one",
+      "if asked."
+     ]
+    ]
+   ]
+  },
+  "caption": "Reviews decide a lot of choices. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#onlinereviews",
+   "#reputation",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 39,
+  "template": "quiz",
+  "title": "Tuition teachers:",
+  "data": {
+   "q": [
+    "Tuition teachers:",
+    "Who gets the call?"
+   ],
+   "a": {
+    "name": "Teacher A",
+    "pts": [
+     [
+      "Phone number hidden",
+      false
+     ],
+     [
+      "No results shown",
+      false
+     ],
+     [
+      "No parent reviews",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Teacher B",
+    "pts": [
+     [
+      "Number at the top",
+      true
+     ],
+     [
+      "Student results shown",
+      true
+     ],
+     [
+      "Parent reviews",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "Parents call the teacher",
+    "they can check."
+   ]
+  },
+  "caption": "Two teachers, one parent. Who gets the call? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#tuition",
+   "#educationmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 17,
+  "template": "vs",
+  "title": "Price",
+  "data": {
+   "title": "Owner thinks",
+   "sub": "Customer does",
+   "rows": [
+    [
+     [
+      "Lowest price",
+      "wins."
+     ],
+     [
+      "Chooses the one",
+      "they trust."
+     ]
+    ],
+    [
+     [
+      "Customers only",
+      "compare price."
+     ],
+     [
+      "Compares reviews,",
+      "photos, speed."
+     ]
+    ],
+    [
+     [
+      "Discounts bring",
+      "loyal buyers."
+     ],
+     [
+      "Loyalty comes from",
+      "good service."
+     ]
+    ]
+   ]
+  },
+  "caption": "Price is rarely the only reason people choose you. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#pricing",
+   "#businesstips",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 41,
+  "template": "chat",
+  "title": "Why did they leave?",
+  "data": {
+   "title": [
+    "Business owners:",
+    "Why did they leave?"
+   ],
+   "contact": "New customer",
+   "msgs": [
+    [
+     "them",
+     "Never mind. Found someone.",
+     "7:40 PM"
+    ],
+    [
+     "note",
+     "One hour earlier",
+     ""
+    ],
+    [
+     "them",
+     "How much is it?",
+     "6:38 PM"
+    ],
+    [
+     "me",
+     "Please call for price.",
+     "6:55 PM"
+    ]
+   ],
+   "end": [
+    "Reply with a",
+    "price range."
+   ]
+  },
+  "caption": "They asked a price and got homework. Tip: answer with a range, then ask one question to narrow it. Save this reply for later.",
+  "tags": [
+   "#smallbusiness",
+   "#whatsappbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 42,
+  "template": "quiz",
+  "title": "Salon owners:",
+  "data": {
+   "q": [
+    "Salon owners:",
+    "Who gets the booking?"
+   ],
+   "a": {
+    "name": "Salon A",
+    "pts": [
+     [
+      "DM for price",
+      false
+     ],
+     [
+      "No service list",
+      false
+     ],
+     [
+      "Last photo from June",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Salon B",
+    "pts": [
+     [
+      "Haircut from Rs 300",
+      true
+     ],
+     [
+      "Full service list",
+      true
+     ],
+     [
+      "This week's work",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "Put a starting price",
+    "on your page today."
+   ]
+  },
+  "caption": "Two salons, one client. Which would you book? Add a starting price to your top three services today.",
+  "tags": [
+   "#salonowner",
+   "#beautymarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 43,
+  "template": "makeover",
+  "title": "Business owners:",
+  "data": {
+   "title": [
+    "Business owners:",
+    "Paying for leads?"
+   ],
+   "biz": "Before you pay",
+   "fields": [
+    [
+     "Sharing",
+     "Who else gets it?"
+    ],
+    [
+     "Real cost",
+     "Cost per customer"
+    ],
+    [
+     "Auto-debit",
+     "How do I stop it?"
+    ],
+    [
+     "Trial",
+     "One month first"
+    ]
+   ],
+   "end": [
+    "Ask all four",
+    "before you pay."
+   ]
+  },
+  "caption": "Before you pay any app or portal for leads, get these four answers in writing. Save this for the next sales call.",
+  "tags": [
+   "#leadgeneration",
+   "#smallbusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 44,
+  "template": "chat",
+  "title": "Lost at the door",
+  "data": {
+   "title": [
+    "Clinic owners:",
+    "Lost at the door"
+   ],
+   "contact": "Patient",
+   "msgs": [
+    [
+     "them",
+     "Couldn't find you. Going back.",
+     "10:52 AM"
+    ],
+    [
+     "note",
+     "20 minutes earlier",
+     ""
+    ],
+    [
+     "them",
+     "I'm outside. Which floor?",
+     "10:32 AM"
+    ],
+    [
+     "note",
+     "No reply",
+     ""
+    ]
+   ],
+   "end": [
+    "Add your floor",
+    "to Google Maps."
+   ]
+  },
+  "caption": "The patient reached your building and still left. Add the floor and a landmark to your Google address, and pin a photo of the entrance. Share this with a clinic owner.",
+  "tags": [
+   "#clinicmarketing",
+   "#googlebusinessprofile",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 45,
+  "template": "quiz",
+  "title": "Business owners:",
+  "data": {
+   "q": [
+    "Business owners:",
+    "Which reply wins?"
+   ],
+   "a": {
+    "name": "Reply A",
+    "pts": [
+     [
+      "Please call us",
+      false
+     ],
+     [
+      "No price",
+      false
+     ],
+     [
+      "No photo",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Reply B",
+    "pts": [
+     [
+      "A price range",
+      true
+     ],
+     [
+      "One real photo",
+      true
+     ],
+     [
+      "Today or Sunday?",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "Price, photo, then",
+    "one easy question."
+   ]
+  },
+  "caption": "Same enquiry, two replies. Which one would you answer? Save reply B as a quick reply in WhatsApp Business.",
+  "tags": [
+   "#whatsappbusiness",
+   "#sales",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 46,
+  "template": "makeover",
+  "title": "Phone repair shops:",
+  "data": {
+   "title": [
+    "Phone repair shops:",
+    "Are you even open?"
+   ],
+   "biz": "Your Repair Shop",
+   "fields": [
+    [
+     "Timings",
+     "10 AM to 9 PM"
+    ],
+    [
+     "Holidays",
+     "New Year hours set"
+    ],
+    [
+     "Phone",
+     "A number that rings"
+    ],
+    [
+     "Photo",
+     "Your shopfront"
+    ]
+   ],
+   "end": [
+    "Set holiday hours",
+    "on Google today."
+   ]
+  },
+  "caption": "A customer with a broken phone will not travel to find a shutter down. Set your New Year and Sankranti hours on Google today. Share this with a shop owner.",
+  "tags": [
+   "#mobilerepair",
+   "#localseo",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 47,
+  "template": "chat",
+  "title": "One message short",
+  "data": {
+   "title": [
+    "Business owners:",
+    "One message short"
+   ],
+   "contact": "New customer",
+   "msgs": [
+    [
+     "them",
+     "Sorry, we already bought.",
+     "Friday"
+    ],
+    [
+     "note",
+     "Four days earlier",
+     ""
+    ],
+    [
+     "them",
+     "I'll think and tell you.",
+     "Monday"
+    ],
+    [
+     "note",
+     "No follow-up was sent",
+     ""
+    ]
+   ],
+   "end": [
+    "Follow up once,",
+    "on day two."
+   ]
+  },
+  "caption": "Let me think is not a no. Send one polite message two days later: any question I can answer? Comment if this has happened to you.",
+  "tags": [
+   "#smallbusiness",
+   "#sales",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 48,
+  "template": "quiz",
+  "title": "Restaurant owners:",
+  "data": {
+   "q": [
+    "Restaurant owners:",
+    "Who gets the table?"
+   ],
+   "a": {
+    "name": "Place A",
+    "pts": [
+     [
+      "No menu online",
+      false
+     ],
+     [
+      "No prices",
+      false
+     ],
+     [
+      "Phone not answered",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Place B",
+    "pts": [
+     [
+      "Menu on Google",
+      true
+     ],
+     [
+      "Prices shown",
+      true
+     ],
+     [
+      "Books on WhatsApp",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "Put your menu and",
+    "prices on Google."
+   ]
+  },
+  "caption": "A family of six is choosing dinner from the sofa. Which place do they pick? Upload your menu to your Google profile today.",
+  "tags": [
+   "#restaurantowner",
+   "#restaurantmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 49,
+  "template": "makeover",
+  "title": "Business owners:",
+  "data": {
+   "title": [
+    "Business owners:",
+    "No new reviews?"
+   ],
+   "biz": "Your review message",
+   "fields": [
+    [
+     "When",
+     "Right after the job"
+    ],
+    [
+     "Start",
+     "Thank them by name"
+    ],
+    [
+     "Link",
+     "Your review link"
+    ],
+    [
+     "Ask",
+     "One line, no push"
+    ]
+   ],
+   "end": [
+    "Send it to one",
+    "customer today."
+   ]
+  },
+  "caption": "Most owners never ask. Here is a four-part message that asks for a Google review without feeling awkward. Save this and send it today.",
+  "tags": [
+   "#googlereviews",
+   "#reputation",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 50,
+  "template": "chat",
+  "title": "Seat lost",
+  "data": {
+   "title": [
+    "Coaching centres:",
+    "Seat lost"
+   ],
+   "contact": "Parent",
+   "msgs": [
+    [
+     "them",
+     "We paid fees elsewhere.",
+     "Saturday"
+    ],
+    [
+     "note",
+     "Two days earlier",
+     ""
+    ],
+    [
+     "them",
+     "Can we see a demo class?",
+     "Thursday"
+    ],
+    [
+     "me",
+     "Will let you know.",
+     "Thursday"
+    ]
+   ],
+   "end": [
+    "Offer a date",
+    "in your first reply."
+   ]
+  },
+  "caption": "The parent was ready to visit. When someone asks for a demo, reply with two dates to pick from. Share this with a coaching owner.",
+  "tags": [
+   "#coachingcentre",
+   "#educationmarketing",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 51,
+  "template": "quiz",
+  "title": "Business owners:",
+  "data": {
+   "q": [
+    "Business owners:",
+    "Who would you trust?"
+   ],
+   "a": {
+    "name": "Business A",
+    "pts": [
+     [
+      "Only an Instagram page",
+      false
+     ],
+     [
+      "No address",
+      false
+     ],
+     [
+      "Work buried in posts",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Business B",
+    "pts": [
+     [
+      "A simple website",
+      true
+     ],
+     [
+      "Address and number",
+      true
+     ],
+     [
+      "Work on one page",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "answer": [
+    "One clear page",
+    "earns the first call."
+   ]
+  },
+  "caption": "Customers check you before they call. We build simple websites for local businesses in Bangalore and across India. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#websitedesign",
+   "#bangalorebusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
+  "id": 52,
+  "template": "makeover",
+  "title": "Local services:",
+  "data": {
+   "title": [
+    "Local services:",
+    "Losing enquiries?"
+   ],
+   "biz": "10-minute check",
+   "fields": [
+    [
+     "Search",
+     "Do you show up?"
+    ],
+    [
+     "Call",
+     "Does it connect?"
+    ],
+    [
+     "Reply",
+     "How fast is it?"
+    ],
+    [
+     "Reviews",
+     "How old is the last?"
+    ]
+   ],
+   "end": [
+    "Message us AUDIT",
+    "for a free check."
+   ]
+  },
+  "caption": "Try these four checks on your own business tonight. If you want us to run them for you, message the word AUDIT. It's free. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#homeservices",
+   "#bangalorebusiness",
+   "#digitalmarketing",
+   "#artellidigital",
+   "#smallbusinessindia",
+   "#digitalmarketingindia"
+  ]
+ },
+ {
   "id": 32,
   "template": "chat",
   "title": "Late enquiry",
@@ -473,137 +1506,6 @@
   ]
  },
  {
-  "id": 37,
-  "template": "makeover",
-  "title": "Restaurant owners:",
-  "data": {
-   "title": [
-    "Restaurant owners:",
-    "Instagram page"
-   ],
-   "biz": "Your Restaurant",
-   "fields": [
-    [
-     "Bio",
-     "Cuisine and city"
-    ],
-    [
-     "Link",
-     "One tap to order"
-    ],
-    [
-     "Highlights",
-     "Best dishes saved"
-    ],
-    [
-     "Pinned post",
-     "Today's special"
-    ]
-   ],
-   "end": [
-    "A clear page",
-    "gets more orders."
-   ]
-  },
-  "caption": "Four small fixes for a restaurant Instagram page. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#restaurantmarketing",
-   "#instagramtips",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
-  "id": 13,
-  "template": "vs",
-  "title": "Instagram",
-  "data": {
-   "title": "Owner thinks",
-   "sub": "Customer does",
-   "rows": [
-    [
-     [
-      "Posting is a",
-      "waste of time."
-     ],
-     [
-      "Checks your page",
-      "before buying."
-     ]
-    ],
-    [
-     [
-      "Our page",
-      "looks fine."
-     ],
-     [
-      "Last post was",
-      "months ago."
-     ]
-    ],
-    [
-     [
-      "I'll answer DMs",
-      "tomorrow."
-     ],
-     [
-      "Already messaged",
-      "your competitor."
-     ]
-    ]
-   ]
-  },
-  "caption": "Your Instagram page is your shop window. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#instagrammarketing",
-   "#smallbusiness",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
-  "id": 19,
-  "template": "tips",
-  "title": "Google tips",
-  "data": {
-   "title": [
-    "Clinic owners:",
-    "Google tips"
-   ],
-   "items": [
-    [
-     "Add real photos",
-     "of your work"
-    ],
-    [
-     "Fill in hours",
-     "and services"
-    ],
-    [
-     "Ask happy customers",
-     "for reviews"
-    ],
-    [
-     "Reply to every",
-     "review"
-    ]
-   ]
-  },
-  "caption": "Get your Google Business Profile ready. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#googlebusinessprofile",
-   "#localseo",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
   "id": 27,
   "template": "search",
   "title": "search wedding photographer near me",
@@ -659,112 +1561,6 @@
   ]
  },
  {
-  "id": 38,
-  "template": "chat",
-  "title": "Parent enquiry",
-  "data": {
-   "title": [
-    "Coaching centres:",
-    "Parent enquiry"
-   ],
-   "contact": "Parent",
-   "msgs": [
-    [
-     "them",
-     "What are your batch timings?",
-     "6:05 PM"
-    ],
-    [
-     "note",
-     "Reply came after 2 days",
-     ""
-    ],
-    [
-     "me",
-     "Timings are 5 to 8 PM.",
-     "Two days later"
-    ],
-    [
-     "them",
-     "We joined another class.",
-     "6:30 PM"
-    ]
-   ],
-   "end": [
-    "Put timings where",
-    "parents can see."
-   ]
-  },
-  "caption": "Parents decide fast. Make answers easy to find. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#coachingcentre",
-   "#educationmarketing",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
-  "id": 39,
-  "template": "quiz",
-  "title": "Tuition teachers:",
-  "data": {
-   "q": [
-    "Tuition teachers:",
-    "Who gets the call?"
-   ],
-   "a": {
-    "name": "Teacher A",
-    "pts": [
-     [
-      "Phone number hidden",
-      false
-     ],
-     [
-      "No results shown",
-      false
-     ],
-     [
-      "No parent reviews",
-      false
-     ]
-    ]
-   },
-   "b": {
-    "name": "Teacher B",
-    "pts": [
-     [
-      "Number at the top",
-      true
-     ],
-     [
-      "Student results shown",
-      true
-     ],
-     [
-      "Parent reviews",
-      true
-     ]
-    ]
-   },
-   "win": "b",
-   "answer": [
-    "Parents call the teacher",
-    "they can check."
-   ]
-  },
-  "caption": "Two teachers, one parent. Who gets the call? Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#tuition",
-   "#educationmarketing",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
   "id": 40,
   "template": "makeover",
   "title": "AC repair services:",
@@ -801,56 +1597,6 @@
   "tags": [
    "#homeservices",
    "#localseo",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
-  "id": 14,
-  "template": "vs",
-  "title": "Phone calls",
-  "data": {
-   "title": "Owner thinks",
-   "sub": "Customer does",
-   "rows": [
-    [
-     [
-      "Missed call?",
-      "They'll call back."
-     ],
-     [
-      "Called the next",
-      "number on the list."
-     ]
-    ],
-    [
-     [
-      "No time to",
-      "reply today."
-     ],
-     [
-      "Wanted a quote",
-      "right now."
-     ]
-    ],
-    [
-     [
-      "Our hours are",
-      "on the board."
-     ],
-     [
-      "Looked online,",
-      "found no hours."
-     ]
-    ]
-   ]
-  },
-  "caption": "Speed wins customers. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#customerservice",
-   "#localbusiness",
    "#digitalmarketing",
    "#artellidigital",
    "#smallbusinessindia",
@@ -942,56 +1688,6 @@
    "#smallbusinessindia",
    "#digitalmarketing",
    "#artellidigital",
-   "#digitalmarketingindia"
-  ]
- },
- {
-  "id": 15,
-  "template": "vs",
-  "title": "Website",
-  "data": {
-   "title": "Owner thinks",
-   "sub": "Customer does",
-   "rows": [
-    [
-     [
-      "Our website",
-      "is fine."
-     ],
-     [
-      "Opens slowly,",
-      "goes back."
-     ]
-    ],
-    [
-     [
-      "Details are on",
-      "page six."
-     ],
-     [
-      "Couldn't find a",
-      "phone number."
-     ]
-    ],
-    [
-     [
-      "We'll fix it",
-      "next month."
-     ],
-     [
-      "Booked someone",
-      "else today."
-     ]
-    ]
-   ]
-  },
-  "caption": "Small website problems cost real enquiries. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#websitedesign",
-   "#ux",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
    "#digitalmarketingindia"
   ]
  },
@@ -1089,56 +1785,6 @@
   ]
  },
  {
-  "id": 16,
-  "template": "vs",
-  "title": "Reviews",
-  "data": {
-   "title": "Owner thinks",
-   "sub": "Customer does",
-   "rows": [
-    [
-     [
-      "Reviews don't",
-      "matter much."
-     ],
-     [
-      "Reads three reviews",
-      "before calling."
-     ]
-    ],
-    [
-     [
-      "Reply to bad",
-      "reviews? No."
-     ],
-     [
-      "Notices how you",
-      "handle problems."
-     ]
-    ],
-    [
-     [
-      "Ask for reviews?",
-      "Awkward."
-     ],
-     [
-      "Happy to leave one",
-      "if asked."
-     ]
-    ]
-   ]
-  },
-  "caption": "Reviews decide a lot of choices. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#onlinereviews",
-   "#reputation",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
   "id": 22,
   "template": "tips",
   "title": "website basics",
@@ -1221,56 +1867,6 @@
   "tags": [
    "#leadgeneration",
    "#sales",
-   "#digitalmarketing",
-   "#artellidigital",
-   "#smallbusinessindia",
-   "#digitalmarketingindia"
-  ]
- },
- {
-  "id": 17,
-  "template": "vs",
-  "title": "Price",
-  "data": {
-   "title": "Owner thinks",
-   "sub": "Customer does",
-   "rows": [
-    [
-     [
-      "Lowest price",
-      "wins."
-     ],
-     [
-      "Chooses the one",
-      "they trust."
-     ]
-    ],
-    [
-     [
-      "Customers only",
-      "compare price."
-     ],
-     [
-      "Compares reviews,",
-      "photos, speed."
-     ]
-    ],
-    [
-     [
-      "Discounts bring",
-      "loyal buyers."
-     ],
-     [
-      "Loyalty comes from",
-      "good service."
-     ]
-    ]
-   ]
-  },
-  "caption": "Price is rarely the only reason people choose you. Want a free marketing audit for your business? Message us.",
-  "tags": [
-   "#pricing",
-   "#businesstips",
    "#digitalmarketing",
    "#artellidigital",
    "#smallbusinessindia",

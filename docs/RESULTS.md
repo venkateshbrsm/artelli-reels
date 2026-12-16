@@ -1,0 +1,60 @@
+# Reel results log
+
+Source: Buffer post metrics, channel @artelli.digital. Buffer gives one current snapshot per post (refreshed daily), not
+history, so each row shows views at the snapshot and the post's age then. Fill the 24h / 72h columns only when a
+snapshot is actually taken near that age. 3-second skip rate is not available from Buffer.
+
+## Snapshot: 15 Dec 2026, 16:04 UTC (pulled 16 Dec, monthly review)
+
+Pipeline reels (posted by us through Buffer):
+
+| reel id | topic | layout | hook | audience | posted (UTC) | age at snapshot | views | reach | avg watch s | likes | 24h | 72h | notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 001 | Free audit offer | promo | Invisible online? | universal | 9 Dec 16:06 | 6 d | 8 | 6 | 9.8 | 2 | - | - | promo |
+| 001 | Free audit offer (music) | promo | Invisible online? | universal | 10 Dec 01:31 | 5.6 d | 7 | 6 | 5.8 | 1 | - | - | promo, repeat |
+| 002 | Searching at 11 PM | search | Customers pick whoever they find first | universal | 11 Dec 01:31 | 4.6 d | 8 | 4 | 18.3 | 0 | - | - | |
+| 003 | Business myths | myths | Good work sells itself? | universal | 12 Dec 01:31 | 3.6 d | 12 | 10 | 3.1 | 0 | - | ~12 (87h) | weak hold |
+| 004 | Social media myths | myths | Three social media myths | universal | 13 Dec 01:31 | 2.6 d | 4 | 5 | 5.9 | 0 | - | ~4 (63h) | |
+| 005 | Website myths | myths | Three website myths | universal | 14 Dec 01:32 | 39 h | 17 | 14 | 3.0 | 1 | - | - | weak hold |
+| special | Get. Set. Online. | promo | Get. Set. Online. | universal | 14 Dec 14:09 | 26 h | 4 | 3 | 9.7 | 0 | 4 | - | promo |
+| 012 | Online search | vs | Owner thinks / customer does | universal | 15 Dec 01:31 | 15 h | 4 | 3 | 8.7 | 1 | - | - | |
+| 007 | Google profile myths | myths | Google profile myths | universal | 15 Dec 16:30 | no data yet | | | | | | | posted now for quality check |
+| 027 | Wedding photographer | search | wedding photographer near me | trade | 15 Dec 16:44 | no data yet | | | | | | | posted within 15 min of 007 |
+| 040 | AC repair | makeover | AC repair services: Get found | trade | 15 Dec 17:01 | no data yet | | | | | | | posted within 17 min of 027 |
+| 032 | Late enquiry | chat | Business owners: Late enquiry | universal | 15 Dec 18:57 | no data yet | | | | | | | first chat reel |
+
+Scheduled at 07:00 IST: 033 clinic quiz (17 Dec, trade), 034 Google profile makeover (18 Dec, universal),
+035 party orders chat (19 Dec, trade), 036 shopper quiz (20 Dec, universal).
+
+Other posts on the channel (not from this calendar; included in the baseline):
+
+| posted | first line / type | views | reach | avg watch s |
+|---|---|---|---|---|
+| 2 Dec | reel, no caption | 14 | 11 | 2.1 |
+| 3 Dec | reel, no caption | 71 | 64 | 3.8 |
+| 3 Dec | reel, no caption | 15 | 14 | 4.4 |
+| 8 Dec | reel, no caption | 10 | 6 | 7.0 |
+| 9 Dec | reel, no caption | 8 | 5 | 5.2 |
+| 9 Dec | reel, no caption | 4 | 4 | 10.1 |
+| 9 Dec | reel, no caption | 10 | 7 | 6.0 |
+| 9 Dec | reel, no caption | 8 | 6 | 15.1 |
+| 10 Dec | reel, no caption | 3 | 4 | 19.1 |
+| 10 Dec | reel, no caption | 5 | 5 | 6.0 |
+| 10 Dec | 2 image posts, no caption | 11, 3 | 7, 0 | - |
+| 12 Dec | "Still spending hours searching for potential customers manually?" | 7 | 7 | 7.4 |
+| 14 Dec | "Your website has just a few seconds..." | 9 | 5 | 8.1 |
+| 14 Dec | "Are potential customers slipping through the cracks..." | 6 | 2 | 11.2 |
+| 15 Dec | "More leads don't always mean more business..." | 2 | 2 | 6.2 |
+
+### Review
+- 22 reels with metrics: median 8 views, one above 20 (71), 2 to 71 range. Unchanged from the playbook baseline.
+- 30-day totals (Buffer, 24 posts in its aggregate): 250 views, 200 reach, 10 likes, 0 comments, 0 saves, 0 shares, 0 follows, 8.0 s average watch.
+- No winner can be named. Most reels reached fewer than 10 people, so gaps between layouts or hooks are noise.
+- The new formats (chat, quiz, makeover) and the universal vs trade test have no usable data yet.
+- Posts are bunched (several on 9 Dec; four in about 2.5 hours on 15 Dec), which makes 24h/72h comparison unreliable.
+
+### What to change (one big thing at a time)
+1. Until 29 Dec: change nothing else. Let the universal vs trade test finish at one reel a day, same slot, no extra same-day posts.
+2. From 30 Dec (reels 41 to 52): test one thing, a **cold open on the pain**. Chat reels open on the lost-customer message
+   ("Never mind. Found someone.") and then rewind; quiz and makeover titles are a question about the loss.
+   Compare views and average watch time at 72h against the 21 to 29 Dec reels.

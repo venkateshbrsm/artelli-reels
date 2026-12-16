@@ -164,6 +164,53 @@ makeover(("AC repair services:", "Get found"), "Your AC Repair", [
  ("Phone", "Call button on top"), ("Areas", "Cities you serve"), ("Photos", "Real jobs done"), ("Reviews", "Recent and answered")],
  ("A clear profile", "gets more jobs."), "Four small fixes that bring in repair jobs.", ["#homeservices", "#localseo"])
 
+# ---- 16 Dec 2026 monthly strategy batch (docs/STRATEGY.md): cold open on the pain; universal and trade alternate.
+# 10 useful + 2 promo (the last two quiz/makeover entries). All chats and profiles are illustrations.
+chat(("Business owners:", "Why did they leave?"), "New customer", [
+ ("them", "Never mind. Found someone.", "7:40 PM"), ("note", "One hour earlier", ""),
+ ("them", "How much is it?", "6:38 PM"), ("me", "Please call for price.", "6:55 PM")],
+ ("Reply with a", "price range."), "They asked a price and got homework. Tip: answer with a range, then ask one question to narrow it. Save this reply for later.", ["#smallbusiness", "#whatsappbusiness"])
+quiz(("Salon owners:", "Who gets the booking?"),
+ {"name": "Salon A", "pts": [("DM for price", False), ("No service list", False), ("Last photo from June", False)]},
+ {"name": "Salon B", "pts": [("Haircut from Rs 300", True), ("Full service list", True), ("This week's work", True)]},
+ "b", ("Put a starting price", "on your page today."), "Two salons, one client. Which would you book? Add a starting price to your top three services today.", ["#salonowner", "#beautymarketing"])
+makeover(("Business owners:", "Paying for leads?"), "Before you pay", [
+ ("Sharing", "Who else gets it?"), ("Real cost", "Cost per customer"), ("Auto-debit", "How do I stop it?"), ("Trial", "One month first")],
+ ("Ask all four", "before you pay."), "Before you pay any app or portal for leads, get these four answers in writing. Save this for the next sales call.", ["#leadgeneration", "#smallbusiness"])
+chat(("Clinic owners:", "Lost at the door"), "Patient", [
+ ("them", "Couldn't find you. Going back.", "10:52 AM"), ("note", "20 minutes earlier", ""),
+ ("them", "I'm outside. Which floor?", "10:32 AM"), ("note", "No reply", "")],
+ ("Add your floor", "to Google Maps."), "The patient reached your building and still left. Add the floor and a landmark to your Google address, and pin a photo of the entrance. Share this with a clinic owner.", ["#clinicmarketing", "#googlebusinessprofile"])
+quiz(("Business owners:", "Which reply wins?"),
+ {"name": "Reply A", "pts": [("Please call us", False), ("No price", False), ("No photo", False)]},
+ {"name": "Reply B", "pts": [("A price range", True), ("One real photo", True), ("Today or Sunday?", True)]},
+ "b", ("Price, photo, then", "one easy question."), "Same enquiry, two replies. Which one would you answer? Save reply B as a quick reply in WhatsApp Business.", ["#whatsappbusiness", "#sales"])
+makeover(("Phone repair shops:", "Are you even open?"), "Your Repair Shop", [
+ ("Timings", "10 AM to 9 PM"), ("Holidays", "New Year hours set"), ("Phone", "A number that rings"), ("Photo", "Your shopfront")],
+ ("Set holiday hours", "on Google today."), "A customer with a broken phone will not travel to find a shutter down. Set your New Year and Sankranti hours on Google today. Share this with a shop owner.", ["#mobilerepair", "#localseo"])
+chat(("Business owners:", "One message short"), "New customer", [
+ ("them", "Sorry, we already bought.", "Friday"), ("note", "Four days earlier", ""),
+ ("them", "I'll think and tell you.", "Monday"), ("note", "No follow-up was sent", "")],
+ ("Follow up once,", "on day two."), "Let me think is not a no. Send one polite message two days later: any question I can answer? Comment if this has happened to you.", ["#smallbusiness", "#sales"])
+quiz(("Restaurant owners:", "Who gets the table?"),
+ {"name": "Place A", "pts": [("No menu online", False), ("No prices", False), ("Phone not answered", False)]},
+ {"name": "Place B", "pts": [("Menu on Google", True), ("Prices shown", True), ("Books on WhatsApp", True)]},
+ "b", ("Put your menu and", "prices on Google."), "A family of six is choosing dinner from the sofa. Which place do they pick? Upload your menu to your Google profile today.", ["#restaurantowner", "#restaurantmarketing"])
+makeover(("Business owners:", "No new reviews?"), "Your review message", [
+ ("When", "Right after the job"), ("Start", "Thank them by name"), ("Link", "Your review link"), ("Ask", "One line, no push")],
+ ("Send it to one", "customer today."), "Most owners never ask. Here is a four-part message that asks for a Google review without feeling awkward. Save this and send it today.", ["#googlereviews", "#reputation"])
+chat(("Coaching centres:", "Seat lost"), "Parent", [
+ ("them", "We paid fees elsewhere.", "Saturday"), ("note", "Two days earlier", ""),
+ ("them", "Can we see a demo class?", "Thursday"), ("me", "Will let you know.", "Thursday")],
+ ("Offer a date", "in your first reply."), "The parent was ready to visit. When someone asks for a demo, reply with two dates to pick from. Share this with a coaching owner.", ["#coachingcentre", "#educationmarketing"])
+quiz(("Business owners:", "Who would you trust?"),
+ {"name": "Business A", "pts": [("Only an Instagram page", False), ("No address", False), ("Work buried in posts", False)]},
+ {"name": "Business B", "pts": [("A simple website", True), ("Address and number", True), ("Work on one page", True)]},
+ "b", ("One clear page", "earns the first call."), "Customers check you before they call. We build simple websites for local businesses in Bangalore and across India.", ["#websitedesign", "#bangalorebusiness"])
+makeover(("Local services:", "Losing enquiries?"), "10-minute check", [
+ ("Search", "Do you show up?"), ("Call", "Does it connect?"), ("Reply", "How fast is it?"), ("Reviews", "How old is the last?")],
+ ("Message us AUDIT", "for a free check."), "Try these four checks on your own business tonight. If you want us to run them for you, message the word AUDIT. It's free.", ["#homeservices", "#bangalorebusiness"])
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
 ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths"]
@@ -173,6 +220,11 @@ while any(queues.values()):
     for t in ROTATION:
         if queues[t]:
             ordered.append(queues[t].pop(0))
+# Queue order for Dec 2026 / Jan 2027: nine older ideas alternating universal and trade finish the audience test
+# (21 to 29 Dec), then the 16 Dec strategy batch (41 to 52), then the rest of the backlog.
+FRONT = [13, 37, 14, 19, 15, 38, 16, 39, 17] + list(range(41, 53))
+by_id = {x["id"]: x for x in ordered}
+ordered = [x for x in ordered if x["id"] < 6] + [by_id[i] for i in FRONT] + [x for x in ordered if x["id"] >= 6 and x["id"] not in FRONT]
 ideas = ordered
 
 json.dump(ideas, open(os.path.join(ROOT, "calendar.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
