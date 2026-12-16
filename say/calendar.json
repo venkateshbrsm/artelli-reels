@@ -1,0 +1,4 @@
+[
+ {"id":1,"title":"interview intro","template":"quiz","caption":"Same marks, same college. Only one answer is remembered.\nTry this tonight: say one thing you have done, then what you learnt from it.\nSave this for your next interview.","tags":["#placements","#interviewtips","#collegestudents","#employability","#sayskillup"],
+  "data":{"q":["\"Tell me about yourself.\"","Who answers better?"],"a":{"name":"Riya","pts":[["I am hardworking",false],["I am a team player",false],["I learn fast",false]]},"b":{"name":"Arjun","pts":[["I ran our fest stall",true],["Six of us, one week",true],["I learnt to plan",true]]},"win":"b","ask":"Who gets the job?","answer":["Show what you did.","Not what you are."]}}
+]

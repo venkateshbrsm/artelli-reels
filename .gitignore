@@ -1,3 +1,4 @@
 *.part.mp4
 __pycache__/
 out/
+say/out/
