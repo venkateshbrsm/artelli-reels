@@ -32,3 +32,11 @@ Reading (small numbers, treat as directional only)
 - Conversion is the weakest link: 14 profile visits, 1 bio link tap, 0 address taps. Check that the bio says who it is for and gives one clear action (message us on WhatsApp / audit).
 - Only about 4 new followers in 30 days; half of views are from existing followers, so reach beyond the current circle is still small.
 - Next screenshots to send: per-reel insights (skip rate, average watch time, saves, shares) for the best and worst two reels, and this dashboard again in 2 weeks.
+
+## 16 Dec 2026, 07:24 IST, per-reel insights: "Want to see what ads your competitors run?" (posted about 5 h earlier)
+- Views 1, viewers 1 (100% follower, 0% non-follower), source: Feed 100%. Likes, comments, reposts, shares, saves, follows all 0.
+- Average watch time 2 s. Skip rate 100% (Instagram labels it "Typical" for this account, so most reels are skipped almost immediately).
+- Retention chart: about 50% gone within the first 1 to 2 s, 0% by about 6 to 7 s. Video length shown as 0:43, far above the 18 to 24 s in the playbook. This clip is not in the repo's reels folder (recent repo reels run 21 to 28 s), so check where it was made and trim it.
+- Like rate shown as "Lower" than typical; save, share, repost, comment rates "Typical" (all 0).
+- Audience demographics are not available until 100 accounts interact in the period.
+Reading: one view is not a sample. What it does show is the pattern the playbook already names: people leave in the first 2 seconds, and nobody has been reaching the closing screen. The "Illustrative walkthrough" cake-offer/free-delivery frame is mostly empty colour blocks with small text; the first frame should show something moving and a plain-language reason to stay.
