@@ -65,6 +65,56 @@ def clips(scenes):
     json.dump(credits, open(f"{OUT}/clips/credits.json", "w"), indent=1)
 
 
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+OK_LICENCES = ("cc0", "public domain", "pd", "cc by ", "cc by-sa ", "cc-by", "cc-by-sa")
+
+
+def commons(groups):
+    """Free-licence photos from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA), with credits."""
+    import urllib.parse
+    os.makedirs(f"{OUT}/photos", exist_ok=True)
+    credits = []
+    q = lambda **kw: json.loads(mk._get(COMMONS_API + "?" + urllib.parse.urlencode(dict(kw, format="json"))))
+    for g in groups:
+        titles = ["File:" + t for t in g.get("titles", [])]
+        for cat in g.get("categories", []):
+            try:
+                r = q(action="query", list="categorymembers", cmtitle="Category:" + cat, cmtype="file", cmlimit=g.get("per_cat", 12))
+                titles += [m["title"] for m in r["query"]["categorymembers"]]
+            except Exception as e:  # noqa: BLE001
+                log(f"category failed: {type(e).__name__}")
+        got = 0
+        for t in titles:
+            if got >= g.get("n", 4):
+                break
+            if not t.lower().endswith((".jpg", ".jpeg", ".png")):
+                continue
+            try:
+                r = q(action="query", titles=t, prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=g.get("width", 2400))
+                ii = list(r["query"]["pages"].values())[0]["imageinfo"][0]
+            except Exception:  # noqa: BLE001
+                continue
+            md = ii.get("extmetadata", {})
+            lic = re.sub(r"<[^>]+>", "", md.get("LicenseShortName", {}).get("value", "")).strip()
+            if not lic.lower().startswith(OK_LICENCES) or "nc" in lic.lower().split() or "nd" in lic.lower():
+                continue
+            if min(ii.get("width", 0), ii.get("height", 0)) < 1000:
+                continue
+            try:
+                data = mk._get(ii.get("thumburl") or ii["url"], binary=True, tries=2)
+            except Exception:  # noqa: BLE001
+                continue
+            fn = f"{g['name']}_{got}.jpg"
+            open(f"{OUT}/photos/{fn}", "wb").write(data)
+            credits.append({"file": fn, "title": t, "page": ii.get("descriptionurl"), "licence": lic,
+                            "licence_url": md.get("LicenseUrl", {}).get("value"),
+                            "artist": re.sub(r"<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip(),
+                            "size": f"{ii.get('width')}x{ii.get('height')}"})
+            got += 1
+        log(f"photos {g['name']}: {got}")
+    json.dump(credits, open(f"{OUT}/photos/credits.json", "w"), indent=1)
+
+
 def music(cfg):
     os.makedirs(f"{OUT}/music", exist_ok=True)
     tracks, seen = [], set()
@@ -110,7 +160,8 @@ def main():
     p = payload()
     os.makedirs(OUT, exist_ok=True)
     os.makedirs("/tmp/pa/enc", exist_ok=True)
-    for step, fn in (("music", lambda: music(p["music"])), ("scenes", lambda: clips(p["scenes"]))):
+    for step, fn in (("music", lambda: music(p["music"])), ("scenes", lambda: clips(p["scenes"])),
+                     ("commons", lambda: commons(p["commons"]))):
         if step in p:
             try:
                 fn()
