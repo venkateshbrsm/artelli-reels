@@ -69,30 +69,53 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 OK_LICENCES = ("cc0", "public domain", "pd", "cc by ", "cc by-sa ", "cc-by", "cc-by-sa")
 
 
+COMMONS_UA = "StockReelsBot/1.1 (open-source short-video assembly tool; Python urllib)"
+
+
+def _wm(url, binary=False):
+    """Wikimedia request with an honest bot User-Agent, as its robot policy asks, spaced out."""
+    import time, urllib.request
+    for i in range(3):
+        time.sleep(1.5 + 4 * i)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": COMMONS_UA, "Api-User-Agent": COMMONS_UA})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read() if binary else r.read().decode()
+        except Exception as e:  # noqa: BLE001
+            log(f"retry commons: {type(e).__name__} {getattr(e, 'code', '')}")
+    raise RuntimeError("commons fetch failed")
+
+
 def commons(groups):
     """Free-licence photos from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA), with credits."""
     import urllib.parse
     os.makedirs(f"{OUT}/photos", exist_ok=True)
     credits = []
-    q = lambda **kw: json.loads(mk._get(COMMONS_API + "?" + urllib.parse.urlencode(dict(kw, format="json"))))
+    q = lambda **kw: json.loads(_wm(COMMONS_API + "?" + urllib.parse.urlencode(dict(kw, format="json", maxlag=5))))
+    ii_args = dict(prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=2400)
     for g in groups:
+        infos = []
         titles = ["File:" + t for t in g.get("titles", [])]
+        try:
+            if titles:
+                r = q(action="query", titles="|".join(titles[:40]), **ii_args)
+                infos += [p for p in r.get("query", {}).get("pages", {}).values() if "imageinfo" in p]
+        except Exception as e:  # noqa: BLE001
+            log(f"titles failed: {type(e).__name__}")
         for cat in g.get("categories", []):
             try:
-                r = q(action="query", list="categorymembers", cmtitle="Category:" + cat, cmtype="file", cmlimit=g.get("per_cat", 12))
-                titles += [m["title"] for m in r["query"]["categorymembers"]]
+                r = q(action="query", generator="categorymembers", gcmtitle="Category:" + cat, gcmtype="file",
+                      gcmlimit=g.get("per_cat", 15), **ii_args)
+                infos += [p for p in r.get("query", {}).get("pages", {}).values() if "imageinfo" in p]
             except Exception as e:  # noqa: BLE001
                 log(f"category failed: {type(e).__name__}")
         got = 0
-        for t in titles:
+        for p in infos:
             if got >= g.get("n", 4):
                 break
+            t = p.get("title", "")
+            ii = p["imageinfo"][0]
             if not t.lower().endswith((".jpg", ".jpeg", ".png")):
-                continue
-            try:
-                r = q(action="query", titles=t, prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=g.get("width", 2400))
-                ii = list(r["query"]["pages"].values())[0]["imageinfo"][0]
-            except Exception:  # noqa: BLE001
                 continue
             md = ii.get("extmetadata", {})
             lic = re.sub(r"<[^>]+>", "", md.get("LicenseShortName", {}).get("value", "")).strip()
@@ -101,7 +124,7 @@ def commons(groups):
             if min(ii.get("width", 0), ii.get("height", 0)) < 1000:
                 continue
             try:
-                data = mk._get(ii.get("thumburl") or ii["url"], binary=True, tries=2)
+                data = _wm(ii.get("thumburl") or ii["url"], binary=True)
             except Exception:  # noqa: BLE001
                 continue
             fn = f"{g['name']}_{got}.jpg"
