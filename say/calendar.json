@@ -305,5 +305,43 @@
     "Be specific."
    ]
   }
+ },
+ {
+  "id": 7,
+  "title": "first day at work",
+  "template": "tips",
+  "caption": "Your first day at work shapes how your team sees you.\nPick one of these four and do it on day one.\nSend this to a friend who joins a job soon.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#firstjob",
+   "#careertips"
+  ],
+  "data": {
+   "title": [
+    "First day at",
+    "work?"
+   ],
+   "sub": "Do these four things.",
+   "items": [
+    [
+     "Reach ten",
+     "minutes early"
+    ],
+    [
+     "Learn five",
+     "people's names"
+    ],
+    [
+     "Write down",
+     "what you're told"
+    ],
+    [
+     "Before you leave,",
+     "ask what's next"
+    ]
+   ]
+  }
  }
 ]

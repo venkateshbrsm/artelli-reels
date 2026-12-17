@@ -8,3 +8,4 @@
 | 4 | 16 Dec | group discussion | tips | | | | launch batch, posted together |
 | 5 | 16 Dec | handling criticism | quiz | | | | launch batch, posted together |
 | 6 | 16 Dec | internship follow up | chat | | | | launch batch, posted together |
+| 7 | 17 Dec | first day at work | tips | First day at work? | | | posted same day, 17 Dec |
