@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--source", choices=["mixkit", "pexels-pixabay"], default="mixkit",
                     help="mixkit: no key needed (Free-licence clips only); pexels-pixabay: needs PEXELS_API_KEY and/or PIXABAY_API_KEY")
     ap.add_argument("--discover", action="store_true", help="only list licensed candidate clips per scene, with a picture sheet")
+    ap.add_argument("--scenes", default="", help="with --discover: comma-separated scene numbers to search again")
     a = ap.parse_args()
     brand, reel = load_brand(a.brand), load_reel(a.brand, a.reel)
     for k in brand.get("assets", {}).get("required", []):
@@ -52,6 +53,8 @@ def main():
     T, xf, durs, starts = timings(brand, reel)
     if a.discover:
         from fetch_mixkit import discover
+        if a.scenes:
+            reel["_only_scenes"] = [int(x) for x in a.scenes.split(",")]
         d = os.path.join(a.out, brand["key"], f"{str(reel['id']).zfill(3)}-{reel['slug']}-candidates")
         os.makedirs(d, exist_ok=True)
         discover(brand["key"], reel, d, durs)

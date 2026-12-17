@@ -10,9 +10,13 @@
       ],
       "queries": [
         "graduation",
-        "graduate",
-        "college students",
-        "university"
+        "students studying",
+        "college student",
+        "library",
+        "campus",
+        "diploma",
+        "university student",
+        "studying"
       ]
     },
     {
@@ -21,10 +25,14 @@
         "tests much more."
       ],
       "queries": [
-        "job interview",
         "interview",
-        "hiring",
-        "recruitment"
+        "office conversation",
+        "business conversation",
+        "candidate",
+        "applicant",
+        "business meeting",
+        "office meeting",
+        "talking in an office"
       ]
     },
     {
@@ -37,6 +45,12 @@
         "public speaking",
         "speech",
         "conference"
+      ],
+      "pin_mixkit": [
+        {
+          "id": "42643",
+          "page": "https://mixkit.co/free-stock-video/presentation-in-a-business-meeting-room-42643/"
+        }
       ]
     },
     {
@@ -49,6 +63,12 @@
         "coworkers",
         "brainstorming",
         "team meeting"
+      ],
+      "pin_mixkit": [
+        {
+          "id": "4788",
+          "page": "https://mixkit.co/free-stock-video/group-of-young-people-talking-about-their-presentation-4788/"
+        }
       ]
     },
     {
@@ -61,6 +81,12 @@
         "laptop",
         "email",
         "computer"
+      ],
+      "pin_mixkit": [
+        {
+          "id": "42639",
+          "page": "https://mixkit.co/free-stock-video/people-working-with-electronic-devices-42639/"
+        }
       ]
     },
     {
@@ -73,6 +99,12 @@
         "agreement",
         "deal",
         "congratulations"
+      ],
+      "pin_mixkit": [
+        {
+          "id": "30016",
+          "page": "https://mixkit.co/free-stock-video/man-in-a-suit-giving-a-firm-handshake-30016/"
+        }
       ]
     },
     {

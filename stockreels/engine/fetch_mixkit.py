@@ -165,11 +165,12 @@ def discover(brand, reel, work, scene_durs):
     used_path = os.path.join(brand_dir(brand), "used_footage.json")
     used = set(load_json(used_path)) if os.path.exists(used_path) else set()
     allc = {}
+    only = reel.get("_only_scenes")
     for i, sc in enumerate(reel["scenes"]):
-        if sc.get("type") == "end":
+        if sc.get("type") == "end" or (only and i + 1 not in only):
             continue
         allc[i] = candidates_for(sc, scene_durs[i] + 0.5, used, limit=8)
-    if reel.get("people_queries"):
+    if reel.get("people_queries") and not only:
         allc["people"] = candidates_for({"queries": reel["people_queries"]}, 5, used, limit=8)
     save_json(os.path.join(work, "candidates.json"), allc)
     rows = []
@@ -214,12 +215,11 @@ def fetch(brand, reel, work, scene_durs):
         if sc.get("type") == "end":
             continue
         need = scene_durs[i] + 0.5
-        pins = [str(p) for p in (sc.get("pin_mixkit") or [])]
+        pins = sc.get("pin_mixkit") or []
         cands = []
-        for pid in pins:
-            c = {"id": pid, "slug": "", "page": f"https://mixkit.co/free-stock-video/clip-{pid}/", "title": "", "query": "pinned"}
-            if sc.get("pin_pages", {}).get(pid):
-                c["page"] = sc["pin_pages"][pid]
+        for pin in pins:
+            pid = str(pin["id"])
+            c = {"id": pid, "slug": "", "page": pin["page"], "title": "", "query": "pinned"}
             try:
                 clip_info(c)
                 if c["free_licence"]:

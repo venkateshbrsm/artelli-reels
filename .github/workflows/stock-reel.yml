@@ -33,7 +33,8 @@ jobs:
             reel=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['reel'])" "$req")
             mode=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('mode','render'))" "$req")
             source=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('source','mixkit'))" "$req")
-            flag=""; [ "$mode" = "discover" ] && flag="--discover"
+            scenes=$(python3 -c "import json,sys;print(','.join(map(str,json.load(open(sys.argv[1])).get('scenes',[]))))" "$req")
+            flag=""; [ "$mode" = "discover" ] && flag="--discover"; [ -n "$scenes" ] && flag="$flag --scenes $scenes"
             mkdir -p results/$brand
             log="results/$brand/$(basename "$req" .json).log"
             python3 engine/run.py --brand "$brand" --reel "$reel" --source "$source" --out results $flag > "$log" 2>&1

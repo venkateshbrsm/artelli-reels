@@ -182,7 +182,8 @@ def render_footage_scene(brand, pal, i, sc, d, clip, work):
         pass
     zoom = sc.get("zoom", 0.06) * (1 if i % 2 == 0 else -1)
     z0 = 1.0 if zoom > 0 else 1.0 + abs(zoom)
-    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
+    cx, cy = sc.get("crop_x", 0.5), sc.get("crop_y", 0.5)
+    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:x='(iw-ow)*{cx}':y='(ih-oh)*{cy}',setsar=1,fps={FPS},"
           f"scale=w='trunc({W}*({z0}+{zoom}*t/{d:.3f})/2)*2':h=-2:eval=frame,crop={W}:{H},"
           f"eq=brightness=-0.02:saturation=1.06:contrast=1.03,format=rgba[v];"
           f"[1:v]format=rgba[b];[2:v]format=rgba,fade=t=in:st=0.25:d=0.55:alpha=1[c];"
