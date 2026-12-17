@@ -11,7 +11,8 @@
       "queries": [
         "graduation",
         "graduate",
-        "university students"
+        "college students",
+        "university"
       ]
     },
     {
@@ -22,7 +23,8 @@
       "queries": [
         "job interview",
         "interview",
-        "office meeting"
+        "hiring",
+        "recruitment"
       ]
     },
     {
@@ -32,8 +34,9 @@
       ],
       "queries": [
         "presentation",
-        "business presentation",
-        "public speaking"
+        "public speaking",
+        "speech",
+        "conference"
       ]
     },
     {
@@ -43,8 +46,9 @@
       ],
       "queries": [
         "teamwork",
-        "team meeting",
-        "office team"
+        "coworkers",
+        "brainstorming",
+        "team meeting"
       ]
     },
     {
@@ -55,7 +59,8 @@
       "queries": [
         "typing",
         "laptop",
-        "working on laptop"
+        "email",
+        "computer"
       ]
     },
     {
@@ -65,7 +70,8 @@
       ],
       "queries": [
         "handshake",
-        "business handshake",
+        "agreement",
+        "deal",
         "congratulations"
       ]
     },
@@ -90,5 +96,12 @@
     "from_scene": 1,
     "at": 1.5
   },
-  "instagram_caption": "A degree gets you the interview. Skills help you get the job.\n\nInterviewers look for how you speak, how you work with a team and how clearly you write. These are skills that can be learned.\n\nSAY SkillUp builds skill programmes for colleges and institutions. Partnerships: partnerships@sayskillup.in\n\nStock footage for illustration only.\n\n#sayskillup #softskills #employability #communicationskills #careerreadiness #campustocorporate #placements #skilldevelopment"
+  "instagram_caption": "A degree gets you the interview. Skills help you get the job.\n\nInterviewers look for how you speak, how you work with a team and how clearly you write. These are skills that can be learned.\n\nSAY SkillUp builds skill programmes for colleges and institutions. Partnerships: partnerships@sayskillup.in\n\nStock footage for illustration only.\n\n#sayskillup #softskills #employability #communicationskills #careerreadiness #campustocorporate #placements #skilldevelopment",
+  "people_queries": [
+    "indian",
+    "indian woman",
+    "indian man",
+    "indian student",
+    "india office"
+  ]
 }

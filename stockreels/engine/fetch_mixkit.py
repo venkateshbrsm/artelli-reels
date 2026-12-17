@@ -43,20 +43,24 @@ def _get(url, binary=False, tries=3):
 
 def search(query, vertical=True):
     slug = re.sub(r"[^a-z0-9]+", "-", query.lower()).strip("-")
-    url = f"https://mixkit.co/free-stock-video/discover/{slug}/" + ("?orientation=vertical" if vertical else "")
-    try:
-        page = _get(url)
-    except Exception as e:  # noqa: BLE001
-        print(f"search failed {url}: {e}", file=sys.stderr)
-        return []
+    urls = [f"https://mixkit.co/free-stock-video/{slug}/" + ("?orientation=vertical" if vertical else ""),
+            f"https://mixkit.co/free-stock-video/discover/{slug}/" + ("?orientation=vertical" if vertical else "")]
     seen, out = set(), []
-    for m in re.finditer(r'(?:https://mixkit\.co)?/free-stock-video/([a-z0-9-]+?)-(\d{2,7})/', page):
-        cid = m.group(2)
-        if cid in seen or m.group(1) in ("discover", "download"):
+    for url in urls:
+        try:
+            page = _get(url)
+        except Exception as e:  # noqa: BLE001
+            print(f"search failed {url}: {e}", file=sys.stderr)
             continue
-        seen.add(cid)
-        out.append({"id": cid, "slug": m.group(1), "page": f"https://mixkit.co/free-stock-video/{m.group(1)}-{cid}/",
-                    "title": m.group(1).replace("-", " ").capitalize(), "query": query, "vertical_search": vertical})
+        for m in re.finditer(r'(?:https://mixkit\.co)?/free-stock-video/([a-z0-9-]+?)-(\d{2,7})/', page):
+            cid = m.group(2)
+            if cid in seen or m.group(1) in ("discover", "download"):
+                continue
+            seen.add(cid)
+            out.append({"id": cid, "slug": m.group(1), "page": f"https://mixkit.co/free-stock-video/{m.group(1)}-{cid}/",
+                        "title": m.group(1).replace("-", " ").capitalize(), "query": query, "vertical_search": vertical})
+        if out:
+            break
     return out
 
 
@@ -74,7 +78,8 @@ def clip_info(c):
     if m:
         seconds = int(m.group(1)) * 60 + int(m.group(2))
     title = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
-    assets = sorted(set(htmlmod.unescape(u) for u in re.findall(r'https://assets\.mixkit\.co/[^"\'\s<>)\\]+', page)))
+    assets = sorted(set(htmlmod.unescape(u) for u in re.findall(r'https://assets\.mixkit\.co/[^"\'\s<>)\\]+', page)
+                        if "/build/" not in u and not u.endswith((".svg", ".css", ".js", ".png", ".jpg", ".webp"))))
     dl = sorted(set(htmlmod.unescape(u) for u in re.findall(r'href="([^"]*download[^"]*)"', page)))
     c.update({"free_licence": free, "restricted": restricted, "sizes": [f"{a}x{b}" for a, b in sizes],
               "portrait": any(b > a for a, b in sizes), "duration": seconds, "assets": assets, "download_links": dl,
@@ -140,7 +145,7 @@ def candidates_for(sc, need, used, limit=6):
         if len(found) >= limit:
             break
     good = []
-    for c in found[: limit + 6]:
+    for c in found[: limit + 8]:
         try:
             clip_info(c)
         except Exception as e:  # noqa: BLE001
@@ -163,35 +168,38 @@ def discover(brand, reel, work, scene_durs):
     for i, sc in enumerate(reel["scenes"]):
         if sc.get("type") == "end":
             continue
-        allc[i] = candidates_for(sc, scene_durs[i] + 0.5, used, limit=6)
+        allc[i] = candidates_for(sc, scene_durs[i] + 0.5, used, limit=8)
+    if reel.get("people_queries"):
+        allc["people"] = candidates_for({"queries": reel["people_queries"]}, 5, used, limit=8)
     save_json(os.path.join(work, "candidates.json"), allc)
     rows = []
     for i, cs in allc.items():
         row = []
         for c in cs:
-            prev = f"https://assets.mixkit.co/videos/{c['id']}/{c['id']}-360.mp4"
-            tmp = os.path.join(work, f"prev_{c['id']}.mp4")
-            png = tmp[:-4] + ".png"
-            try:
-                with open(tmp, "wb") as f:
-                    f.write(_get(prev, binary=True, tries=1))
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", tmp, "-frames:v", "1", png], check=True)
-                row.append((c, Image.open(png).convert("RGB")))
-            except Exception:  # noqa: BLE001
-                row.append((c, None))
+            png = os.path.join(work, f"prev_{c['id']}.png")
+            srcs = [f"https://assets.mixkit.co/videos/{c['id']}/{c['id']}-360.mp4"] + c.get("assets", [])
+            im = None
+            for src in srcs[:4]:
+                time.sleep(PAUSE)
+                r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA, "-ss", "1.5", "-i", src,
+                                    "-frames:v", "1", "-vf", "scale=-2:360", png], capture_output=True)
+                if r.returncode == 0 and os.path.exists(png):
+                    im = Image.open(png).convert("RGB")
+                    break
+            row.append((c, im))
         rows.append((i, row))
-    tw, th = 240, 240
-    sheet = Image.new("RGB", (40 + 6 * (tw + 10), 20 + len(rows) * (th + 50)), (25, 25, 25))
+    tw, th = 200, 300
+    sheet = Image.new("RGB", (40 + 8 * (tw + 10), 20 + len(rows) * (th + 50)), (25, 25, 25))
     d = ImageDraw.Draw(sheet)
     for r, (i, row) in enumerate(rows):
         y = 10 + r * (th + 50)
-        d.text((5, y + th // 2), str(i + 1), fill=(255, 255, 255))
+        d.text((5, y + th // 2), str(i + 1) if isinstance(i, int) else "P", fill=(255, 255, 255))
         for k, (c, im) in enumerate(row):
             x = 30 + k * (tw + 10)
             if im:
                 im.thumbnail((tw, th))
                 sheet.paste(im, (x, y))
-            d.text((x, y + th + 4), f"{c['id']} {'P' if c['portrait'] else 'L'} {c['duration']}s", fill=(230, 230, 230))
+            d.text((x, y + th + 4), f"{c['id']} {'P' if c['portrait'] else 'L'} {(c['sizes'] or ['?'])[-1]}", fill=(230, 230, 230))
             d.text((x, y + th + 20), c["title"][:34], fill=(170, 170, 170))
     sheet.save(os.path.join(work, "candidates.png"))
     return allc
