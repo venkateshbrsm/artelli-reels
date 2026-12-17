@@ -1,0 +1,33 @@
+{
+  "key": "artelli",
+  "name": "Artelli Digital",
+  "handle": "@artelli.digital",
+  "person": null,
+  "contact": {"primary": "artellidigital.com", "phone": "+91 7760111184", "email": "info@artellidigital.com"},
+  "disclaimer": "Stock footage for illustration only",
+  "duration": 30.0,
+  "transition": 0.5,
+  "end_duration": 5.2,
+  "transitions": ["smoothleft", "fade", "slideup", "fade"],
+  "music_mood": "upbeat",
+  "music_seed": 29,
+  "rotate_palettes": true,
+  "palettes": [
+    {"bg": "#071428", "bg2": "#102A4E", "accent": "#FFB020", "accent2": "#FFD27A", "text": "#FFFFFF"},
+    {"bg": "#0E2A24", "bg2": "#15453A", "accent": "#38E0B0", "accent2": "#A6F4DC", "text": "#FFFFFF"},
+    {"bg": "#2A0E2E", "bg2": "#4A1850", "accent": "#FF6FB5", "accent2": "#FFC2E0", "text": "#FFFFFF"},
+    {"bg": "#2B1406", "bg2": "#4E2610", "accent": "#FF8A3D", "accent2": "#FFC79E", "text": "#FFFFFF"},
+    {"bg": "#0A1A33", "bg2": "#132E5C", "accent": "#4FC3FF", "accent2": "#B5E6FF", "text": "#FFFFFF"},
+    {"bg": "#1D1D1D", "bg2": "#333333", "accent": "#E8FF5A", "accent2": "#F4FFB0", "text": "#FFFFFF"}
+  ],
+  "assets": {
+    "required": [],
+    "_note": "No Artelli logo file has been supplied yet. Add assets/artelli-logo.png and set logo, logo_bg, logo_trim and icon_crop here to show it; until then the brand name is set in text."
+  },
+  "audience": "Owners of varied businesses across India (shops, clinics, restaurants, manufacturers, service firms), not Bangalore only",
+  "rules": [
+    "New colour scheme every reel (rotate_palettes) and new creative idea every reel; no 'myths' format.",
+    "Never mention SAY SkillUp, Dr. Geetanjali Sharma or SAY contacts. Never mention former employers.",
+    "At most 2.5 words a second on screen; 3 to 5 seconds per scene."
+  ]
+}

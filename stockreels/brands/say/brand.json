@@ -1,0 +1,33 @@
+{
+  "key": "say",
+  "name": "SAY SkillUp",
+  "handle": "@geetanjalisharma9776",
+  "person": {"name": "Dr. Geetanjali Sharma", "role": "Founder, SAY SkillUp"},
+  "contact": {"primary": "partnerships@sayskillup.in"},
+  "disclaimer": "Stock footage for illustration only",
+  "duration": 30.0,
+  "transition": 0.5,
+  "end_duration": 5.2,
+  "transitions": ["fade", "smoothup", "fade", "smoothleft"],
+  "music_mood": "calm",
+  "music_seed": 11,
+  "rotate_palettes": false,
+  "palettes": [
+    {"bg": "#0B1F3A", "bg2": "#13294B", "accent": "#C9A86A", "accent2": "#E3CB9A", "text": "#FCFBF7"}
+  ],
+  "assets": {
+    "required": ["logo", "photo"],
+    "logo": "assets/say-logo-original.png",
+    "logo_bg": [252, 251, 247],
+    "logo_trim": [60, 8, 942, 548],
+    "icon_crop": [376, 14, 636, 272],
+    "photo": "assets/geetanjali-photo-original.png",
+    "photo_crop": [236, 100, 1516, 1380],
+    "_note": "Original files from Venkatesh, used as they are (only cropped). The photo crop leaves out the small mark in its bottom-right corner. Never redraw or replace either file."
+  },
+  "rules": [
+    "Stock footage must never be presented as real SAY SkillUp sessions: keep the disclaimer on every footage scene and in the caption.",
+    "No invented statistics, testimonials or client names.",
+    "At most 2.5 words a second on screen; 3 to 5 seconds per scene."
+  ]
+}

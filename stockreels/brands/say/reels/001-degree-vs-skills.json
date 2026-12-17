@@ -1,0 +1,94 @@
+{
+  "id": 1,
+  "slug": "degree-vs-skills",
+  "topic": "A degree gets you an interview. Skills help you get the job.",
+  "scenes": [
+    {
+      "lines": [
+        "A degree gets you",
+        "the interview."
+      ],
+      "queries": [
+        "graduation",
+        "graduate",
+        "university students"
+      ]
+    },
+    {
+      "lines": [
+        "But the interview",
+        "tests much more."
+      ],
+      "queries": [
+        "job interview",
+        "interview",
+        "office meeting"
+      ]
+    },
+    {
+      "lines": [
+        "Can you speak",
+        "with confidence?"
+      ],
+      "queries": [
+        "presentation",
+        "business presentation",
+        "public speaking"
+      ]
+    },
+    {
+      "lines": [
+        "Can you work",
+        "with a team?"
+      ],
+      "queries": [
+        "teamwork",
+        "team meeting",
+        "office team"
+      ]
+    },
+    {
+      "lines": [
+        "Can you write",
+        "a clear email?"
+      ],
+      "queries": [
+        "typing",
+        "laptop",
+        "working on laptop"
+      ]
+    },
+    {
+      "lines": [
+        "Skills help you",
+        "get the job."
+      ],
+      "queries": [
+        "handshake",
+        "business handshake",
+        "congratulations"
+      ]
+    },
+    {
+      "type": "end",
+      "lines": [
+        "Skill-building programmes",
+        "for colleges and institutions"
+      ],
+      "contact": "partnerships@sayskillup.in"
+    }
+  ],
+  "cover": {
+    "headline": [
+      "Degree",
+      "or skills?"
+    ],
+    "sub": [
+      "What actually",
+      "gets you hired"
+    ],
+    "from_scene": 1,
+    "at": 1.5
+  },
+  "instagram_caption": "A degree gets you the interview. Skills help you get the job.\n\nInterviewers look for how you speak, how you work with a team and how clearly you write. These are skills that can be learned.\n\nSAY SkillUp builds skill programmes for colleges and institutions. Partnerships: partnerships@sayskillup.in\n\nStock footage for illustration only.\n\n#sayskillup #softskills #employability #communicationskills #careerreadiness #campustocorporate #placements #skilldevelopment"
+}

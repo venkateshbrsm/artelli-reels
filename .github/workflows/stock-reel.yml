@@ -1,0 +1,49 @@
+name: Stock-footage reel
+on:
+  push:
+    branches: [main]
+    paths: ["stockreels/requests/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stock-reel
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg and Python libraries
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow numpy
+      - name: Run pending requests
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          set +e
+          cd stockreels
+          for req in requests/*.json; do
+            [ -e "$req" ] || continue
+            brand=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['brand'])" "$req")
+            reel=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['reel'])" "$req")
+            mode=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('mode','render'))" "$req")
+            source=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('source','mixkit'))" "$req")
+            flag=""; [ "$mode" = "discover" ] && flag="--discover"
+            mkdir -p out/$brand
+            log="out/$brand/$(basename "$req" .json).log"
+            python3 engine/run.py --brand "$brand" --reel "$reel" --source "$source" $flag > "$log" 2>&1
+            echo "exit code $?" >> "$log"
+            tail -n 60 "$log"
+            git mv "$req" requests/done/ 2>/dev/null || mv "$req" requests/done/
+          done
+      - name: Commit results
+        run: |
+          git config user.name "stock-reel-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A stockreels
+          git commit -q -m "Stock reel: results $(date -u +%F' '%H:%M)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
