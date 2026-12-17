@@ -17,6 +17,12 @@
         "diploma",
         "university student",
         "studying"
+      ],
+      "pin_mixkit": [
+        {
+          "id": "4761",
+          "page": "https://mixkit.co/free-stock-video/concentrated-boy-studying-at-home-4761/"
+        }
       ]
     },
     {
@@ -33,7 +39,14 @@
         "business meeting",
         "office meeting",
         "talking in an office"
-      ]
+      ],
+      "pin_mixkit": [
+        {
+          "id": "52195",
+          "page": "https://mixkit.co/free-stock-video/a-mature-woman-wearing-a-blazer-is-in-front-of-52195/"
+        }
+      ],
+      "crop_x": 0.62
     },
     {
       "lines": [
