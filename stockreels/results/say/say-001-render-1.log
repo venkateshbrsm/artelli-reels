@@ -1,0 +1,39 @@
+scene 1: Mixkit mixkit:4761 3840x2160 6.2s Concentrated boy studying at home
+scene 2: Mixkit mixkit:52195 3840x2160 11.93s A mature woman wearing a blazer is in front of the podcast microphone set up listening carefully to the conversation
+scene 3: Mixkit mixkit:42643 3840x2160 9.01s Presentation in a business meeting room
+scene 4: Mixkit mixkit:4788 3840x2160 8.74s Group of young people talking about their presentation
+scene 5: Mixkit mixkit:42639 1080x1920 10.55s People working with electronic devices
+scene 6: Mixkit mixkit:30016 1080x1920 7.75s Man in a suit giving a firm handshake
+PASS size 1080x1920: 1080x1920
+PASS H.264 yuv420p: h264 yuv420p
+PASS 30 fps: 30.00
+PASS length 29.8-30.2 s: 30.00 s
+PASS audio present (AAC): aac
+PASS file under 100 MB: 13.7 MB
+PASS no black frames (0.2 s+): none
+PASS music audible, not clipping: mean -17.8 dB, peak -3.1 dB
+PASS no frozen picture over 2.5 s on footage: ['26.3']
+PASS scene 1 on screen 3-5 s: 4.38 s
+PASS scene 1 readable (<= 2.5 words/s): 6 words, 1.67/s
+PASS scene 1 text inside safe zone: all inside
+PASS scene 2 on screen 3-5 s: 4.13 s
+PASS scene 2 readable (<= 2.5 words/s): 6 words, 1.80/s
+PASS scene 2 text inside safe zone: all inside
+PASS scene 3 on screen 3-5 s: 4.13 s
+PASS scene 3 readable (<= 2.5 words/s): 5 words, 1.50/s
+PASS scene 3 text inside safe zone: all inside
+PASS scene 4 on screen 3-5 s: 4.13 s
+PASS scene 4 readable (<= 2.5 words/s): 6 words, 1.80/s
+PASS scene 4 text inside safe zone: all inside
+PASS scene 5 on screen 3-5 s: 4.13 s
+PASS scene 5 readable (<= 2.5 words/s): 6 words, 1.80/s
+PASS scene 5 text inside safe zone: all inside
+PASS scene 6 on screen 3-5 s: 4.13 s
+PASS scene 6 readable (<= 2.5 words/s): 6 words, 1.80/s
+PASS scene 6 text inside safe zone: all inside
+PASS scene 7 on screen 3-5 s: 4.95 s
+PASS scene 7 text inside safe zone: all inside
+PASS cover text inside grid-crop safe zone: all inside
+PASS cover 1080x1920: 1080x1920
+OUTPUT results/say/001-degree-vs-skills QC PASS
+exit code 0

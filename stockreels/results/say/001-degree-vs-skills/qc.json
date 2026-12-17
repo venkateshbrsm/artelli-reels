@@ -1,0 +1,164 @@
+{
+  "pass": true,
+  "duration": 30.0,
+  "checks": [
+    {
+      "check": "size 1080x1920",
+      "pass": true,
+      "detail": "1080x1920"
+    },
+    {
+      "check": "H.264 yuv420p",
+      "pass": true,
+      "detail": "h264 yuv420p"
+    },
+    {
+      "check": "30 fps",
+      "pass": true,
+      "detail": "30.00"
+    },
+    {
+      "check": "length 29.8-30.2 s",
+      "pass": true,
+      "detail": "30.00 s"
+    },
+    {
+      "check": "audio present (AAC)",
+      "pass": true,
+      "detail": "aac"
+    },
+    {
+      "check": "file under 100 MB",
+      "pass": true,
+      "detail": "13.7 MB"
+    },
+    {
+      "check": "no black frames (0.2 s+)",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "check": "music audible, not clipping",
+      "pass": true,
+      "detail": "mean -17.8 dB, peak -3.1 dB"
+    },
+    {
+      "check": "no frozen picture over 2.5 s on footage",
+      "pass": true,
+      "detail": [
+        "26.3"
+      ]
+    },
+    {
+      "check": "scene 1 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.38 s"
+    },
+    {
+      "check": "scene 1 readable (<= 2.5 words/s)",
+      "pass": true,
+      "detail": "6 words, 1.67/s"
+    },
+    {
+      "check": "scene 1 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "scene 2 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.13 s"
+    },
+    {
+      "check": "scene 2 readable (<= 2.5 words/s)",
+      "pass": true,
+      "detail": "6 words, 1.80/s"
+    },
+    {
+      "check": "scene 2 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "scene 3 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.13 s"
+    },
+    {
+      "check": "scene 3 readable (<= 2.5 words/s)",
+      "pass": true,
+      "detail": "5 words, 1.50/s"
+    },
+    {
+      "check": "scene 3 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "scene 4 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.13 s"
+    },
+    {
+      "check": "scene 4 readable (<= 2.5 words/s)",
+      "pass": true,
+      "detail": "6 words, 1.80/s"
+    },
+    {
+      "check": "scene 4 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "scene 5 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.13 s"
+    },
+    {
+      "check": "scene 5 readable (<= 2.5 words/s)",
+      "pass": true,
+      "detail": "6 words, 1.80/s"
+    },
+    {
+      "check": "scene 5 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "scene 6 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.13 s"
+    },
+    {
+      "check": "scene 6 readable (<= 2.5 words/s)",
+      "pass": true,
+      "detail": "6 words, 1.80/s"
+    },
+    {
+      "check": "scene 6 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "scene 7 on screen 3-5 s",
+      "pass": true,
+      "detail": "4.95 s"
+    },
+    {
+      "check": "scene 7 text inside safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "cover text inside grid-crop safe zone",
+      "pass": true,
+      "detail": "all inside"
+    },
+    {
+      "check": "cover 1080x1920",
+      "pass": true,
+      "detail": "1080x1920"
+    }
+  ],
+  "contact_sheet": "contact-sheet.png"
+}

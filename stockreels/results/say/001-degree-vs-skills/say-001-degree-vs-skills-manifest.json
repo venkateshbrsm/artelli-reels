@@ -1,0 +1,426 @@
+{
+  "duration": 30.0,
+  "transition": 0.5,
+  "scenes": [
+    {
+      "i": 0,
+      "type": "footage",
+      "start": 0.0,
+      "len": 4.633,
+      "visible": [
+        0.0,
+        4.383
+      ],
+      "words": 6,
+      "boxes": [
+        [
+          60,
+          260,
+          172,
+          372,
+          "logo badge"
+        ],
+        [
+          302,
+          1494,
+          777,
+          1525,
+          "Stock footage for illustration only"
+        ],
+        [
+          98,
+          1161,
+          940,
+          1450,
+          "caption panel"
+        ],
+        [
+          146,
+          1222,
+          933,
+          1305,
+          "A degree gets you"
+        ],
+        [
+          241,
+          1337,
+          839,
+          1406,
+          "the interview."
+        ]
+      ],
+      "lines": [
+        "A degree gets you",
+        "the interview."
+      ]
+    },
+    {
+      "i": 1,
+      "type": "footage",
+      "start": 4.133,
+      "len": 4.633,
+      "visible": [
+        4.383,
+        8.517
+      ],
+      "words": 6,
+      "boxes": [
+        [
+          60,
+          260,
+          172,
+          372,
+          "logo badge"
+        ],
+        [
+          302,
+          1494,
+          777,
+          1525,
+          "Stock footage for illustration only"
+        ],
+        [
+          113,
+          1161,
+          940,
+          1450,
+          "caption panel"
+        ],
+        [
+          169,
+          1229,
+          910,
+          1298,
+          "But the interview"
+        ],
+        [
+          161,
+          1339,
+          919,
+          1404,
+          "tests much more."
+        ]
+      ],
+      "lines": [
+        "But the interview",
+        "tests much more."
+      ]
+    },
+    {
+      "i": 2,
+      "type": "footage",
+      "start": 8.267,
+      "len": 4.633,
+      "visible": [
+        8.517,
+        12.65
+      ],
+      "words": 5,
+      "boxes": [
+        [
+          60,
+          260,
+          172,
+          372,
+          "logo badge"
+        ],
+        [
+          302,
+          1494,
+          777,
+          1525,
+          "Stock footage for illustration only"
+        ],
+        [
+          114,
+          1161,
+          940,
+          1450,
+          "caption panel"
+        ],
+        [
+          220,
+          1222,
+          860,
+          1306,
+          "Can you speak"
+        ],
+        [
+          162,
+          1337,
+          918,
+          1406,
+          "with confidence?"
+        ]
+      ],
+      "lines": [
+        "Can you speak",
+        "with confidence?"
+      ]
+    },
+    {
+      "i": 3,
+      "type": "footage",
+      "start": 12.4,
+      "len": 4.633,
+      "visible": [
+        12.65,
+        16.783
+      ],
+      "words": 6,
+      "boxes": [
+        [
+          60,
+          260,
+          172,
+          372,
+          "logo badge"
+        ],
+        [
+          302,
+          1494,
+          777,
+          1525,
+          "Stock footage for illustration only"
+        ],
+        [
+          194,
+          1161,
+          886,
+          1450,
+          "caption panel"
+        ],
+        [
+          242,
+          1222,
+          838,
+          1306,
+          "Can you work"
+        ],
+        [
+          264,
+          1337,
+          816,
+          1406,
+          "with a team?"
+        ]
+      ],
+      "lines": [
+        "Can you work",
+        "with a team?"
+      ]
+    },
+    {
+      "i": 4,
+      "type": "footage",
+      "start": 16.533,
+      "len": 4.633,
+      "visible": [
+        16.783,
+        20.917
+      ],
+      "words": 6,
+      "boxes": [
+        [
+          60,
+          260,
+          172,
+          372,
+          "logo badge"
+        ],
+        [
+          302,
+          1494,
+          777,
+          1525,
+          "Stock footage for illustration only"
+        ],
+        [
+          192,
+          1161,
+          887,
+          1450,
+          "caption panel"
+        ],
+        [
+          240,
+          1220,
+          839,
+          1307,
+          "Can you write"
+        ],
+        [
+          241,
+          1337,
+          838,
+          1406,
+          "a clear email?"
+        ]
+      ],
+      "lines": [
+        "Can you write",
+        "a clear email?"
+      ]
+    },
+    {
+      "i": 5,
+      "type": "footage",
+      "start": 20.667,
+      "len": 4.633,
+      "visible": [
+        20.917,
+        25.05
+      ],
+      "words": 6,
+      "boxes": [
+        [
+          60,
+          260,
+          172,
+          372,
+          "logo badge"
+        ],
+        [
+          302,
+          1494,
+          777,
+          1525,
+          "Stock footage for illustration only"
+        ],
+        [
+          178,
+          1161,
+          901,
+          1450,
+          "caption panel"
+        ],
+        [
+          226,
+          1220,
+          853,
+          1307,
+          "Skills help you"
+        ],
+        [
+          294,
+          1328,
+          785,
+          1415,
+          "get the job."
+        ]
+      ],
+      "lines": [
+        "Skills help you",
+        "get the job."
+      ]
+    },
+    {
+      "i": 6,
+      "type": "end",
+      "start": 24.8,
+      "len": 5.2,
+      "visible": [
+        25.05,
+        30.0
+      ],
+      "words": 6,
+      "boxes": [
+        [
+          245,
+          683,
+          834,
+          739,
+          "Dr. Geetanjali Sharma"
+        ],
+        [
+          350,
+          767,
+          730,
+          804,
+          "Founder, SAY SkillUp"
+        ],
+        [
+          300,
+          846,
+          780,
+          1170,
+          "logo"
+        ],
+        [
+          259,
+          1220,
+          820,
+          1264,
+          "Skill-building programmes"
+        ],
+        [
+          245,
+          1278,
+          834,
+          1322,
+          "for colleges and institutions"
+        ],
+        [
+          142,
+          1356,
+          937,
+          1464,
+          "contact pill"
+        ],
+        [
+          176,
+          1381,
+          903,
+          1434,
+          "partnerships@sayskillup.in"
+        ]
+      ],
+      "lines": [
+        "Skill-building programmes",
+        "for colleges and institutions"
+      ]
+    }
+  ],
+  "music": {
+    "title": "Original track for SAY SkillUp reel 1",
+    "source": "Synthesized by the reel pipeline",
+    "licence": "Original music made for this reel; owned by the brand, no third-party licence needed"
+  },
+  "cover_boxes": [
+    [
+      312,
+      673,
+      767,
+      794,
+      "Degree"
+    ],
+    [
+      256,
+      835,
+      823,
+      935,
+      "or skills?"
+    ],
+    [
+      361,
+      1025,
+      719,
+      1075,
+      "What actually"
+    ],
+    [
+      354,
+      1093,
+      725,
+      1147,
+      "gets you hired"
+    ],
+    [
+      213,
+      1398,
+      866,
+      1600,
+      "person"
+    ]
+  ]
+}
