@@ -27,7 +27,22 @@ def clips(scenes):
     credits, used = [], set()
     for sc in scenes:
         got = 0
-        cands = mk.candidates_for({"queries": sc["queries"]}, sc.get("min_dur", 5), used, limit=sc.get("n", 2) + 2)
+        cands = []
+        for url in sc.get("pages", []):  # named clip pages first, each still checked for the Free licence
+            m = re.search(r"/free-stock-video/([a-z0-9-]+?)-(\d{2,7})/", url)
+            if not m:
+                continue
+            c = {"id": m.group(2), "slug": m.group(1), "page": f"https://mixkit.co/free-stock-video/{m.group(1)}-{m.group(2)}/",
+                 "title": m.group(1).replace("-", " ").capitalize(), "query": "named page"}
+            try:
+                mk.clip_info(c)
+            except Exception:  # noqa: BLE001
+                continue
+            if c["free_licence"] and f"mixkit:{c['id']}" not in used:
+                cands.append(c)
+        if sc.get("queries"):
+            cands += mk.candidates_for({"queries": sc["queries"]}, sc.get("min_dur", 5), used,
+                                       limit=sc.get("limit", sc.get("n", 2) + 2))
         for c in cands:
             if got >= sc.get("n", 2):
                 break
