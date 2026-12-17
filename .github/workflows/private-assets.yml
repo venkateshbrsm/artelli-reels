@@ -19,13 +19,25 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+      - name: Delete earlier temporary branches
+        env:
+          BR: ${{ github.event.inputs.branch }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for b in $(git ls-remote --heads "https://x-access-token:${TOKEN}@github.com/${REPO}" 'assets-*' | sed 's#.*refs/heads/##'); do
+            [ "$b" = "$BR" ] || git push -q "https://x-access-token:${TOKEN}@github.com/${REPO}" --delete "$b"
+          done
       - name: Install tools
+        if: github.event.inputs.branch != 'assets-cleanup'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q pillow numpy
       - name: Fetch, pack and encrypt
+        if: github.event.inputs.branch != 'assets-cleanup'
         run: python3 stockreels/tools/private_assets.py
       - name: Push encrypted pieces to the temporary branch
+        if: github.event.inputs.branch != 'assets-cleanup'
         env:
           BR: ${{ github.event.inputs.branch }}
           TOKEN: ${{ github.token }}
