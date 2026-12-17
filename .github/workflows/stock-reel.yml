@@ -34,9 +34,9 @@ jobs:
             mode=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('mode','render'))" "$req")
             source=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('source','mixkit'))" "$req")
             flag=""; [ "$mode" = "discover" ] && flag="--discover"
-            mkdir -p out/$brand
-            log="out/$brand/$(basename "$req" .json).log"
-            python3 engine/run.py --brand "$brand" --reel "$reel" --source "$source" $flag > "$log" 2>&1
+            mkdir -p results/$brand
+            log="results/$brand/$(basename "$req" .json).log"
+            python3 engine/run.py --brand "$brand" --reel "$reel" --source "$source" --out results $flag > "$log" 2>&1
             echo "exit code $?" >> "$log"
             tail -n 60 "$log"
             git mv -f "$req" requests/done/ 2>/dev/null || mv -f "$req" requests/done/

@@ -7,7 +7,7 @@ then checked automatically (size, length, audio, black frames, reading time, saf
 - `brands/say/` and `brands/artelli/` each have their own `brand.json`, assets, reels (`reels/NNN-slug.json`), music folder and footage history. Nothing is shared between them.
 - `requests/` drop a JSON file here to make GitHub Actions run the pipeline, for example
   `{"brand": "say", "reel": 1, "mode": "render"}` (or `"mode": "discover"` to list candidate clips first).
-  Results are committed to `out/<brand>/<NNN-slug>/`: MP4, cover PNG/JPG, credits.json, qc.json, contact-sheet.png, caption.txt.
+  Results are committed to `results/<brand>/<NNN-slug>/`: MP4, cover PNG/JPG, credits.json, qc.json, contact-sheet.png, caption.txt.
 
 Footage rules: only Mixkit clips under the Mixkit Stock Video Free License (commercial use) are used, a few per reel,
 never Restricted (personal use) clips; or Pexels/Pixabay when an API key secret is set. Stock footage is for illustration
