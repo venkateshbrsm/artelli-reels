@@ -1,0 +1,111 @@
+"""Fetch the stock clips and music that one private video needs, and return them encrypted.
+
+The job (search words and a key) arrives only in the workflow_dispatch event (input "payload", base64 JSON)
+and is never printed or committed: this repository is public. The clips are packed, encrypted with the key
+(openssl aes-256-cbc, pbkdf2) and pushed to a temporary orphan branch as pieces under 90 MB, so no Mixkit
+file is redistributed in the clear. Mixkit Free-licence items only (checked on each item's own page),
+few requests, spaced out.
+"""
+import base64, json, os, re, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine"))
+import fetch_mixkit as mk  # noqa: E402
+
+OUT = "/tmp/pa/out"
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def payload():
+    ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+    return json.loads(base64.b64decode(ev["inputs"]["payload"]))
+
+
+def clips(scenes):
+    os.makedirs(f"{OUT}/clips", exist_ok=True)
+    credits, used = [], set()
+    for sc in scenes:
+        got = 0
+        cands = mk.candidates_for({"queries": sc["queries"]}, sc.get("min_dur", 5), used, limit=sc.get("n", 2) + 2)
+        for c in cands:
+            if got >= sc.get("n", 2):
+                break
+            raw = f"/tmp/pa/raw_{c['id']}.mp4"
+            info = mk.download_best(c, raw)
+            if not info:
+                continue
+            dst = f"{OUT}/clips/{sc['name']}_{got}_{c['id']}.mp4"
+            w, h = [int(v) for v in info["size"].split("x")]
+            vf = "scale=-2:1920" if h > w else "scale=-2:1080"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-t", str(sc.get("max_dur", 9)), "-an",
+                            "-vf", vf + ",fps=30", "-c:v", "libx264", "-crf", "20", "-preset", "veryfast",
+                            "-pix_fmt", "yuv420p", dst], check=True)
+            os.remove(raw)
+            used.add(f"mixkit:{c['id']}")
+            credits.append({"file": os.path.basename(dst), "id": c["id"], "title": c["title"], "page": c["page"],
+                            "size": info["size"], "source": "Mixkit", "licence": mk.FREE})
+            got += 1
+        log(f"scene {sc['name']}: {got}")
+    json.dump(credits, open(f"{OUT}/clips/credits.json", "w"), indent=1)
+
+
+def music(cfg):
+    os.makedirs(f"{OUT}/music", exist_ok=True)
+    tracks, seen = [], set()
+    for url in cfg["pages"]:
+        try:
+            page = mk._get(url)
+        except Exception as e:  # noqa: BLE001
+            log(f"music list failed: {type(e).__name__}")
+            continue
+        for m in re.finditer(r'/free-stock-music/([a-z0-9-]+?)-(\d{2,6})/', page):
+            if m.group(2) not in seen and m.group(1) not in ("tag", "discover"):
+                seen.add(m.group(2))
+                tracks.append((m.group(1), m.group(2)))
+    got = []
+    for slug, tid in tracks[: cfg.get("check", 12)]:
+        if len(got) >= cfg.get("n", 4):
+            break
+        page_url = f"https://mixkit.co/free-stock-music/{slug}-{tid}/"
+        try:
+            page = mk._get(page_url)
+        except Exception:  # noqa: BLE001
+            continue
+        low = page.lower()
+        if "personal use only" in low or "restricted license" in low or "music free license" not in low:
+            continue
+        mp3s = sorted(set(re.findall(r'https://assets\.mixkit\.co/[^"\'\s<>)\\]+\.mp3', page)))
+        mp3s += [f"https://assets.mixkit.co/music/{tid}/{tid}.mp3"]
+        for u in mp3s:
+            try:
+                data = mk._get(u, binary=True, tries=1)
+            except Exception:  # noqa: BLE001
+                continue
+            if len(data) > 200_000:
+                open(f"{OUT}/music/{slug}-{tid}.mp3", "wb").write(data)
+                got.append({"file": f"{slug}-{tid}.mp3", "page": page_url,
+                            "licence": "Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree)"})
+                break
+    json.dump(got, open(f"{OUT}/music/credits.json", "w"), indent=1)
+    log(f"music: {len(got)}")
+
+
+def main():
+    p = payload()
+    os.makedirs(OUT, exist_ok=True)
+    os.makedirs("/tmp/pa/enc", exist_ok=True)
+    for step, fn in (("music", lambda: music(p["music"])), ("scenes", lambda: clips(p["scenes"]))):
+        if step in p:
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001
+                log(f"{step} failed: {type(e).__name__}")
+    env = dict(os.environ, K=p["key"])
+    subprocess.run("cd /tmp/pa && tar -cf - out | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:K "
+                   "| split -b 90m -d - /tmp/pa/enc/part_", shell=True, check=True, env=env)
+    log("packed")
+
+
+if __name__ == "__main__":
+    main()

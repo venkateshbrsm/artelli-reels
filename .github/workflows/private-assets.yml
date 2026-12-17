@@ -1,0 +1,39 @@
+name: Private video assets
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "base64 job description (never printed)"
+        required: true
+      branch:
+        description: "temporary orphan branch for the encrypted result (assets-...)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: private-assets
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pillow numpy
+      - name: Fetch, pack and encrypt
+        run: python3 stockreels/tools/private_assets.py
+      - name: Push encrypted pieces to the temporary branch
+        env:
+          BR: ${{ github.event.inputs.branch }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          case "$BR" in assets-[a-z0-9-]*) ;; *) echo "bad branch name"; exit 1;; esac
+          mkdir /tmp/pub && cd /tmp/pub && git init -q && git checkout -q -b "$BR"
+          cp /tmp/pa/enc/part_* . && ls -la
+          git config user.name "stock-reel-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -q -m "encrypted assets"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${REPO}" "$BR"
