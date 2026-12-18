@@ -343,5 +343,48 @@
     ]
    ]
   }
+ },
+ {
+  "id": 8,
+  "title": "clear words at work",
+  "template": "makeover",
+  "caption": "Small words decide if your team trusts you with work.\nSay a clear step and a clear time, not \"I'll try\".\nSave this for your first job.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#communicationskills",
+   "#firstjob"
+  ],
+  "data": {
+   "nostars": true,
+   "title": [
+    "Sound unsure",
+    "at work?"
+   ],
+   "biz": "What to say at work",
+   "fields": [
+    [
+     "Asked when it's done",
+     "I'll send it by 4"
+    ],
+    [
+     "Need help from Ravi",
+     "Quick question, Ravi"
+    ],
+    [
+     "Don't know the answer",
+     "Let me check and reply"
+    ],
+    [
+     "Sharing your work",
+     "Here is my draft"
+    ]
+   ],
+   "end": [
+    "Clear words.",
+    "Quick trust."
+   ]
+  }
  }
 ]
