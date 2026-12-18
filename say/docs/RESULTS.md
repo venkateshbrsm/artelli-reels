@@ -9,4 +9,4 @@
 | 5 | 16 Dec | handling criticism | quiz | | | | launch batch, posted together |
 | 6 | 16 Dec | internship follow up | chat | | | | launch batch, posted together |
 | 7 | 17 Dec | first day at work | tips | First day at work? | | | posted same day, 17 Dec |
-| 8 | 18 Dec | clear words at work | makeover | Sound unsure at work? | | | made and posted 18 Dec 8:05 AM IST, after the 17 Dec build stopped |
+| 8 | 18 Dec | clear words at work | makeover | Sound unsure at work? | | | made and posted 18 Dec 8:08 AM IST, after the 17 Dec build stopped |
