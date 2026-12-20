@@ -31,6 +31,18 @@ def quiz(q, a, b, win, answer, caption, tags):
 def makeover(title, biz, fields, end, caption, tags):
     add("makeover", title[0], {"title": title, "biz": biz, "fields": fields, "end": end}, caption, tags)
 
+def types(title, rows, end, caption, tags):
+    add("types", title[1], {"title": title, "rows": rows, "end": end}, caption, tags)
+
+def reveal(title, before, after, end, caption, tags):
+    add("reveal", title[1], {"title": title, "before": before, "after": after, "end": end}, caption, tags)
+
+def demo(title, app, steps, result, caption, tags):
+    add("demo", title, {"title": title, "app": app, "steps": steps, "result": result}, caption, tags)
+
+def confess(scenes, caption, tags):
+    add("confess", scenes[0][0], {"scenes": scenes}, caption, tags)
+
 
 myths("Social media myths", [
  ("Posting once a week", "is enough.", "Consistency builds", "trust and reach."),
@@ -222,9 +234,27 @@ chat(("Cake shop owners:", "Photos, not links"), "New customer", [
  ("Send photos in", "the chat."), "She asked for photos and got a link. Send 3 cake photos with prices right in the chat. Which do you send first, photos or prices?", ["#bakerybusiness", "#whatsappbusiness", "#shopowner", "#smallbusinessindia"])
 ideas[-1]["tags"] = ["#bakerybusiness", "#whatsappbusiness", "#shopowner", "#smallbusinessindia"]  # audit rule 7: 3 to 5 specific tags, never #artellidigital
 
+
+# ---- 20 Dec 2026: ideas for the four new layouts (audit rules: first-frame scene, 10 to 15 s, question ending, no sales line)
+types(("Shop owners:", "3 types on WhatsApp"), [
+ ("The Ghost", "Replies days later"), ("The Essay", "One huge paragraph"), ("The Quick One", "Price and photo")],
+ ("Which type", "are you?"), "3 types of shop owners on WhatsApp. Type 3 gets the order. Which type are you? Send this to a type 1 friend.", ["#shopowner", "#whatsappbusiness", "#businessowner", "#smallbusinessindia"])
+ideas[-1]["tags"] = ["#shopowner", "#whatsappbusiness", "#businessowner", "#smallbusinessindia"]
+reveal(("Gym owners:", "Same gym, two pages"),
+ {"label": "Page A", "items": ["Timings hidden", "Phone number buried"]},
+ {"label": "Page B", "items": ["Timings on top", "Tap to call"]},
+ ("Timings and phone", "go first."), "Same gym, two pages. A visitor decides in seconds. Which page would you call? Send this to a gym owner.", ["#gymowner", "#fitnessbusiness", "#smallbusinessindia", "#localbusiness"])
+ideas[-1]["tags"] = ["#gymowner", "#fitnessbusiness", "#smallbusinessindia", "#localbusiness"]
+demo("Customers message at night?", "WhatsApp Business", ["Open Business tools", "Tap Away message", "Switch it on"],
+ ("Late enquiries", "get a reply."), "Late-night enquiries need a quick reply. In WhatsApp Business, open Business tools, then Away message and switch it on. What time do most of your enquiries come in?", ["#whatsappbusiness", "#shopowner", "#smallbusinessindia", "#customerservice"])
+ideas[-1]["tags"] = ["#whatsappbusiness", "#shopowner", "#smallbusinessindia", "#customerservice"]
+confess([["I'll post on Instagram", "from tomorrow."], ["Said every Sunday", "since March."], ["Post one photo", "today. Just one."]],
+ "Every owner has said it. Post one photo of today's work, today. How many Sundays has this been you? Send this to an owner who says tomorrow.", ["#instagramtips", "#shopowner", "#businessowner", "#smallbusinessindia"])
+ideas[-1]["tags"] = ["#instagramtips", "#shopowner", "#businessowner", "#smallbusinessindia"]
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
-ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths"]
+ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths", "types", "reveal", "demo", "confess"]
 queues = {t: [x for x in ideas if x["template"] == t and x["id"] >= 6] for t in ROTATION}
 ordered = [x for x in ideas if x["id"] < 6]
 while any(queues.values()):

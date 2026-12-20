@@ -1400,6 +1400,131 @@
   ]
  },
  {
+  "id": 55,
+  "template": "types",
+  "title": "3 types on WhatsApp",
+  "data": {
+   "title": [
+    "Shop owners:",
+    "3 types on WhatsApp"
+   ],
+   "rows": [
+    [
+     "The Ghost",
+     "Replies days later"
+    ],
+    [
+     "The Essay",
+     "One huge paragraph"
+    ],
+    [
+     "The Quick One",
+     "Price and photo"
+    ]
+   ],
+   "end": [
+    "Which type",
+    "are you?"
+   ]
+  },
+  "caption": "3 types of shop owners on WhatsApp. Type 3 gets the order. Which type are you? Send this to a type 1 friend.",
+  "tags": [
+   "#shopowner",
+   "#whatsappbusiness",
+   "#businessowner",
+   "#smallbusinessindia"
+  ]
+ },
+ {
+  "id": 56,
+  "template": "reveal",
+  "title": "Same gym, two pages",
+  "data": {
+   "title": [
+    "Gym owners:",
+    "Same gym, two pages"
+   ],
+   "before": {
+    "label": "Page A",
+    "items": [
+     "Timings hidden",
+     "Phone number buried"
+    ]
+   },
+   "after": {
+    "label": "Page B",
+    "items": [
+     "Timings on top",
+     "Tap to call"
+    ]
+   },
+   "end": [
+    "Timings and phone",
+    "go first."
+   ]
+  },
+  "caption": "Same gym, two pages. A visitor decides in seconds. Which page would you call? Send this to a gym owner.",
+  "tags": [
+   "#gymowner",
+   "#fitnessbusiness",
+   "#smallbusinessindia",
+   "#localbusiness"
+  ]
+ },
+ {
+  "id": 57,
+  "template": "demo",
+  "title": "Customers message at night?",
+  "data": {
+   "title": "Customers message at night?",
+   "app": "WhatsApp Business",
+   "steps": [
+    "Open Business tools",
+    "Tap Away message",
+    "Switch it on"
+   ],
+   "result": [
+    "Late enquiries",
+    "get a reply."
+   ]
+  },
+  "caption": "Late-night enquiries need a quick reply. In WhatsApp Business, open Business tools, then Away message and switch it on. What time do most of your enquiries come in? Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#whatsappbusiness",
+   "#shopowner",
+   "#smallbusinessindia",
+   "#customerservice"
+  ]
+ },
+ {
+  "id": 58,
+  "template": "confess",
+  "title": "I'll post on Instagram",
+  "data": {
+   "scenes": [
+    [
+     "I'll post on Instagram",
+     "from tomorrow."
+    ],
+    [
+     "Said every Sunday",
+     "since March."
+    ],
+    [
+     "Post one photo",
+     "today. Just one."
+    ]
+   ]
+  },
+  "caption": "Every owner has said it. Post one photo of today's work, today. How many Sundays has this been you? Send this to an owner who says tomorrow. Want a free marketing audit for your business? Message us.",
+  "tags": [
+   "#instagramtips",
+   "#shopowner",
+   "#businessowner",
+   "#smallbusinessindia"
+  ]
+ },
+ {
   "id": 35,
   "template": "chat",
   "title": "Party orders",

@@ -83,6 +83,18 @@ def simple_check(idea):
         lines = [p[0] for k in ("a", "b") for p in d[k]["pts"]] + list(d["answer"])
     elif tpl == "makeover":
         lines = [x for fl in d["fields"] for x in fl] + list(d["end"])
+    elif tpl == "types":
+        lines = [x for r in d["rows"] for x in r] + list(d["end"])
+        if len(d["rows"]) > 3:
+            bad.append("types: use 3 rows so the reel stays under 15 s")
+    elif tpl == "reveal":
+        lines = list(d["before"]["items"]) + list(d["after"]["items"]) + list(d["end"])
+    elif tpl == "demo":
+        lines = list(d["steps"]) + list(d["result"]) + [d["title"]]
+        if len(d["steps"]) > 3:
+            bad.append("demo: use 3 steps or fewer")
+    elif tpl == "confess":
+        lines = [x for sc in d["scenes"] for x in sc]
     for ln in lines:
         if words(ln) > 6:
             bad.append(f"line over 6 words: {ln!r}")
@@ -652,6 +664,207 @@ def makeover(d):
     return f, dur
 
 
+
+# ---------------------------------------------------------------- 20 Dec 2026 layouts: types, reveal, demo, confess
+# All four open on a real scene (no title card), keep text inside y 250 to 1520, and give 10 to 15 s with the closing card and cover.
+def _hook_band(im, title, tt=0.0):
+    pill(im, (0, 250, W, 420), CARD, radius=0)
+    hook = title[0] + " " + title[1]
+    put_text(im, hook, BOLD, fit(hook, 58, 940), WHITE, 335, 1.0)
+
+
+def _end_box(im, end, ep, y0=1290):
+    if ep <= 0:
+        return
+    pill(im, (70, y0, 1010, y0 + 190), (0, 0, 0), alpha=0.35 * ep, radius=48)
+    put_text(im, end[0], BOLD, 62, AMBER, y0 + 62, ep, (1 - ep) * 30)
+    put_text(im, end[1], BOLD, 62, WHITE, y0 + 138, ep, (1 - ep) * 30)
+    put_text(im, "Illustration only", REG, 26, SOFT, y0 + 218, ep)
+
+
+def types(d):
+    """Types of owners: three cards slide in one by one, then a closing question."""
+    rows, title, end = d["rows"], d["title"], d["end"]       # rows: [name, line]
+    ap = [0.3]
+    for nm, ln in rows[:-1]:
+        ap.append(ap[-1] + hold(nm, ln, base=0.5, floor=1.8))
+    t_end = ap[-1] + hold(rows[-1][0], rows[-1][1], base=0.5, floor=1.8)
+    body = t_end + hold(end, base=0.4, floor=1.6) + 0.4
+    dur = body + OUTRO_D
+
+    def f(t):
+        if t < body:
+            im = background()
+            glow(im, W // 2 + int(140 * math.sin(t * 0.9)), 900, 520, HALO, 0.25)
+            _hook_band(im, title)
+            dd = ImageDraw.Draw(im)
+            for i, (nm, ln) in enumerate(rows):
+                p = ease((t - ap[i]) / 0.45)
+                if p <= 0:
+                    continue
+                y = 480 + i * 250
+                off = int((1 - p) * 140)
+                pill(im, (60 + off, y, 1020 + off, y + 215), CARD, alpha=p, radius=44)
+                dd.ellipse([100 + off, y + 55, 205 + off, y + 160], fill=AMBER)
+                put_text(im, str(i + 1), BOLD, 64, INK, y + 107, p, 0, cx=152 + off)
+                put_text(im, nm, BOLD, fit(nm, 54, 700), AMBER, y + 72, p, 0, cx=620 + off)
+                put_text(im, ln, MED, fit(ln, 42, 700), WHITE, y + 148, p, 0, cx=620 + off)
+            _end_box(im, end, ease((t - t_end) / 0.5), 1290)
+        else:
+            im = _dark_outro(t - body)
+        return im
+    return f, dur
+
+
+def reveal_ba(d):
+    """Before and after: a bar sweeps across and the weak page turns into the strong one."""
+    title, end = d["title"], d["end"]
+    bef, aft = d["before"], d["after"]                        # {"label", "items": [..]}
+    t_b = hold(*bef["items"], base=0.8, floor=2.4)
+    tw = 0.3 + t_b
+    t_a = hold(*aft["items"], base=0.8, floor=2.4)
+    t_end = tw + 0.6 + t_a
+    body = t_end + hold(end, base=0.4, floor=1.6) + 0.4
+    dur = body + OUTRO_D
+    GREEN, REDC = (46, 170, 96), (214, 70, 70)
+
+    def panel(t, kind, tt):
+        im = background()
+        glow(im, W // 2 + int(140 * math.sin(t * 0.9)), 900, 520, HALO, 0.22)
+        _hook_band(im, title)
+        spec = bef if kind == "b" else aft
+        col = REDC if kind == "b" else GREEN
+        pill(im, (60, 470, 1020, 1190), CARD, radius=56, outline=col)
+        _chip(im, spec["label"].upper(), 560, col, WHITE, 46)
+        dd = ImageDraw.Draw(im)
+        for i, it in enumerate(spec["items"]):
+            p = ease((tt - 0.02 - i * 0.5) / 0.3)
+            if p <= 0:
+                continue
+            y = 700 + i * 220
+            pill(im, (110, y, 970, y + 170), NAVY1, alpha=p, radius=36)
+            dd.ellipse([140, y + 40, 230, y + 130], fill=col)
+            if kind == "b":
+                _cross(dd, 185, y + 85, WHITE, 9)
+            else:
+                _tick(dd, 185, y + 85, WHITE, 9)
+            put_text(im, it, BOLD, fit(it, 48, 680), WHITE, y + 85, p, 0, cx=600)
+        return im
+
+    def f(t):
+        if t < body:
+            if t < tw:
+                im = panel(t, "b", t)
+            elif t < tw + 0.6:
+                x = int(60 + (960) * ease((t - tw) / 0.6))
+                im = panel(t, "b", t)
+                a = panel(t, "a", 99)
+                im.paste(a.crop((0, 0, x, H)), (0, 0))
+                ImageDraw.Draw(im).rectangle([x - 8, 470, x + 8, 1190], fill=AMBER)
+            else:
+                im = panel(t, "a", t - tw - 0.6 + 0.3)
+            _end_box(im, end, ease((t - t_end) / 0.5), 1290)
+        else:
+            im = _dark_outro(t - body)
+        return im
+    return f, dur
+
+
+def demo(d):
+    """A phone screen shows one setting being switched on, step by step, with a moving finger."""
+    title, steps, res = d["title"], d["steps"], d["result"]
+    ap = [0.3]
+    for st in steps[:-1]:
+        ap.append(ap[-1] + hold(st, base=0.8, floor=2.0))
+    t_res = ap[-1] + hold(steps[-1], base=0.8, floor=2.0)
+    body = t_res + hold(res, base=0.4, floor=1.8) + 0.4
+    dur = body + OUTRO_D
+    GREEN = (46, 170, 96)
+    tog = [(790, 600 + i * 210) for i in range(len(steps))]
+
+    def f(t):
+        if t < body:
+            im = background()
+            glow(im, W // 2 + int(140 * math.sin(t * 0.9)), 900, 520, HALO, 0.22)
+            put_text(im, title, BOLD, fit(title, 60, 940), WHITE, 315, 1.0)
+            pill(im, (170, 400, 910, 1470), (16, 22, 34), radius=90, outline=SOFT)
+            pill(im, (195, 430, 885, 1440), (245, 247, 252), radius=70)
+            pill(im, (195, 430, 885, 540), AMBER, radius=70)
+            put_text(im, d["app"], BOLD, 44, INK, 485, 1.0)
+            dd = ImageDraw.Draw(im)
+            for i, st in enumerate(steps):
+                y = 600 + i * 210
+                pill(im, (225, y - 70, 855, y + 70), (228, 232, 240), radius=36)
+                put_text(im, st, MED, fit(st, 38, 400), (30, 40, 65), y, 1.0, 0, cx=470)
+                on = ease((t - ap[i]) / 0.3)
+                col = tuple(int(150 + (GREEN[k] - 150) * on) for k in range(3))
+                if i < len(steps) - 1:      # earlier steps are taps: a circle that fills with a tick
+                    dd.ellipse([745, y - 36, 817, y + 36], fill=col if on > 0 else (200, 206, 216))
+                    if on > 0.5:
+                        _tick(dd, 781, y, WHITE, 8)
+                else:                       # the last step is the switch
+                    dd.rounded_rectangle([730, y - 32, 830, y + 32], radius=32, fill=col)
+                    kx = 762 + int(36 * on)
+                    dd.ellipse([kx - 26, y - 26, kx + 26, y + 26], fill=(255, 255, 255))
+            # finger: glides to each switch, taps, then rests
+            pts = [(700, 1300)] + tog
+            k = 0
+            for i in range(len(steps)):
+                if t >= ap[i] - 0.6:
+                    k = i + 1
+            a0, a1 = pts[k - 1] if k > 0 else pts[0], pts[k] if k > 0 else pts[0]
+            st0 = (ap[k - 1] - 0.6) if k > 0 else 0
+            q = ease((t - st0) / 0.55) if k > 0 else 0
+            fx, fy = a0[0] + (a1[0] - a0[0]) * q, a0[1] + (a1[1] - a0[1]) * q
+            if k > 0 and 0 <= t - ap[k - 1] < 0.4:
+                r_ = 30 + int(60 * (t - ap[k - 1]) / 0.4)
+                dd.ellipse([fx - r_, fy - r_, fx + r_, fy + r_], outline=AMBER, width=8)
+            fl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(fl).ellipse([fx - 34, fy - 34, fx + 34, fy + 34], fill=(30, 40, 65, 150), outline=(255, 255, 255, 230), width=5)
+            im.paste(fl, (0, 0), fl)
+            rp = ease((t - t_res) / 0.5)
+            if rp > 0:
+                pill(im, (235, 1230, 845, 1390), GREEN, alpha=rp, radius=50)
+                put_text(im, res[0], BOLD, 50, WHITE, 1285, rp, (1 - rp) * 20)
+                put_text(im, res[1], BOLD, 50, WHITE, 1345, rp, (1 - rp) * 20)
+            if t > t_res:
+                put_text(im, "Illustration only", REG, 26, SOFT, 1500, ease((t - t_res) / 0.5))
+        else:
+            im = _dark_outro(t - body)
+        return im
+    return f, dur
+
+
+def confess(d):
+    """Big yellow confession lines, one thought at a time, with something always moving."""
+    scenes = d["scenes"]                                     # [[l1, l2], ...]
+    durs = [hold(a, b, base=0.7, floor=2.2) for a, b in scenes]
+    body = sum(durs)
+    dur = body + OUTRO_D
+
+    def f(t):
+        if t < body:
+            i, tt = seg(t, durs)
+            a, b = scenes[i]
+            im = background()
+            for k in range(5):
+                x = int((t * 140 + k * 260) % (W + 400)) - 200
+                ImageDraw.Draw(im).polygon([(x, H), (x + 70, H), (x + 470, 0), (x + 400, 0)], fill=tuple(min(255, c + 10) for c in NAVY2))
+            glow(im, W // 2 + int(160 * math.sin(t * 1.1)), 940, 560, HALO, 0.28)
+            p, dy = reveal(tt, 0.0, 0.4)
+            out = 1.0 - ease((tt - (durs[i] - 0.25)) / 0.25)
+            put_text(im, a, BOLD, fit(a, 92, 940), AMBER, 740, p * out, dy)
+            p, dy = reveal(tt, 0.35, 0.4)
+            put_text(im, b, BOLD, fit(b, 92, 940), WHITE, 880, p * out, dy)
+            frac = tt / durs[i]
+            ImageDraw.Draw(im).rounded_rectangle([140, 1380, 140 + int(800 * frac), 1394], radius=7, fill=AMBER)
+            put_text(im, "Illustration only", REG, 26, SOFT, 1490, 1.0)
+        else:
+            im = _dark_outro(t - body)
+        return im
+    return f, dur
+
+
 # ---------------------------------------------------------------- cover frame (shown first, used as Reel cover)
 COVER_D = 1.0  # seconds the cover is held at the END of the video (audit rule 2: frame one is a real scene)
 # Instagram grid crops to the centre 3:4 (y 240..1680), so keep everything in that band.
@@ -749,7 +962,43 @@ def cover_image(idea):
             dd.ellipse([820, y + 25, 890, y + 95], fill=(46, 170, 96))
             _tick(dd, 855, y + 60, WHITE, 8)
         _handle(im, True)
-    else:  # search
+    elif tpl in ("types", "reveal", "demo", "confess"):
+        im = background()
+        glow(im, W // 2, 880, 520, HALO, 0.35)
+        chip = {"types": "WHICH ARE YOU?", "reveal": "BEFORE AND AFTER", "demo": "DO THIS TODAY", "confess": "ADMIT IT"}[tpl]
+        _chip(im, chip, 330, AMBER, INK, 46)
+        if tpl == "confess":
+            a, b = d["scenes"][0]
+            put_text(im, a, BOLD, fit(a, 86, 920), AMBER, 700)
+            put_text(im, b, BOLD, fit(b, 86, 920), WHITE, 820)
+            put_text(im, "Send this to an owner who...", MED, 46, SOFT, 1150)
+        else:
+            t0, t1 = d["title"][0], d["title"][1] if "title" in d and isinstance(d["title"], list) else (d["title"], "")
+            put_text(im, t0, MED, 70, WHITE, 560)
+            put_text(im, t1, BOLD, fit(t1 or t0, 100), AMBER, 700)
+            if tpl == "types":
+                for i, (nm, ln) in enumerate(d["rows"][:3]):
+                    y = 860 + i * 190
+                    pill(im, (120, y, 960, y + 150), CARD, radius=40)
+                    ImageDraw.Draw(im).ellipse([150, y + 30, 240, y + 120], fill=AMBER)
+                    put_text(im, str(i + 1), BOLD, 52, INK, y + 75, cx=195)
+                    put_text(im, nm, BOLD, fit(nm, 46, 600), WHITE, y + 75, cx=600)
+            elif tpl == "reveal":
+                pill(im, (100, 880, 520, 1280), CARD, radius=44, outline=RED)
+                put_text(im, d["before"]["label"], BOLD, 50, WHITE, 960, cx=310)
+                put_text(im, "X", BOLD, 170, RED, 1130, cx=310)
+                pill(im, (560, 880, 980, 1280), CARD, radius=44, outline=(46, 170, 96))
+                put_text(im, d["after"]["label"], BOLD, 50, WHITE, 960, cx=770)
+                put_text(im, "OK", BOLD, 130, (46, 170, 96), 1130, cx=770)
+            else:
+                pill(im, (300, 840, 780, 1400), (245, 247, 252), radius=60)
+                dd = ImageDraw.Draw(im)
+                for i in range(3):
+                    y = 960 + i * 130
+                    pill(im, (330, y - 40, 750, y + 40), (228, 232, 240), radius=24)
+                    dd.rounded_rectangle([660, y - 24, 730, y + 24], radius=24, fill=(46, 170, 96))
+        _handle(im, True)
+    elif tpl == "search":
         im = background()
         glow(im, W // 2, 760, 520, HALO, 0.4)
         put_text(im, d.get("time", "11 PM."), BOLD, 330, AMBER, 560)
@@ -767,7 +1016,7 @@ def cover_image(idea):
     return im
 
 
-TEMPLATES = {"myths": myths, "vs": vs, "tips": tips, "search": search, "chat": chat, "quiz": quiz, "makeover": makeover}
+TEMPLATES = {"types": types, "reveal": reveal_ba, "demo": demo, "confess": confess, "myths": myths, "vs": vs, "tips": tips, "search": search, "chat": chat, "quiz": quiz, "makeover": makeover}
 
 
 def slug(s):
