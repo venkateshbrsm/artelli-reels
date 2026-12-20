@@ -35,7 +35,7 @@ THEMES = {
 
 # ---- reading time (Venkatesh, 15 Dec 2026: every scene must give viewers time to read, and stay simple)
 WPS = 2.5        # words per second a viewer can comfortably read on a phone
-OUTRO_D = 5.2    # contact scene length (short closing); the phone number stays on screen for about 4 seconds
+OUTRO_D = 3.0    # contact scene length (short closing); the phone number stays on screen for about 4 seconds
 JARGON = {"roi", "kpi", "ctr", "cpc", "cpm", "funnel", "conversion", "conversions", "retargeting", "algorithm",
           "analytics", "omnichannel", "synergy", "optimisation", "optimization", "leverage"}
 
@@ -473,7 +473,7 @@ def chat(d):
             dd = ImageDraw.Draw(im)
             dd.ellipse([70, 285, 150, 365], fill=AMBER)
             hook = title[0] + " " + title[1]
-            put_text(im, hook, BOLD, fit(hook, 46, 800), WHITE, 310, 1.0, 0, cx=590)
+            put_text(im, hook, BOLD, fit(hook, 56, 860), WHITE, 310, 1.0, 0, cx=590)
             put_text(im, "WhatsApp enquiry  |  " + d.get("contact", "New customer"), REG, 30, SOFT, 360, 1.0, 0, cx=590)
             y = 470
             for i, (who, txt, tm) in enumerate(msgs):
@@ -502,13 +502,13 @@ def chat(d):
                 y += 190
             ep = ease((tt - chat_d) / 0.6)
             if ep > 0:
-                pill(im, (70, 1400, 1010, 1660), (0, 0, 0), alpha=0.35 * ep, radius=48)
-                put_text(im, end[0], BOLD, 72, AMBER, 1485, ep, (1 - ep) * 30)
-                put_text(im, end[1], BOLD, 72, WHITE, 1580, ep, (1 - ep) * 30)
-                put_text(im, "Illustration only", REG, 28, SOFT, 1700, ep)
+                pill(im, (70, 1190, 1010, 1490), (0, 0, 0), alpha=0.35 * ep, radius=48)
+                put_text(im, end[0], BOLD, 72, AMBER, 1270, ep, (1 - ep) * 30)
+                put_text(im, end[1], BOLD, 72, WHITE, 1365, ep, (1 - ep) * 30)
+                put_text(im, "Illustration only", REG, 28, SOFT, 1455, ep)
         else:
             im = _dark_outro(t - intro - chat_d - end_d)
-        return fade_in(im, t)
+        return im
     return f, dur
 
 
@@ -650,7 +650,7 @@ def makeover(d):
 
 
 # ---------------------------------------------------------------- cover frame (shown first, used as Reel cover)
-COVER_D = 0.5  # seconds the cover is held at the start of the video
+COVER_D = 1.0  # seconds the cover is held at the END of the video (audit rule 2: frame one is a real scene)
 # Instagram grid crops to the centre 3:4 (y 240..1680), so keep everything in that band.
 
 
@@ -784,10 +784,10 @@ def render_video(fn, dur, out, cover=None):
            "-i", "-", "-an", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     cb = cover.tobytes() if cover is not None else None
-    for _ in range(int(COVER_D * FPS) if cb else 0):
-        pr.stdin.write(cb)
     for i in range(int(dur * FPS)):
         pr.stdin.write(fn(i / FPS).tobytes())
+    for _ in range(int(COVER_D * FPS) if cb else 0):
+        pr.stdin.write(cb)
     pr.stdin.close()
     if pr.wait() != 0:
         sys.exit("ffmpeg failed")

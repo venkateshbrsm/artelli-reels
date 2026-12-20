@@ -214,6 +214,14 @@ makeover(("Local services:", "Losing enquiries?"), "10-minute check", [
 tips(("Garage owners:", "No bill fights"), [["Send a photo", "of the fault"], ["Get a yes", "on the price"], ["Message when", "the car is ready"]],
  "Most bill arguments start before the bill. Before you open up a car, WhatsApp the owner a photo of the fault and the price, and wait for a yes. Save this for your next job card.", ["#cargarage", "#autorepair"])
 
+
+# ---- 20 Dec 2026 (audit rules): POV chat, owner moment, 3 messages, no title card
+chat(("Cake shop owners:", "Photos, not links"), "New customer", [
+ ("them", "Cake photos please?", "9:15 PM"), ("me", "See our Instagram page.", "9:40 PM"),
+ ("them", "Never mind. Bye.", "9:44 PM")],
+ ("Send photos in", "the chat."), "She asked for photos and got a link. Send 3 cake photos with prices right in the chat. Which do you send first, photos or prices?", ["#bakerybusiness", "#whatsappbusiness", "#shopowner", "#smallbusinessindia"])
+ideas[-1]["tags"] = ["#bakerybusiness", "#whatsappbusiness", "#shopowner", "#smallbusinessindia"]  # audit rule 7: 3 to 5 specific tags, never #artellidigital
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
 ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths"]

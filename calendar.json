@@ -1997,6 +1997,46 @@
   ]
  },
  {
+  "id": 54,
+  "template": "chat",
+  "title": "Photos, not links",
+  "data": {
+   "title": [
+    "Cake shop owners:",
+    "Photos, not links"
+   ],
+   "contact": "New customer",
+   "msgs": [
+    [
+     "them",
+     "Cake photos please?",
+     "9:15 PM"
+    ],
+    [
+     "me",
+     "See our Instagram page.",
+     "9:40 PM"
+    ],
+    [
+     "them",
+     "Never mind. Bye.",
+     "9:44 PM"
+    ]
+   ],
+   "end": [
+    "Send photos in",
+    "the chat."
+   ]
+  },
+  "caption": "She asked for photos and got a link. Send 3 cake photos with prices right in the chat. Which do you send first, photos or prices?",
+  "tags": [
+   "#bakerybusiness",
+   "#whatsappbusiness",
+   "#shopowner",
+   "#smallbusinessindia"
+  ]
+ },
+ {
   "id": 25,
   "template": "tips",
   "title": "content plan",
