@@ -386,5 +386,43 @@
     "Quick trust."
    ]
   }
+ },
+ {
+  "id": 9,
+  "title": "group project teamwork",
+  "template": "tips",
+  "caption": "Group project going nowhere? Teams that deliver do a few small things early.\nPick one of these four and try it in your next group task.\nSend this to your project team.",
+  "tags": [
+   "#collegestudents",
+   "#employability",
+   "#sayskillup",
+   "#teamwork",
+   "#groupproject"
+  ],
+  "data": {
+   "title": [
+    "Group project",
+    "stuck?"
+   ],
+   "sub": "Try these four steps.",
+   "items": [
+    [
+     "Write down",
+     "who does what"
+    ],
+    [
+     "Set one",
+     "clear deadline"
+    ],
+    [
+     "Share updates",
+     "every two days"
+    ],
+    [
+     "Ask for help",
+     "before it's late"
+    ]
+   ]
+  }
  }
 ]
