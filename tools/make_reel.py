@@ -76,6 +76,9 @@ def simple_check(idea):
         lines = [x for it in d["items"] for x in (it if isinstance(it, list) else [it])]
     elif tpl == "chat":
         lines = [m[1] for m in d["msgs"]] + list(d["end"])
+        used = 470 + sum(115 if m[0] == "note" else 190 for m in d["msgs"])
+        if used > 1190:
+            bad.append(f"chat too long for the safe area ({len(d['msgs'])} items): use 4 or fewer, notes count")
     elif tpl == "quiz":
         lines = [p[0] for k in ("a", "b") for p in d[k]["pts"]] + list(d["answer"])
     elif tpl == "makeover":
