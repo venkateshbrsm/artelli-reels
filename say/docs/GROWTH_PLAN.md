@@ -1,8 +1,8 @@
 # SAY SkillUp Instagram growth plan (drafted 20 Dec 2026; kept separate from Artelli's)
-Account: @geetanjalisharma9776 (Buffer channel 6b22be45b77058c040e8c74e). Run by Venkatesh for his client. Items marked CONFIRM need Dr. Geetanjali's or Venkatesh's yes.
+Account: @geetanjalisharma9776 (Buffer channel 6b22be45b77058c040e8c74e). Run by Venkatesh for his client. Goal and posting times CONFIRMED by Venkatesh on 20 Dec 2026; other items marked CONFIRM still need a yes.
 
 ## 1. Strategy (one brand, one goal; different from Artelli's)
-- Goal (CONFIRM): make Geetanjali the trusted name in student and fresher communication skills, so that colleges and institutions (the partnership outreach by email) find a credible account when they look her up.
+- Goal (confirmed): make Geetanjali the trusted name in student and fresher communication skills, so that colleges and institutions (the partnership outreach by email) find a credible account when they look her up.
 - Two audiences, one account: (a) students and freshers, who give reach, shares and saves; (b) placement heads, principals and training heads, who look at the profile after an email or a referral. Reels speak to (a); the profile, pinned posts and highlights speak to (b).
 - Pillars, rotated: Fresher moments 40% (POV chat, "what not to say", types of freshers), Quick fixes 30% (3-step scripts: leave, follow-up, introductions, emails), Before and after 20% (weak answer vs strong answer, resume line makeover), Authority 10% (Geetanjali's own lines, workshop moments, only if real).
 - Authority content must be real: her voice or face, real workshop photos, real student feedback with permission. Nothing invented, and keep the "illustration only" label on scripted scenes.
@@ -16,7 +16,7 @@ Account: @geetanjalisharma9776 (Buffer channel 6b22be45b77058c040e8c74e). Run by
 ## 3. Reels (same rules as Artelli's audit; SAY keeps its own look and handle)
 - 10 to 15 s, 3 to 4 scenes, first frame is the scene, hook of 3 to 5 words in the first half second, text clear of the top 250 px and bottom 400 px, cover in the last second with thumbnailOffset set in Buffer, music on, caption under 200 characters, 3 to 5 specific tags, ending with a question answerable in one word or "Send this to a friend who...".
 - Fixes needed in say/tools/make_reel.py (it is a separate copy and has not had them): cover at the end of the video, shorter closing card, first-frame chat, safe-zone check. (Apply on go-ahead; not done yet.)
-- Timing: owner-style evening slot 8 PM IST for fresher moments, 9 AM for quick fixes. One a day at most, 4 to 5 a week. Posts that come from outside Buffer (4 of the 13) should stop: one place for posting.
+- Timing (confirmed): 8 PM IST for fresher moments, 9 AM IST for quick fixes. One a day at most, 4 to 5 a week. Posts that come from outside Buffer (4 of the 13) should stop: one place for posting.
 - Language: once a week, a Hindi or Kannada first line, since students think in their own language.
 
 ## 4. Test (14 days from 22 Dec)

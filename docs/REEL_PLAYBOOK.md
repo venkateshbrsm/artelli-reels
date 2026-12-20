@@ -69,3 +69,7 @@ Later, as a separate test (do not start until Venkatesh says so or the hook test
 tools/make_reel.py now also has: `types` (three types of owners, slide-in cards), `reveal` (before/after with a sweeping bar), `demo` (phone screen, finger taps, last step is a switch),
 `confess` (big accent-colour lines with moving background). Each opens on a real scene, stays inside y 250 to 1520, and runs 13 to 15 s with the 3 s closing card and the 1 s cover at the end.
 Argument shapes: see the examples near the end of tools/build_calendar.py (ids 55 to 58). SIMPLE_CHECK warns when text is too long, a demo has over 3 steps, or types has over 3 rows.
+
+## Posting times (confirmed by Venkatesh, 20 Dec 2026; overrides the 07:00 default)
+Owner moments (POV chat, types of owners, confession): 20:30 IST. Quick fixes, demos, before/after, how-tos: 07:00 IST. One reel a day at most; the gap-day check is per day (skip a day that already has a reel scheduled or sent, whatever the time).
+Closing card removed (20 Dec 2026): reels end on the last scene, then a 1 s cover in the last second (thumbnailOffset = duration minus 500 ms).

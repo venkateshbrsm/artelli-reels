@@ -30,8 +30,8 @@ Weekly:
 3. Pin the best 3 reels; make highlights: "Fixes", "Owner moments".
 4. Decide the closing screen: proposed to drop the phone, website and contact block from reels and keep only the handle (the audit rule bans contact blocks in captions only).
 
-## 5. Conflicts in the rules to settle (proposed, not applied)
-- Timing: 7 AM versus 8 to 9 PM. Proposed: by pillar, as in section 1.
+## 5. Rule conflicts (posting times CONFIRMED by Venkatesh 20 Dec 2026; length and hook as proposed)
+- Timing (confirmed): owner moments (POV chat, types of owners, confession) at 8:30 PM IST; quick fixes, demos and before/after at 7 AM IST. One reel a day at most.
 - Length: playbook says 18 to 24 s, audit says 10 to 15 s. Proposed: 10 to 15 s.
 - Hook line: the 16 Dec rule (two-line hook from 30 Dec) versus the 3 to 5 word hook. Proposed: one line of 3 to 5 words.
 
