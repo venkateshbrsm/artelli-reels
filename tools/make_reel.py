@@ -35,7 +35,7 @@ THEMES = {
 
 # ---- reading time (Venkatesh, 15 Dec 2026: every scene must give viewers time to read, and stay simple)
 WPS = 2.5        # words per second a viewer can comfortably read on a phone
-OUTRO_D = 3.0    # contact scene length (short closing); the phone number stays on screen for about 4 seconds
+OUTRO_D = 0.0    # closing card removed (Venkatesh, 20 Dec 2026): reels end on the last scene, then the 1 s cover (handle only)
 JARGON = {"roi", "kpi", "ctr", "cpc", "cpm", "funnel", "conversion", "conversions", "retargeting", "algorithm",
           "analytics", "omnichannel", "synergy", "optimisation", "optimization", "leverage"}
 
