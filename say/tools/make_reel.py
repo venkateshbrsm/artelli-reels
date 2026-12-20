@@ -36,7 +36,7 @@ THEMES = {
 
 # ---- reading time (Venkatesh, 15 Dec 2026: every scene must give viewers time to read, and stay simple)
 WPS = 2.5        # words per second a viewer can comfortably read on a phone
-OUTRO_D = 5.2    # contact scene length (short closing); the phone number stays on screen for about 4 seconds
+OUTRO_D = 3.0    # contact scene length (short closing); the phone number stays on screen for about 4 seconds
 JARGON = {"roi", "kpi", "ctr", "cpc", "cpm", "funnel", "conversion", "conversions", "retargeting", "algorithm",
           "analytics", "omnichannel", "synergy", "optimisation", "optimization", "leverage"}
 
@@ -151,18 +151,12 @@ def star(d, cx, cy, r, color):
 
 
 def closing(im, t, dark=True, y0=640, line2=None):
-    a, w, s_ = (AMBER, WHITE, SOFT) if dark else (INK, INK, (60, 50, 20))
+    """Small SAY SkillUp brand line only. No email, no call to contact (SAY rules, 20 Dec 2026)."""
+    a, s_ = (AMBER, SOFT) if dark else (INK, INK)
     p, dy = reveal(t, 0.1)
-    put_text(im, "SAY SkillUp", BOLD, 130, a, y0, p, dy)
-    put_text(im, "Learn. Grow. Achieve.", MED, 56, w, y0 + 140, p, dy)
-    p, dy = reveal(t, 0.7)
-    put_text(im, "Workplace readiness for students", REG, 42, s_, y0 + 270, p, dy)
-    p, dy = reveal(t, 1.0)
-    put_text(im, "Colleges, write to us", MED, 48, w, y0 + 470, p, dy)
-    p, dy = reveal(t, 1.2)
-    put_text(im, "partnerships@sayskillup.in", BOLD, 58, a, y0 + 580, p, dy)
-    p, dy = reveal(t, 1.4)
-    put_text(im, HANDLE, REG, 46, s_ if dark else INK, y0 + 720, p, dy)
+    put_text(im, "SAY SkillUp", BOLD, 64, a, y0 + 120, p, dy)
+    p, dy = reveal(t, 0.4)
+    put_text(im, HANDLE, REG, 38, s_, y0 + 210, p, dy)
 
 
 def amber_bg():
@@ -421,12 +415,13 @@ def _cross(dd, cx, cy, col, w=9):
     dd.line([(cx + 16, cy - 16), (cx - 16, cy + 16)], fill=col, width=w)
 
 
-def _dark_outro(tt, extra="Follow for a new tip every day"):
+def _dark_outro(tt, extra=""):
     im = background()
     glow(im, W // 2, 420, 380, AMBER, 0.3)
     closing(im, tt)
     p, dy = reveal(tt, 2.6)
-    put_text(im, extra, BOLD, 44, AMBER, 1580, p, dy)
+    if extra:
+        put_text(im, extra, BOLD, 44, AMBER, 1580, p, dy)
     return im
 
 

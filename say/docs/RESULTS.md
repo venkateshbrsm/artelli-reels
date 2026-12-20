@@ -11,3 +11,4 @@
 | 7 | 17 Dec | first day at work | tips | First day at work? | | | posted same day, 17 Dec |
 | 8 | 18 Dec | clear words at work | makeover | Sound unsure at work? | | | made and posted 18 Dec 8:08 AM IST, after the 17 Dec build stopped |
 | 9 | 21 Dec | group project teamwork | tips | Group project stuck? | | | scheduled via Buffer for 21 Dec 9:00 IST |
+| 10 | 22 Dec | asking for help in first week | chat | Stuck on day 3? | | | scheduled via Buffer for 22 Dec 20:00 IST; new rules: no email on closing card |

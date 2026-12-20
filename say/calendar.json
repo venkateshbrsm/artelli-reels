@@ -424,5 +424,56 @@
     ]
    ]
   }
+ },
+ {
+  "id": 10,
+  "title": "asking for help first week",
+  "template": "chat",
+  "caption": "Stuck on a task in your first week and scared to ask?\nSay what you tried, then ask one clear question.\nWhat stops you from asking for help, in one word?",
+  "tags": [
+   "#firstjob",
+   "#freshers",
+   "#workplaceskills",
+   "#careertips"
+  ],
+  "data": {
+   "topic": "FIRST WEEK AT WORK",
+   "contact": "Message to senior",
+   "title": [
+    "Stuck on",
+    "day 3?"
+   ],
+   "msgs": [
+    [
+     "me",
+     "I don't get this task.",
+     "Tue"
+    ],
+    [
+     "note",
+     "Senior is busy. You freeze.",
+     ""
+    ],
+    [
+     "me",
+     "I tried steps one and two.",
+     "Try again"
+    ],
+    [
+     "me",
+     "Where should I check next?",
+     "Try again"
+    ],
+    [
+     "them",
+     "Good question. Check the sheet.",
+     "4:10"
+    ]
+   ],
+   "end": [
+    "Show what you tried.",
+    "Then ask clearly."
+   ]
+  }
  }
 ]
