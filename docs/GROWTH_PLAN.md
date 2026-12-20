@@ -37,3 +37,25 @@ Weekly:
 
 ## 6. Review
 Every Sunday: record views, average watch share, shares, saves, comments per reel in docs/RESULTS.md and write two lines on what changes next week.
+
+## 7. Added 20 Dec 2026 after comparing with ChatGPT's plan
+Kept from it, because it is right and mine was thin there:
+- **Measure outcomes, not output.** The monthly report is not "reels made". It is: new people reached, which reels earned shares and saves, followers gained, profile visits, and business enquiries (DMs, WhatsApp messages, calls that mention Instagram), then "what we learned, what changes next month".
+- **One strategy per brand.** Artelli Digital: enquiries and credibility in websites, software and marketing for Indian small businesses. SAY SkillUp: Geetanjali's professional authority and institutional partnerships. Different audience, content identity, goal and test plan; the two must not share a content calendar. (This file covers Artelli Digital only; SAY needs its own plan.)
+- **Monthly strategy plus proactive reporting.** On the 1st of each month: a one-page plan (goal, 2 tests, what stops). Every Sunday: three lines (what happened, what is blocking, what I recommend), without waiting to be asked.
+- **Performance review includes enquiries and profile visits,** not just views.
+
+Where I differ: its "publish where connected" is already done by the daily routine; the open gaps are the things only a person can do (comments, DMs, bio, Facebook Login). Without those, no content plan will lift enquiries.
+
+### Monthly scorecard (fill on the 1st; Buffer gives the first five, Venkatesh gives enquiries)
+| Measure | Baseline (Nov 15 to Dec 20) | Target Jan 2027 | Source |
+|---|---|---|---|
+| Views (30 days) | about 250 | 1,000 | Buffer |
+| Reach | about 200 | 600 | Buffer |
+| Average watch as share of length | 12% to 24% | 30%+ | Buffer |
+| Shares | 2 | 10 | Buffer |
+| Saves | 0 | 10 | Buffer |
+| New followers | about 4 | 40 | Instagram Insights |
+| Profile visits | 14 | 100 | Instagram Insights |
+| Enquiries from Instagram | not tracked | log every one | Venkatesh |
+Targets are experiments, not promises. The enquiry log is the missing number: ask each new lead "how did you find us?" and note it in docs/ENQUIRIES.md.
