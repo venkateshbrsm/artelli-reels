@@ -446,33 +446,23 @@
    "msgs": [
     [
      "me",
-     "I don't get this task.",
+     "I don't get this.",
      "Tue"
     ],
     [
-     "note",
-     "Senior is busy. You freeze.",
-     ""
-    ],
-    [
      "me",
-     "I tried steps one and two.",
-     "Try again"
-    ],
-    [
-     "me",
-     "Where should I check next?",
-     "Try again"
+     "Tried two steps. Where next?",
+     "Tue"
     ],
     [
      "them",
-     "Good question. Check the sheet.",
+     "Good question. See sheet.",
      "4:10"
     ]
    ],
    "end": [
-    "Show what you tried.",
-    "Then ask clearly."
+    "Show your steps.",
+    "Then ask."
    ]
   }
  }
