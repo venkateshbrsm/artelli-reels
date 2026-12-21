@@ -252,6 +252,10 @@ confess([["I'll post on Instagram", "from tomorrow."], ["Said every Sunday", "si
  "Every owner has said it. Post one photo of today's work, today. How many Sundays has this been you? Send this to an owner who says tomorrow.", ["#instagramtips", "#shopowner", "#businessowner", "#smallbusinessindia"])
 ideas[-1]["tags"] = ["#instagramtips", "#shopowner", "#businessowner", "#smallbusinessindia"]
 
+demo("Shops closing for Christmas?", "Google Business Profile", ["Open your profile", "Tap Edit hours", "Add holiday hours"],
+ ("Customers see it", "before they visit."), "Nobody likes a shop visit that ends at a shut door. Add your holiday hours on your Google Business Profile today. Which day are you closed this week?", ["#googlebusinessprofile", "#shopowner", "#localbusiness", "#smallbusinessindia"])
+ideas[-1]["tags"] = ["#googlebusinessprofile", "#shopowner", "#localbusiness", "#smallbusinessindia"]
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
 ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths", "types", "reveal", "demo", "confess"]

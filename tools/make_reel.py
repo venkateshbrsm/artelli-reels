@@ -973,7 +973,7 @@ def cover_image(idea):
             put_text(im, b, BOLD, fit(b, 86, 920), WHITE, 820)
             put_text(im, "Send this to an owner who...", MED, 46, SOFT, 1150)
         else:
-            t0, t1 = d["title"][0], d["title"][1] if "title" in d and isinstance(d["title"], list) else (d["title"], "")
+            t0, t1 = tuple(d["title"][:2]) if isinstance(d["title"], (list, tuple)) else (d["title"], "")
             put_text(im, t0, MED, 70, WHITE, 560)
             put_text(im, t1, BOLD, fit(t1 or t0, 100), AMBER, 700)
             if tpl == "types":

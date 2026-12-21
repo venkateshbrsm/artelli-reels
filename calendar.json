@@ -1686,6 +1686,31 @@
   ]
  },
  {
+  "id": 59,
+  "template": "demo",
+  "title": "Shops closing for Christmas?",
+  "data": {
+   "title": "Shops closing for Christmas?",
+   "app": "Google Business Profile",
+   "steps": [
+    "Open your profile",
+    "Tap Edit hours",
+    "Add holiday hours"
+   ],
+   "result": [
+    "Customers see it",
+    "before they visit."
+   ]
+  },
+  "caption": "Nobody likes a shop visit that ends at a shut door. Add your holiday hours on your Google Business Profile today. Which day are you closed this week?",
+  "tags": [
+   "#googlebusinessprofile",
+   "#shopowner",
+   "#localbusiness",
+   "#smallbusinessindia"
+  ]
+ },
+ {
   "id": 40,
   "template": "makeover",
   "title": "AC repair services:",
