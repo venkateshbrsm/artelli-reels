@@ -465,5 +465,51 @@
     "Then ask."
    ]
   }
+ },
+ {
+  "id": 11,
+  "title": "questions for the interviewer",
+  "template": "quiz",
+  "caption": "Interview ending with \"Any questions for us?\" Don't say \"No, nothing.\"\nAsk one real question about the work or the team.\nWhat would you ask an interviewer, in a word or two?",
+  "tags": [
+   "#interviewtips",
+   "#placementpreparation",
+   "#freshers",
+   "#campusplacement"
+  ],
+  "data": {
+   "q": [
+    "\"Any questions for us?\"",
+    "Who answers better?"
+   ],
+   "a": {
+    "name": "Sneha",
+    "pts": [
+     [
+      "No, nothing from me",
+      false
+     ]
+    ]
+   },
+   "b": {
+    "name": "Dev",
+    "pts": [
+     [
+      "What does week one look like?",
+      true
+     ]
+    ]
+   },
+   "win": "b",
+   "ask": "Who stands out?",
+   "answer": [
+    "Ask one real question.",
+    "It shows you care."
+   ],
+   "outro": [
+    "Stay curious.",
+    "Stand out."
+   ]
+  }
  }
 ]
