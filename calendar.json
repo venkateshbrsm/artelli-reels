@@ -1686,6 +1686,42 @@
   ]
  },
  {
+  "id": 60,
+  "template": "types",
+  "title": "3 types of booking",
+  "data": {
+   "title": [
+    "Salon owners:",
+    "3 types of booking"
+   ],
+   "rows": [
+    [
+     "The Notebook",
+     "Bookings on paper"
+    ],
+    [
+     "The Memory",
+     "I will remember"
+    ],
+    [
+     "The Slot List",
+     "Times in WhatsApp"
+    ]
+   ],
+   "end": [
+    "Which type",
+    "are you?"
+   ]
+  },
+  "caption": "3 types of salon owners taking bookings. Type 3 sees every free slot. Which type are you? Send this to a salon owner who says I will remember.",
+  "tags": [
+   "#salonowner",
+   "#beautysalon",
+   "#whatsappbusiness",
+   "#smallbusinessindia"
+  ]
+ },
+ {
   "id": 59,
   "template": "demo",
   "title": "Shops closing for Christmas?",

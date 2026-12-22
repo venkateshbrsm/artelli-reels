@@ -256,6 +256,11 @@ demo("Shops closing for Christmas?", "Google Business Profile", ["Open your prof
  ("Customers see it", "before they visit."), "Nobody likes a shop visit that ends at a shut door. Add your holiday hours on your Google Business Profile today. Which day are you closed this week?", ["#googlebusinessprofile", "#shopowner", "#localbusiness", "#smallbusinessindia"])
 ideas[-1]["tags"] = ["#googlebusinessprofile", "#shopowner", "#localbusiness", "#smallbusinessindia"]
 
+types(("Salon owners:", "3 types of booking"), [
+ ("The Notebook", "Bookings on paper"), ("The Memory", "I will remember"), ("The Slot List", "Times in WhatsApp")],
+ ("Which type", "are you?"), "3 types of salon owners taking bookings. Type 3 sees every free slot. Which type are you? Send this to a salon owner who says I will remember.", ["#salonowner", "#beautysalon", "#whatsappbusiness", "#smallbusinessindia"])
+ideas[-1]["tags"] = ["#salonowner", "#beautysalon", "#whatsappbusiness", "#smallbusinessindia"]
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
 ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths", "types", "reveal", "demo", "confess"]
