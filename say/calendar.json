@@ -511,5 +511,46 @@
     "Stand out."
    ]
   }
+ },
+ {
+  "id": 12,
+  "title": "replying to interview call",
+  "template": "chat",
+  "caption": "Recruiter messaged to fix your interview time? Don't leave it on read.\nReply within the hour: confirm the time, say thank you.\nHow fast do you reply to messages, in a word or two?",
+  "tags": [
+   "#interviewtips",
+   "#freshers",
+   "#placementpreparation",
+   "#firstjob"
+  ],
+  "data": {
+   "topic": "INTERVIEW CALL",
+   "contact": "Message from recruiter",
+   "title": [
+    "Interview call",
+    "tomorrow?"
+   ],
+   "msgs": [
+    [
+     "them",
+     "Interview tomorrow, 10 AM. Join?",
+     "5:40"
+    ],
+    [
+     "me",
+     "Confirmed. Thank you!",
+     "5:52"
+    ],
+    [
+     "them",
+     "Great. See you then.",
+     "5:55"
+    ]
+   ],
+   "end": [
+    "Reply fast.",
+    "Confirm the time."
+   ]
+  }
  }
 ]
