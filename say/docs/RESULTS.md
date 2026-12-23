@@ -14,3 +14,4 @@
 | 10 | 22 Dec | asking for help in first week | chat | Stuck on day 3? | | | scheduled via Buffer for 22 Dec 20:00 IST; new rules: no email on closing card |
 | 11 | 23 Dec | questions for the interviewer | quiz | Any questions for us? | | | scheduled via Buffer for 23 Dec 09:00 IST; 13.9 s, 10 to 15 s override |
 | 12 | 24 Dec | replying to interview call | chat | Interview call tomorrow? | | | scheduled via Buffer for 24 Dec 20:00 IST; 12.6 s |
+| 13 | 25 Dec | thank-you mail after interview | tips | Interview over? | | | scheduled via Buffer for 25 Dec 09:00 IST; 14.7 s |

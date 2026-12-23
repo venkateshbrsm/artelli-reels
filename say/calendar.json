@@ -552,5 +552,38 @@
     "Confirm the time."
    ]
   }
+ },
+ {
+  "id": 13,
+  "title": "thank you mail after interview",
+  "template": "tips",
+  "caption": "Interview done and you're not sure what to do next? Send a thank-you mail.\nKeep it short: thank them, name one thing you liked, send it the same evening.\nWhat would you write in the first line, in a word or two?",
+  "tags": [
+   "#interviewtips",
+   "#freshers",
+   "#campusplacement",
+   "#firstjob"
+  ],
+  "data": {
+   "title": [
+    "Interview over?",
+    "Send a thanks."
+   ],
+   "sub": "Three lines.",
+   "items": [
+    [
+     "Thank them",
+     "by name"
+    ],
+    [
+     "Mention one",
+     "thing you liked"
+    ],
+    [
+     "Send it the",
+     "same evening"
+    ]
+   ]
+  }
  }
 ]
