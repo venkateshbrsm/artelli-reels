@@ -1722,6 +1722,42 @@
   ]
  },
  {
+  "id": 61,
+  "template": "reveal",
+  "title": "Same fee question, two replies",
+  "data": {
+   "title": [
+    "Tuition owners:",
+    "Same fee question, two replies"
+   ],
+   "before": {
+    "label": "Reply A",
+    "items": [
+     "Fees: call us",
+     "No batch timings"
+    ]
+   },
+   "after": {
+    "label": "Reply B",
+    "items": [
+     "Fees and timings",
+     "Demo class slot"
+    ]
+   },
+   "end": [
+    "Answer the fee",
+    "question fully."
+   ]
+  },
+  "caption": "A parent asks about fees. Two replies, two outcomes. Which reply would you trust? Send this to a tuition teacher who says call us for fees.",
+  "tags": [
+   "#tuitionclasses",
+   "#whatsappbusiness",
+   "#smallbusinessindia",
+   "#localbusiness"
+  ]
+ },
+ {
   "id": 59,
   "template": "demo",
   "title": "Shops closing for Christmas?",

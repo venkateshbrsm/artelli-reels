@@ -261,6 +261,12 @@ types(("Salon owners:", "3 types of booking"), [
  ("Which type", "are you?"), "3 types of salon owners taking bookings. Type 3 sees every free slot. Which type are you? Send this to a salon owner who says I will remember.", ["#salonowner", "#beautysalon", "#whatsappbusiness", "#smallbusinessindia"])
 ideas[-1]["tags"] = ["#salonowner", "#beautysalon", "#whatsappbusiness", "#smallbusinessindia"]
 
+reveal(("Tuition owners:", "Same fee question, two replies"),
+ {"label": "Reply A", "items": ["Fees: call us", "No batch timings"]},
+ {"label": "Reply B", "items": ["Fees and timings", "Demo class slot"]},
+ ("Answer the fee", "question fully."), "A parent asks about fees. Two replies, two outcomes. Which reply would you trust? Send this to a tuition teacher who says call us for fees.", ["#tuitionclasses", "#whatsappbusiness", "#smallbusinessindia", "#localbusiness"])
+ideas[-1]["tags"] = ["#tuitionclasses", "#whatsappbusiness", "#smallbusinessindia", "#localbusiness"]
+
 # Rotate formats so two days in a row never look alike: vs, tips, search, myths.
 # Ids stay the same; only the order that make_reel.py --next follows changes.
 ROTATION = ["chat", "quiz", "makeover", "vs", "tips", "search", "myths", "types", "reveal", "demo", "confess"]
