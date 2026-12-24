@@ -1783,6 +1783,34 @@
   ]
  },
  {
+  "id": 62,
+  "template": "confess",
+  "title": "Boutique owners:",
+  "data": {
+   "scenes": [
+    [
+     "Boutique owners:",
+     "Same price, typed 20 times?"
+    ],
+    [
+     "Save it once as",
+     "a quick reply."
+    ],
+    [
+     "Next time, type",
+     "/price. Done."
+    ]
+   ]
+  },
+  "caption": "Typing the same price again and again? Save it as a WhatsApp Business quick reply, then type / to send it. How many times did you type your price today? Send this to a boutique owner.",
+  "tags": [
+   "#whatsappbusiness",
+   "#boutiqueowner",
+   "#shopowner",
+   "#smallbusinessindia"
+  ]
+ },
+ {
   "id": 40,
   "template": "makeover",
   "title": "AC repair services:",
