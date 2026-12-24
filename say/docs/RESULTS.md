@@ -15,3 +15,4 @@
 | 11 | 23 Dec | questions for the interviewer | quiz | Any questions for us? | | | scheduled via Buffer for 23 Dec 09:00 IST; 13.9 s, 10 to 15 s override |
 | 12 | 24 Dec | replying to interview call | chat | Interview call tomorrow? | | | scheduled via Buffer for 24 Dec 20:00 IST; 12.6 s |
 | 13 | 25 Dec | thank-you mail after interview | tips | Interview over? | | | scheduled via Buffer for 25 Dec 09:00 IST; 14.7 s |
+| 14 | 26 Dec | teammate went silent | chat | Teammate went silent? | | | scheduled via Buffer for 26 Dec 20:00 IST; 13.8 s |

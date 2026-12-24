@@ -585,5 +585,46 @@
     ]
    ]
   }
+ },
+ {
+  "id": 14,
+  "title": "teammate went silent",
+  "template": "chat",
+  "caption": "Teammate went silent before the group project deadline?\nDon't blame them. Ask kindly, then offer a time to talk.\nWhat would you text them first, in a word or two?",
+  "tags": [
+   "#teamwork",
+   "#freshers",
+   "#groupproject",
+   "#collegelife"
+  ],
+  "data": {
+   "topic": "TEAMWORK",
+   "contact": "Message to teammate",
+   "title": [
+    "Teammate",
+    "went silent?"
+   ],
+   "msgs": [
+    [
+     "me",
+     "Hi Neha, how's your part going?",
+     "4:10"
+    ],
+    [
+     "them",
+     "Sorry, I got stuck.",
+     "4:25"
+    ],
+    [
+     "me",
+     "No worries. Call at 5?",
+     "4:26"
+    ]
+   ],
+   "end": [
+    "Ask kindly.",
+    "Offer a time."
+   ]
+  }
  }
 ]
