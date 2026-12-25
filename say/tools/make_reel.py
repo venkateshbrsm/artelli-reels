@@ -618,7 +618,7 @@ def makeover(d):
                 pill(im, (100, y, 980, y + 165), NAVY1, radius=36, outline=SOFT if done < 0.5 else None)
                 put_text(im, lab, MED, 34, SOFT, y + 48, 1.0, 0, cx=330)
                 if done < 0.5:
-                    put_text(im, "Missing", MED, 44, (230, 110, 110), y + 108, 1.0 - done * 2, 0, cx=330)
+                    put_text(im, d.get("miss", "Missing"), MED, 44, (230, 110, 110), y + 108, 1.0 - done * 2, 0, cx=330)
                     dd.ellipse([860, y + 48, 930, y + 118], outline=(230, 110, 110), width=6)
                 if done > 0:
                     put_text(im, val, BOLD, 44, WHITE, y + 108, done, (1 - done) * 20, cx=480)
@@ -728,7 +728,7 @@ def cover_image(idea):
         for i, (lab, val) in enumerate(d["fields"][:4]):
             y = 900 + i * 150
             pill(im, (120, y, 960, y + 120), CARD, radius=36)
-            put_text(im, lab, MED, 40, WHITE, y + 60, cx=380)
+            put_text(im, val if d.get("miss") else lab, MED, 40, WHITE, y + 60, cx=380)
             dd.ellipse([820, y + 25, 890, y + 95], fill=(46, 170, 96))
             _tick(dd, 855, y + 60, WHITE, 8)
         _handle(im, True)

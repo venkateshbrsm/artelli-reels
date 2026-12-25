@@ -626,5 +626,48 @@
     "Offer a time."
    ]
   }
+ },
+ {
+  "id": 15,
+  "audience": "msme",
+  "sector": "logistics",
+  "theme": "sales effectiveness",
+  "title": "quote follow up no reply",
+  "template": "makeover",
+  "caption": "Sent a quote and heard nothing back?\nSkip \"any update?\". Offer two dates and say when you will call.\nHow many days do you wait before you follow up, in a word or two?",
+  "tags": [
+   "#msmeindia",
+   "#smallbusinessindia",
+   "#salestraining",
+   "#logistics",
+   "#salesfollowup"
+  ],
+  "data": {
+   "nostars": true,
+   "miss": "Weak",
+   "title": [
+    "Quote kaLisidenu.",
+    "No reply?"
+   ],
+   "biz": "Follow-up, fixed",
+   "fields": [
+    [
+     "Any update?",
+     "Free Friday"
+    ],
+    [
+     "Please reply",
+     "Fri or Sat?"
+    ],
+    [
+     "Call me",
+     "Call at 4?"
+    ]
+   ],
+   "end": [
+    "Give a choice.",
+    "Name a time."
+   ]
+  }
  }
 ]

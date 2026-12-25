@@ -16,3 +16,4 @@
 | 12 | 24 Dec | replying to interview call | chat | Interview call tomorrow? | | | scheduled via Buffer for 24 Dec 20:00 IST; 12.6 s |
 | 13 | 25 Dec | thank-you mail after interview | tips | Interview over? | | | scheduled via Buffer for 25 Dec 09:00 IST; 14.7 s |
 | 14 | 26 Dec | teammate went silent | chat | Teammate went silent? | | | scheduled via Buffer for 26 Dec 20:00 IST; 13.8 s |
+| 15 | 26 Dec | quote follow-up, no reply (logistics, sales) | makeover | Quote kaLisidenu. No reply? | | | msme. First MSME reel; Kannada first line; scheduled via Buffer for 26 Dec 09:00 IST; 14.7 s. Student reels 1 to 14 above are kept separate; metrics for reels 1-14 not yet recorded here |
